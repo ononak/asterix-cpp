@@ -1,0 +1,35 @@
+@startuml
+title ASTERIX Decoder Architecture
+
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+hide empty members
+
+package "Stream and dispatch" {
+    class DecoderFactory
+    class AsterixStreamReader
+    interface CategoryDecoder
+    interface DataItemDecoder
+
+    DecoderFactory ..> CategoryDecoder : creates
+    CategoryDecoder ..> AsterixStreamReader : reads bounded block
+    CategoryDecoder ..> DataItemDecoder : decodes FSPEC-present items
+}
+
+package "Category decoders" {
+    class Cat048Decoder
+    class Cat034Decoder
+
+    CategoryDecoder <|.. Cat048Decoder
+    CategoryDecoder <|.. Cat034Decoder
+
+    DecoderFactory ..> Cat048Decoder : registered category creator
+    DecoderFactory ..> Cat034Decoder : registered category creator
+}
+
+package "Data item decoders" {
+    class DataItem048010Decoder
+    DataItemDecoder <|.. DataItem048010Decoder
+}
+
+@enduml
