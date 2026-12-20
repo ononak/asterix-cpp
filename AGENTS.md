@@ -6,6 +6,8 @@
 - Order includes with the corresponding/project header first, followed by
   third-party and standard-library headers; sort each group alphabetically and
   separate groups with blank lines.
+- Remove unused includes and include headers directly instead of relying on
+  transitive includes.
 - Add `#ifndef`/`#define` include guards to every header file.
 - Name types with `PascalCase`, functions with `lowerCamelCase`, and variables
   and data members with `snake_case`. Name constants with `kPascalCase`, and

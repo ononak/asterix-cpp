@@ -3,9 +3,9 @@
 #include "cat048/Cat48Record.h"
 #include "core/AsterixStreamReader.h"
 
-#include <bit>
 #include <cstddef>
 #include <iostream>
+#include <stdexcept>
 
 namespace asterix {
 namespace decoder {
