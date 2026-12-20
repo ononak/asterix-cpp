@@ -1,0 +1,17 @@
+# CMake build artifacts
+/build/
+/CMakeFiles/
+/CMakeCache.txt
+/cmake_install.cmake
+/Makefile
+/Testing/
+/CTestTestfile.cmake
+
+# Test executables
+/test/bin/
+
+# Library output
+/bin/
+
+# clangd index cache
+/.cache/
