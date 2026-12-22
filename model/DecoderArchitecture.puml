@@ -9,11 +9,11 @@ package "Stream and dispatch" {
     class DecoderFactory
     class AsterixStreamReader
     interface CategoryDecoder
-    interface DataItemDecoder
 
     DecoderFactory ..> CategoryDecoder : creates
     CategoryDecoder ..> AsterixStreamReader : reads bounded block
-    CategoryDecoder ..> DataItemDecoder : decodes FSPEC-present items
+    CategoryDecoder ..> DecodeI048010 : invokes for I048/010
+    CategoryDecoder ..> DecodeI048020 : invokes for I048/020
 }
 
 package "Category decoders" {
@@ -28,8 +28,14 @@ package "Category decoders" {
 }
 
 package "Data item decoders" {
-    class DataItem048010Decoder
-    DataItemDecoder <|.. DataItem048010Decoder
+    class "decodeI048_010(...)" as DecodeI048010 <<function>>
+    class "decodeI048_020(...)" as DecodeI048020 <<function>>
 }
+
+package "Common data items" {
+    class "decodeDataSourceIdentifier(...)" as DecodeDataSourceIdentifier <<function>>
+}
+
+DecodeI048010 ..> DecodeDataSourceIdentifier : uses
 
 @enduml
