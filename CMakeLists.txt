@@ -14,7 +14,8 @@ file(GLOB ASTERIX_LIBRARY_FILES CONFIGURE_DEPENDS
     "${CMAKE_CURRENT_SOURCE_DIR}/utils/*.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/utils/*.h"
 )
-add_library(asterix_cpp ${ASTERIX_LIBRARY_FILES})
+add_library(asterix_cpp ${ASTERIX_LIBRARY_FILES}
+    core/Utils.h)
 set_target_properties(asterix_cpp PROPERTIES
     ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/bin"
     LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/bin"

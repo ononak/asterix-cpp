@@ -1,7 +1,7 @@
 #ifndef CAT048_TYPES_H
 #define CAT048_TYPES_H
 
-#include "model/Types.h"
+#include "core/Types.h"
 
 #include <cstdint>
 #include <optional>
@@ -9,7 +9,7 @@
 namespace asterix {
 namespace cat048 {
 
-using DataSourceIdentifier = model::DataSourceIdentifier;
+using DataSourceIdentifier = core::DataSourceIdentifier;
 
 enum class TargetReportType : std::uint8_t {
     NoDetection = 0x00,
@@ -22,6 +22,12 @@ enum class TargetReportType : std::uint8_t {
     ModeSRollCallAndPsr = 0x07
 };
 
+enum class Sim : std::uint8_t { RealTarget = 0x00, SimulatedTarget = 0x01 };
+
+enum class Spi : std::uint8_t { NotPresent = 0x00, Present = 0x01 };
+
+enum class Rab : std::uint8_t { TargetTransponder = 0x00, FixedTransponder = 0x01 };
+
 enum class RdpChain : std::uint8_t { Chain1 = 0x00, Chain2 = 0x01 };
 
 enum class TargetReportFriendOrFoe : std::uint8_t {
@@ -31,18 +37,12 @@ enum class TargetReportFriendOrFoe : std::uint8_t {
     NoReply = 0x03
 };
 
-enum class AcasExtendedVersion : std::uint8_t {
-    NonExtended = 0x00,
-    XaVersion1 = 0x01,
-    XuVersion1 = 0x02
-};
-
 struct TargetReportDescriptorExtension1 {
-    bool test_target = false;
-    bool extended_range_detection = false;
-    bool x_pulse_present = false;
-    bool military_emergency = false;
-    bool military_identification = false;
+    bool tst = false;
+    bool err = false;
+    bool xpp = false;
+    bool me = false;
+    bool mi = false;
     TargetReportFriendOrFoe foe_fri = TargetReportFriendOrFoe::NoMode4Interrogation;
 };
 
@@ -53,7 +53,7 @@ struct TargetReportDescriptorExtension2 {
 };
 
 struct TargetReportDescriptorExtension3 {
-    std::optional<AcasExtendedVersion> acas_extended_version;
+    std::optional<std::uint8_t> acas_extended_version_code;
     std::optional<bool> po_transponder_capability_supported;
 };
 
@@ -70,10 +70,10 @@ struct TargetReportDescriptorExtension5 {
 
 struct TargetReportDescriptor {
     TargetReportType type = TargetReportType::NoDetection;
-    bool simulated = false;
+    Sim sim = Sim::RealTarget;
     RdpChain rdp_chain = RdpChain::Chain1;
-    bool spi = false;
-    bool report_from_fixed_transponder = false;
+    Spi spi = Spi::NotPresent;
+    Rab rab = Rab::TargetTransponder;
     std::optional<TargetReportDescriptorExtension1> extension_1;
     std::optional<TargetReportDescriptorExtension2> extension_2;
     std::optional<TargetReportDescriptorExtension3> extension_3;
