@@ -15,6 +15,9 @@
   ASTERIX wire naming requires otherwise.
 - Add Google Test tests for each class implementation and its meaningful
   behavior and edge cases. Keep tests alongside existing tests in `test/`.
+- Add round-trip tests when applicable, alongside known-byte and error tests.
 - Start test source file names with `Test`.
 - Preserve ASTERIX wire compatibility and explicitly reject unsupported or
   malformed input. Update the README when supported functionality changes.
+- Verify wire bit positions and masks against the applicable ASTERIX
+  specification before suggesting or implementing them.

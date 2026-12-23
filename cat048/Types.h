@@ -5,11 +5,12 @@
 
 #include <cstdint>
 #include <optional>
+#include <vector>
 
 namespace asterix {
 namespace cat048 {
 
-using DataSourceIdentifier = core::DataSourceIdentifier;
+using Dsi = core::Dsi;
 
 enum class TargetReportType : std::uint8_t {
     NoDetection = 0x00,
@@ -79,6 +80,11 @@ struct TargetReportDescriptor {
     std::optional<TargetReportDescriptorExtension3> extension_3;
     std::optional<TargetReportDescriptorExtension4> extension_4;
     std::optional<TargetReportDescriptorExtension5> extension_5;
+};
+
+struct WarningErrorConditions {
+    // Seven-bit codes, without FX bits.
+    std::vector<std::uint8_t> codes;
 };
 
 } // namespace cat048

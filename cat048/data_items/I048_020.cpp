@@ -1,26 +1,24 @@
-#include "decoder/Cat048DataItemDecoders.h"
+#include "cat048/data_items/Cat048DataItems.h"
 
 #include "cat048/Cat48Record.h"
 #include "cat048/Types.h"
+#include "core/AsterixProtocol.h"
 #include "core/AsterixStreamReader.h"
 #include "core/Utils.h"
-#include "decoder/CommonDataItemDecoders.h"
 
 #include <array>
 #include <cstddef>
 #include <cstdint>
 #include <iostream>
+#include <optional>
 #include <span>
 #include <stdexcept>
+#include <vector>
 
 namespace asterix {
 namespace decoder {
 
 namespace {
-
-constexpr std::uint8_t kFxMask = 0x01;
-
-// I048/020 specific
 
 constexpr std::uint8_t kI048020TypMask = 0xE0;
 constexpr std::uint8_t kI048020SimMask = 0x10;
@@ -54,7 +52,7 @@ constexpr std::uint8_t kI048020ValMask = 0x01;
 constexpr std::uint8_t kI048020Ext3AcasxvEpMask = 0x10;
 constexpr std::uint8_t kI048020Ext3AcasxvValMask = 0x0F;
 
-constexpr DataItemField<cat048::TargetReportDescriptor, std::uint8_t>
+constexpr DataItemSetter<cat048::TargetReportDescriptor, std::uint8_t>
     kTargetReportDescriptorFields[] = {
         {.mask = kI048020TypMask,
          .setter =
@@ -81,7 +79,7 @@ constexpr DataItemField<cat048::TargetReportDescriptor, std::uint8_t>
              descriptor.rab = static_cast<decltype(descriptor.rab)>(value);
          }}};
 
-constexpr DataItemField<cat048::TargetReportDescriptor, std::uint8_t>
+constexpr DataItemSetter<cat048::TargetReportDescriptor, std::uint8_t>
     kTargetReportDescriptorFieldsExtension1[] = {
         {.mask = kI048020Ext1TstMask,
          .setter =
@@ -119,7 +117,7 @@ constexpr DataItemField<cat048::TargetReportDescriptor, std::uint8_t>
                  static_cast<decltype(descriptor.extension_1->foe_fri)>(value);
          }}};
 
-constexpr DataItemField<cat048::TargetReportDescriptor, std::uint8_t>
+constexpr DataItemSetter<cat048::TargetReportDescriptor, std::uint8_t>
     kTargetReportDescriptorFieldsExtension2[] = {
         {.mask = kI048020Ext2AdsbMask,
          .setter =
@@ -145,7 +143,7 @@ constexpr DataItemField<cat048::TargetReportDescriptor, std::uint8_t>
              }
          }}};
 
-constexpr DataItemField<cat048::TargetReportDescriptor, std::uint8_t>
+constexpr DataItemSetter<cat048::TargetReportDescriptor, std::uint8_t>
     kTargetReportDescriptorFieldsExtension3[] = {
         {.mask = kI048020Ext3AcasxvMask,
          .setter =
@@ -163,7 +161,7 @@ constexpr DataItemField<cat048::TargetReportDescriptor, std::uint8_t>
              }
          }}};
 
-constexpr DataItemField<cat048::TargetReportDescriptor, std::uint8_t>
+constexpr DataItemSetter<cat048::TargetReportDescriptor, std::uint8_t>
     kTargetReportDescriptorFieldsExtension4[] = {
         {.mask = kI048020Ext4PoactMask,
          .setter =
@@ -189,7 +187,7 @@ constexpr DataItemField<cat048::TargetReportDescriptor, std::uint8_t>
              }
          }}};
 
-constexpr DataItemField<cat048::TargetReportDescriptor, std::uint8_t>
+constexpr DataItemSetter<cat048::TargetReportDescriptor, std::uint8_t>
     kTargetReportDescriptorFieldsExtension5[] = {
         {.mask = kI048020Ext5IrmxprMask,
          .setter =
@@ -207,9 +205,125 @@ constexpr DataItemField<cat048::TargetReportDescriptor, std::uint8_t>
              }
          }}};
 
+std::uint8_t encodeOptionalBool(const std::optional<bool> &value) {
+    if (!value.has_value()) {
+        return 0;
+    }
+    return static_cast<std::uint8_t>(kI048020EpMask | (*value ? kI048020ValMask : 0U));
+}
+
+template <typename TRecord, std::size_t N>
+std::uint8_t encodeFields(const DataItemGetter<TRecord, std::uint8_t> (&fields)[N],
+                          const TRecord &record) {
+    return getCategoryField(std::span<const DataItemGetter<TRecord, std::uint8_t>>{fields}, record);
+}
+
+constexpr DataItemGetter<cat048::TargetReportDescriptor, std::uint8_t> kBaseGetters[] = {
+    {kI048020TypMask,
+     [](const cat048::TargetReportDescriptor &value) -> std::uint8_t {
+         return static_cast<std::uint8_t>(value.type);
+     }},
+    {kI048020SimMask,
+     [](const cat048::TargetReportDescriptor &value) -> std::uint8_t {
+         return static_cast<std::uint8_t>(value.sim);
+     }},
+    {kI048020RdpMask,
+     [](const cat048::TargetReportDescriptor &value) -> std::uint8_t {
+         return static_cast<std::uint8_t>(value.rdp_chain);
+     }},
+    {kI048020SpiMask,
+     [](const cat048::TargetReportDescriptor &value) -> std::uint8_t {
+         return static_cast<std::uint8_t>(value.spi);
+     }},
+    {kI048020RabMask, [](const cat048::TargetReportDescriptor &value) -> std::uint8_t {
+         return static_cast<std::uint8_t>(value.rab);
+     }}};
+
+constexpr DataItemGetter<cat048::TargetReportDescriptorExtension1, std::uint8_t> kExt1Getters[] = {
+    {kI048020Ext1TstMask,
+     [](const cat048::TargetReportDescriptorExtension1 &value) -> std::uint8_t {
+         return value.tst;
+     }},
+    {kI048020Ext1ErrMask,
+     [](const cat048::TargetReportDescriptorExtension1 &value) -> std::uint8_t {
+         return value.err;
+     }},
+    {kI048020Ext1XppMask,
+     [](const cat048::TargetReportDescriptorExtension1 &value) -> std::uint8_t {
+         return value.xpp;
+     }},
+    {kI048020Ext1MeMask,
+     [](const cat048::TargetReportDescriptorExtension1 &value) -> std::uint8_t {
+         return value.me;
+     }},
+    {kI048020Ext1MiMask,
+     [](const cat048::TargetReportDescriptorExtension1 &value) -> std::uint8_t {
+         return value.mi;
+     }},
+    {kI048020Ext1FoeFriMask,
+     [](const cat048::TargetReportDescriptorExtension1 &value) -> std::uint8_t {
+         return static_cast<std::uint8_t>(value.foe_fri);
+     }}};
+
+constexpr DataItemGetter<cat048::TargetReportDescriptorExtension2, std::uint8_t> kExt2Getters[] = {
+    {kI048020Ext2AdsbMask,
+     [](const cat048::TargetReportDescriptorExtension2 &value) -> std::uint8_t {
+         return encodeOptionalBool(value.adsb_information_available);
+     }},
+    {kI048020Ext2ScnMask,
+     [](const cat048::TargetReportDescriptorExtension2 &value) -> std::uint8_t {
+         return encodeOptionalBool(value.scn_information_available);
+     }},
+    {kI048020Ext2PaiMask,
+     [](const cat048::TargetReportDescriptorExtension2 &value) -> std::uint8_t {
+         return encodeOptionalBool(value.pai_information_available);
+     }}};
+
+constexpr DataItemGetter<cat048::TargetReportDescriptorExtension3, std::uint8_t> kExt3Getters[] = {
+    {kI048020Ext3AcasxvMask,
+     [](const cat048::TargetReportDescriptorExtension3 &value) -> std::uint8_t {
+         if (!value.acas_extended_version_code.has_value()) {
+             return 0;
+         }
+         if (*value.acas_extended_version_code > kI048020Ext3AcasxvValMask) {
+             throw std::out_of_range("ACAS extended version code does not fit its field");
+         }
+         return static_cast<std::uint8_t>(kI048020Ext3AcasxvEpMask |
+                                          *value.acas_extended_version_code);
+     }},
+    {kI048020Ext3PoxprMask,
+     [](const cat048::TargetReportDescriptorExtension3 &value) -> std::uint8_t {
+         return encodeOptionalBool(value.po_transponder_capability_supported);
+     }}};
+
+constexpr DataItemGetter<cat048::TargetReportDescriptorExtension4, std::uint8_t> kExt4Getters[] = {
+    {kI048020Ext4PoactMask,
+     [](const cat048::TargetReportDescriptorExtension4 &value) -> std::uint8_t {
+         return encodeOptionalBool(value.po_active_for_current_plot);
+     }},
+    {kI048020Ext4DtfxprMask,
+     [](const cat048::TargetReportDescriptorExtension4 &value) -> std::uint8_t {
+         return encodeOptionalBool(value.basic_dataflash_supported);
+     }},
+    {kI048020Ext4DtfactMask,
+     [](const cat048::TargetReportDescriptorExtension4 &value) -> std::uint8_t {
+         return encodeOptionalBool(value.basic_dataflash_active_for_current_plot);
+     }}};
+
+constexpr DataItemGetter<cat048::TargetReportDescriptorExtension5, std::uint8_t> kExt5Getters[] = {
+    {kI048020Ext5IrmxprMask,
+     [](const cat048::TargetReportDescriptorExtension5 &value) -> std::uint8_t {
+         return encodeOptionalBool(value.irm_transponder_capable);
+     }},
+    {kI048020Ext5IrmactMask,
+     [](const cat048::TargetReportDescriptorExtension5 &value) -> std::uint8_t {
+         return encodeOptionalBool(value.irm_active_for_current_plot);
+     }}};
+
 cat048::TargetReportDescriptor decodeTargetReportDescriptor(core::AsterixStreamReader &reader) {
-    using TargetReportDescriptorField = DataItemField<cat048::TargetReportDescriptor, std::uint8_t>;
-    constexpr std::array<std::span<const TargetReportDescriptorField>, 6> fields = {
+    using TargetReportDescriptorSetter =
+        DataItemSetter<cat048::TargetReportDescriptor, std::uint8_t>;
+    constexpr std::array<std::span<const TargetReportDescriptorSetter>, 6> fields = {
         kTargetReportDescriptorFields,           kTargetReportDescriptorFieldsExtension1,
         kTargetReportDescriptorFieldsExtension2, kTargetReportDescriptorFieldsExtension3,
         kTargetReportDescriptorFieldsExtension4, kTargetReportDescriptorFieldsExtension5};
@@ -241,7 +355,7 @@ cat048::TargetReportDescriptor decodeTargetReportDescriptor(core::AsterixStreamR
 
         setCategoryField(fields[octet_position], descriptor, octet);
 
-        if ((octet & kFxMask) == 0) {
+        if ((octet & core::kFxMask) == 0) {
             break;
         }
         if (octet_position + 1 == fields.size()) {
@@ -251,24 +365,10 @@ cat048::TargetReportDescriptor decodeTargetReportDescriptor(core::AsterixStreamR
     }
     return descriptor;
 }
+
 } // namespace
 
-// I048/010 specific decoder
-bool decodeI048_010(core::AsterixStreamReader &reader, cat048::Cat48Record &record) {
-    try {
-        record.dsi = decodeDataSourceIdentifier(reader);
-    } catch (const std::out_of_range &error) {
-        std::cerr << error.what() << '\n';
-        return false;
-    }
-
-    return true;
-}
-
-// I048/020 specific decoder
-
 bool decodeI048_020(core::AsterixStreamReader &reader, cat048::Cat48Record &record) {
-
     try {
         const auto decoded_data = decodeTargetReportDescriptor(reader);
         record.target_report_descriptor = decoded_data;
@@ -281,6 +381,39 @@ bool decodeI048_020(core::AsterixStreamReader &reader, cat048::Cat48Record &reco
     }
 
     return true;
+}
+
+void encodeI048_020(const cat048::TargetReportDescriptor &trd, std::vector<std::byte> &output) {
+    std::array<std::uint8_t, 6> octets{};
+    octets[0] = encodeFields(kBaseGetters, trd);
+    std::size_t last_octet = 0;
+
+    if (trd.extension_1) {
+        octets[1] = encodeFields(kExt1Getters, *trd.extension_1);
+        last_octet = 1;
+    }
+    if (trd.extension_2) {
+        octets[2] = encodeFields(kExt2Getters, *trd.extension_2);
+        last_octet = 2;
+    }
+    if (trd.extension_3) {
+        octets[3] = encodeFields(kExt3Getters, *trd.extension_3);
+        last_octet = 3;
+    }
+    if (trd.extension_4) {
+        octets[4] = encodeFields(kExt4Getters, *trd.extension_4);
+        last_octet = 4;
+    }
+    if (trd.extension_5) {
+        octets[5] = encodeFields(kExt5Getters, *trd.extension_5);
+        last_octet = 5;
+    }
+
+    std::array<std::byte, 6> encoded{};
+    for (std::size_t i = 0; i <= last_octet; ++i) {
+        encoded[i] = static_cast<std::byte>(octets[i] | (i < last_octet ? core::kFxMask : 0U));
+    }
+    output.insert(output.end(), encoded.begin(), encoded.begin() + last_octet + 1);
 }
 
 } // namespace decoder
