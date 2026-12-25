@@ -7,3 +7,7 @@ extensions are encoded with zero fields when a later extension is present.
 I048/040 polar position values use meters for `rho_m` and degrees for
 `theta_degrees`. The encoder and decoder convert them to and from the ASTERIX
 wire representation.
+
+I048/050 and I048/070 support Mode-2 and Mode-3/A code encoding and decoding.
+I048/090 supports Flight Level encoding and decoding; `FlightLevel::flight_level_ft` stores the
+value in feet.

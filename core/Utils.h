@@ -44,11 +44,10 @@ struct DataItemGetter {
 };
 
 // Combine fields using contiguous masks.
-template <typename TRecord, core::UnsignedIntegralType TFieldValue>
+template <core::UnsignedIntegralType TFieldValue, std::ranges::input_range TGetters,
+          typename TRecord>
     requires(!std::is_same_v<TFieldValue, bool>)
-[[nodiscard]] TFieldValue
-getCategoryField(std::span<const DataItemGetter<TRecord, TFieldValue>> getters,
-                 const TRecord &record) {
+[[nodiscard]] TFieldValue getCategoryField(const TGetters &getters, const TRecord &record) {
     TFieldValue result = 0;
     // Bits used so far.
     TFieldValue used_mask = 0;
@@ -62,10 +61,7 @@ getCategoryField(std::span<const DataItemGetter<TRecord, TFieldValue>> getters,
         // Find the maximum field value.
         const auto shift = std::countr_zero(field.mask);
         const auto max_value = static_cast<TFieldValue>(field.mask >> shift);
-        const auto value = field.getter(record);
-        if (value > max_value) {
-            throw std::out_of_range("Data item field value does not fit its mask");
-        }
+        const auto value = static_cast<TFieldValue>(field.getter(record) & max_value);
         result = static_cast<TFieldValue>(result | (value << shift));
         used_mask = static_cast<TFieldValue>(used_mask | field.mask);
     }

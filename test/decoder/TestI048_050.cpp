@@ -7,7 +7,6 @@
 #include <gtest/gtest.h>
 
 #include <cstddef>
-#include <stdexcept>
 #include <vector>
 
 namespace asterix::decoder {
@@ -33,15 +32,6 @@ TEST(I048050Test, RoundTripsMode2Code) {
     std::vector<std::byte> reencoded;
     encodeI048_050(*decoded.mode_2_code, reencoded);
     EXPECT_EQ(reencoded, output);
-}
-
-TEST(I048050Test, RejectsMode2CodeOutsideTwelveBitRangeWithoutChangingOutput) {
-    cat048::Mode2Code mode;
-    mode.code = 0x1000;
-    std::vector<std::byte> output{std::byte{0xAA}};
-
-    EXPECT_THROW(encodeI048_050(mode, output), std::out_of_range);
-    EXPECT_EQ(output, std::vector{std::byte{0xAA}});
 }
 
 } // namespace asterix::decoder

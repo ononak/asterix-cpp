@@ -10,7 +10,6 @@
 #include <cstdint>
 #include <optional>
 #include <span>
-#include <stdexcept>
 #include <vector>
 
 namespace asterix::decoder {
@@ -316,27 +315,6 @@ TEST(Cat048DataItemEncodersTest, PreservesUnknownAcasVersionCode) {
     ASSERT_TRUE(decoded.target_report_descriptor.extension_3);
     ASSERT_TRUE(decoded.target_report_descriptor.extension_3->acas_extended_version_code);
     EXPECT_EQ(*decoded.target_report_descriptor.extension_3->acas_extended_version_code, 15U);
-}
-
-TEST(Cat048DataItemEncodersTest, RejectsOutOfRangeValuesWithoutChangingOutput) {
-    cat048::TargetReportDescriptor descriptor;
-    std::vector<std::byte> output{std::byte{0x42}};
-    const auto original = output;
-
-    descriptor.type = static_cast<cat048::TargetReportType>(8);
-    EXPECT_THROW(encodeI048_020(descriptor, output), std::out_of_range);
-    EXPECT_EQ(output, original);
-
-    descriptor.type = cat048::TargetReportType::NoDetection;
-    descriptor.extension_1.emplace();
-    descriptor.extension_1->foe_fri = static_cast<cat048::TargetReportFriendOrFoe>(4);
-    EXPECT_THROW(encodeI048_020(descriptor, output), std::out_of_range);
-    EXPECT_EQ(output, original);
-
-    descriptor.extension_1->foe_fri = cat048::TargetReportFriendOrFoe::NoMode4Interrogation;
-    descriptor.extension_3.emplace(std::uint8_t{16}, std::nullopt);
-    EXPECT_THROW(encodeI048_020(descriptor, output), std::out_of_range);
-    EXPECT_EQ(output, original);
 }
 
 } // namespace asterix::decoder

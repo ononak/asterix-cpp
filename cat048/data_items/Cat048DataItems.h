@@ -6,14 +6,20 @@
 
 namespace asterix::core {
 class AsterixStreamReader;
-struct Dsi;
 } // namespace asterix::core
+
+namespace asterix::cat_common {
+struct Dsi;
+struct TimeOfDay;
+} // namespace asterix::cat_common
 
 namespace asterix::cat048 {
 struct CalculatedPositionInCartesianCoordinates;
 struct Cat48Record;
+struct FlightLevel;
 struct MeasuredPositionInPolarCoordinates;
 struct Mode2Code;
+struct Mode3ACode;
 struct TargetReportDescriptor;
 struct WarningErrorConditions;
 } // namespace asterix::cat048
@@ -26,8 +32,11 @@ namespace asterix::decoder {
 [[nodiscard]] bool decodeI048_040(core::AsterixStreamReader &reader, cat048::Cat48Record &record);
 [[nodiscard]] bool decodeI048_042(core::AsterixStreamReader &reader, cat048::Cat48Record &record);
 [[nodiscard]] bool decodeI048_050(core::AsterixStreamReader &reader, cat048::Cat48Record &record);
+[[nodiscard]] bool decodeI048_070(core::AsterixStreamReader &reader, cat048::Cat48Record &record);
+[[nodiscard]] bool decodeI048_090(core::AsterixStreamReader &reader, cat048::Cat48Record &record);
+[[nodiscard]] bool decodeI048_140(core::AsterixStreamReader &reader, cat048::Cat48Record &record);
 
-void encodeI048_010(const core::Dsi &dsi, std::vector<std::byte> &output);
+void encodeI048_010(const cat_common::Dsi &dsi, std::vector<std::byte> &output);
 void encodeI048_020(const cat048::TargetReportDescriptor &trd, std::vector<std::byte> &output);
 void encodeI048_030(const cat048::WarningErrorConditions &conditions,
                     std::vector<std::byte> &output);
@@ -36,6 +45,9 @@ void encodeI048_040(const cat048::MeasuredPositionInPolarCoordinates &position,
 void encodeI048_042(const cat048::CalculatedPositionInCartesianCoordinates &position,
                     std::vector<std::byte> &output);
 void encodeI048_050(const cat048::Mode2Code &mode_2_code, std::vector<std::byte> &output);
+void encodeI048_070(const cat048::Mode3ACode &mode_3a_code, std::vector<std::byte> &output);
+void encodeI048_090(const cat048::FlightLevel &flight_level, std::vector<std::byte> &output);
+void encodeI048_140(const cat_common::TimeOfDay &time_of_day, std::vector<std::byte> &output);
 
 } // namespace asterix::decoder
 

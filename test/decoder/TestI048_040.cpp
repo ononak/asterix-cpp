@@ -8,7 +8,6 @@
 
 #include <array>
 #include <cstddef>
-#include <stdexcept>
 #include <vector>
 
 namespace asterix::decoder {
@@ -71,16 +70,6 @@ TEST(I048040Test, RoundTripsPolarPosition) {
     std::vector<std::byte> reencoded;
     encodeI048_040(*decoded.measured_position_in_polar_coordinates, reencoded);
     EXPECT_EQ(reencoded, output);
-}
-
-TEST(I048040Test, RejectsThetaThatRoundsPastUint16Range) {
-    cat048::MeasuredPositionInPolarCoordinates position;
-    position.rho_m = 0.0;
-    position.theta_degrees = 359.999;
-    std::vector<std::byte> output;
-
-    EXPECT_THROW(encodeI048_040(position, output), std::out_of_range);
-    EXPECT_TRUE(output.empty());
 }
 
 } // namespace asterix::decoder

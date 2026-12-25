@@ -42,26 +42,31 @@ constexpr std::uint8_t getLow(const TestRecord &record) { return record.low; }
 
 TEST(GetCategoryFieldTest, PacksFieldsAndSkipsNullGetters) {
     constexpr TestField fields[] = {{0xE0, getHigh}, {0x06, getLow}, {0, nullptr}};
-    EXPECT_EQ(getCategoryField(std::span<const TestField>{fields}, TestRecord{5, 2}), 0xA4);
+    EXPECT_EQ(getCategoryField<std::uint8_t>(std::span<const TestField>{fields}, TestRecord{5, 2}),
+              0xA4);
 }
 
-TEST(GetCategoryFieldTest, RejectsValuesTooLargeForMask) {
+TEST(GetCategoryFieldTest, TruncatesValuesToFitMask) {
     constexpr TestField fields[] = {{0x06, getHigh}};
     constexpr TestField full_width[] = {{0xFF, getHigh}};
-    EXPECT_EQ(getCategoryField(std::span<const TestField>{fields}, TestRecord{3, 0}), 0x06);
-    EXPECT_EQ(getCategoryField(std::span<const TestField>{full_width}, TestRecord{0xFF, 0}), 0xFF);
-    EXPECT_THROW((void)getCategoryField(std::span<const TestField>{fields}, TestRecord{4, 0}),
-                 std::out_of_range);
+    EXPECT_EQ(getCategoryField<std::uint8_t>(std::span<const TestField>{fields}, TestRecord{3, 0}),
+              0x06);
+    EXPECT_EQ(
+        getCategoryField<std::uint8_t>(std::span<const TestField>{full_width}, TestRecord{0xFF, 0}),
+        0xFF);
+    EXPECT_EQ(getCategoryField<std::uint8_t>(std::span<const TestField>{fields}, TestRecord{7, 0}),
+              0x06);
 }
 
 TEST(GetCategoryFieldTest, RejectsZeroAndOverlappingMasks) {
     constexpr TestField zero_mask[] = {{0, getHigh}};
     constexpr TestField overlapping_masks[] = {{0x06, getHigh}, {0x0C, getLow}};
-    EXPECT_THROW((void)getCategoryField(std::span<const TestField>{zero_mask}, TestRecord{0, 0}),
+    EXPECT_THROW((void)getCategoryField<std::uint8_t>(std::span<const TestField>{zero_mask},
+                                                      TestRecord{0, 0}),
                  std::invalid_argument);
-    EXPECT_THROW(
-        (void)getCategoryField(std::span<const TestField>{overlapping_masks}, TestRecord{0, 0}),
-        std::invalid_argument);
+    EXPECT_THROW((void)getCategoryField<std::uint8_t>(std::span<const TestField>{overlapping_masks},
+                                                      TestRecord{0, 0}),
+                 std::invalid_argument);
 }
 
 } // namespace

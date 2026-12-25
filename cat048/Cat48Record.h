@@ -2,6 +2,7 @@
 #define CAT048_CAT48RECORD_H
 
 #include "cat048/Types.h"
+#include "cat_common/Types.h"
 #include "core/AsterixProtocol.h"
 #include "core/CategoryRecord.h"
 
@@ -19,6 +20,9 @@ struct Cat48Record : public asterix::core::CategoryRecord {
     std::optional<CalculatedPositionInCartesianCoordinates>
         calculated_position_in_cartesian_coordinates;
     std::optional<Mode2Code> mode_2_code;
+    std::optional<Mode3ACode> mode_3a_code;
+    std::optional<FlightLevel> flight_level;
+    std::optional<cat_common::TimeOfDay> time_of_day;
 };
 
 } // namespace cat048
