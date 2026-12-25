@@ -15,6 +15,10 @@ struct Cat48Record : public asterix::core::CategoryRecord {
     Dsi dsi;
     TargetReportDescriptor target_report_descriptor;
     std::optional<WarningErrorConditions> warning_error_conditions;
+    std::optional<MeasuredPositionInPolarCoordinates> measured_position_in_polar_coordinates;
+    std::optional<CalculatedPositionInCartesianCoordinates>
+        calculated_position_in_cartesian_coordinates;
+    std::optional<Mode2Code> mode_2_code;
 };
 
 } // namespace cat048

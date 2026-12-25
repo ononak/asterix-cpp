@@ -7,6 +7,8 @@
 namespace asterix::core {
 
 inline constexpr std::uint8_t kFxMask = 0x01;
+inline constexpr std::uint8_t kOctetBits = 8;
+inline constexpr std::uint8_t kOctetMask = 0xFF;
 
 enum class AsterixMessageCategory : std::size_t {
     Cat034 = 34,

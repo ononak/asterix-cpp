@@ -83,8 +83,24 @@ struct TargetReportDescriptor {
 };
 
 struct WarningErrorConditions {
-    // Seven-bit codes, without FX bits.
     std::vector<std::uint8_t> codes;
+};
+
+struct MeasuredPositionInPolarCoordinates {
+    double rho_m = 0.0;
+    double theta_degrees = 0.0;
+};
+
+struct CalculatedPositionInCartesianCoordinates {
+    double x_m = 0.0;
+    double y_m = 0.0;
+};
+
+struct Mode2Code {
+    std::uint16_t code = 0;
+    bool v = false;
+    bool g = false;
+    bool l = false;
 };
 
 } // namespace cat048

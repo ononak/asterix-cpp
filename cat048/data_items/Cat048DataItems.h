@@ -10,7 +10,10 @@ struct Dsi;
 } // namespace asterix::core
 
 namespace asterix::cat048 {
+struct CalculatedPositionInCartesianCoordinates;
 struct Cat48Record;
+struct MeasuredPositionInPolarCoordinates;
+struct Mode2Code;
 struct TargetReportDescriptor;
 struct WarningErrorConditions;
 } // namespace asterix::cat048
@@ -20,11 +23,19 @@ namespace asterix::decoder {
 [[nodiscard]] bool decodeI048_010(core::AsterixStreamReader &reader, cat048::Cat48Record &record);
 [[nodiscard]] bool decodeI048_020(core::AsterixStreamReader &reader, cat048::Cat48Record &record);
 [[nodiscard]] bool decodeI048_030(core::AsterixStreamReader &reader, cat048::Cat48Record &record);
+[[nodiscard]] bool decodeI048_040(core::AsterixStreamReader &reader, cat048::Cat48Record &record);
+[[nodiscard]] bool decodeI048_042(core::AsterixStreamReader &reader, cat048::Cat48Record &record);
+[[nodiscard]] bool decodeI048_050(core::AsterixStreamReader &reader, cat048::Cat48Record &record);
 
 void encodeI048_010(const core::Dsi &dsi, std::vector<std::byte> &output);
 void encodeI048_020(const cat048::TargetReportDescriptor &trd, std::vector<std::byte> &output);
 void encodeI048_030(const cat048::WarningErrorConditions &conditions,
                     std::vector<std::byte> &output);
+void encodeI048_040(const cat048::MeasuredPositionInPolarCoordinates &position,
+                    std::vector<std::byte> &output);
+void encodeI048_042(const cat048::CalculatedPositionInCartesianCoordinates &position,
+                    std::vector<std::byte> &output);
+void encodeI048_050(const cat048::Mode2Code &mode_2_code, std::vector<std::byte> &output);
 
 } // namespace asterix::decoder
 

@@ -2,6 +2,7 @@
 #define CORE_UTILS_H
 
 #include <bit>
+#include <ranges>
 #include <span>
 #include <stdexcept>
 #include <type_traits>
@@ -24,10 +25,9 @@ template <typename TRecord, typename TFieldValue> struct DataItemSetter {
     Setter setter;
 };
 
-template <typename TRecord, typename TFieldValue>
-void setCategoryField(std::span<const DataItemSetter<TRecord, TFieldValue>> setters,
-                      TRecord &record, TFieldValue value) {
-    for (auto &field : setters) {
+template <std::ranges::input_range TSetters, typename TRecord, typename TFieldValue>
+void setCategoryField(const TSetters &setters, TRecord &record, TFieldValue value) {
+    for (const auto &field : setters) {
         if (field.setter) {
             const auto v = core::extractBits(value, field.mask);
             field.setter(record, v);
