@@ -23,7 +23,7 @@ bool decodeI048_010(core::AsterixStreamReader &reader, cat048::Cat48Record &reco
     return true;
 }
 
-void encodeI048_010(const core::Dsi &dsi, std::vector<std::byte> &output) {
+void encodeI048_010(const cat_common::Dsi &dsi, std::vector<std::byte> &output) {
     cat_common::data_items::encodeDsi(dsi, output);
 }
 

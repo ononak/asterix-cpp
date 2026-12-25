@@ -215,7 +215,8 @@ std::uint8_t encodeOptionalBool(const std::optional<bool> &value) {
 template <typename TRecord, std::size_t N>
 std::uint8_t encodeFields(const DataItemGetter<TRecord, std::uint8_t> (&fields)[N],
                           const TRecord &record) {
-    return getCategoryField(std::span<const DataItemGetter<TRecord, std::uint8_t>>{fields}, record);
+    return getCategoryField<std::uint8_t>(
+        std::span<const DataItemGetter<TRecord, std::uint8_t>>{fields}, record);
 }
 
 constexpr DataItemGetter<cat048::TargetReportDescriptor, std::uint8_t> kBaseGetters[] = {
@@ -285,11 +286,9 @@ constexpr DataItemGetter<cat048::TargetReportDescriptorExtension3, std::uint8_t>
          if (!value.acas_extended_version_code.has_value()) {
              return 0;
          }
-         if (*value.acas_extended_version_code > kI048020Ext3AcasxvValMask) {
-             throw std::out_of_range("ACAS extended version code does not fit its field");
-         }
-         return static_cast<std::uint8_t>(kI048020Ext3AcasxvEpMask |
-                                          *value.acas_extended_version_code);
+         return static_cast<std::uint8_t>(
+             kI048020Ext3AcasxvEpMask |
+             (*value.acas_extended_version_code & kI048020Ext3AcasxvValMask));
      }},
     {kI048020Ext3PoxprMask,
      [](const cat048::TargetReportDescriptorExtension3 &value) -> std::uint8_t {

@@ -1,7 +1,7 @@
 #ifndef CAT_COMMON_DATA_ITEMS_DATASOURCEIDENTIFIER_H
 #define CAT_COMMON_DATA_ITEMS_DATASOURCEIDENTIFIER_H
 
-#include "core/Types.h"
+#include "cat_common/Types.h"
 
 #include <cstddef>
 #include <vector>
@@ -14,9 +14,9 @@ namespace asterix::cat_common::data_items {
 
 constexpr std::size_t kDsiByteSize = 2;
 
-[[nodiscard]] core::Dsi decodeDsi(core::AsterixStreamReader &reader);
+[[nodiscard]] Dsi decodeDsi(core::AsterixStreamReader &reader);
 
-void encodeDsi(const core::Dsi &dsi, std::vector<std::byte> &output);
+void encodeDsi(const Dsi &dsi, std::vector<std::byte> &output);
 
 } // namespace asterix::cat_common::data_items
 

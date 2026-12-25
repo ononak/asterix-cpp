@@ -6,7 +6,6 @@
 #include "core/AsterixStreamReader.h"
 #include "core/Utils.h"
 
-#include <bit>
 #include <cstddef>
 #include <cstdint>
 #include <iostream>
@@ -33,6 +32,18 @@ constexpr DataItemSetter<cat048::Mode2Code, std::uint16_t> kMode2Setter[]{
     {.mask = kLMask,
      .setter = [](cat048::Mode2Code &record, std::uint16_t value) { record.l = value; }}};
 
+constexpr DataItemGetter<cat048::Mode2Code, std::uint16_t> kMode2Getter[]{
+    {.mask = kCodeMask, .getter = [](const cat048::Mode2Code &record) { return record.code; }},
+    {.mask = kVMask,
+     .getter =
+         [](const cat048::Mode2Code &record) { return static_cast<std::uint16_t>(record.v); }},
+    {.mask = kGMask,
+     .getter =
+         [](const cat048::Mode2Code &record) { return static_cast<std::uint16_t>(record.g); }},
+    {.mask = kLMask, .getter = [](const cat048::Mode2Code &record) {
+         return static_cast<std::uint16_t>(record.l);
+     }}};
+
 } // namespace
 
 bool decodeI048_050(core::AsterixStreamReader &reader, cat048::Cat48Record &record) {
@@ -49,15 +60,7 @@ bool decodeI048_050(core::AsterixStreamReader &reader, cat048::Cat48Record &reco
 }
 
 void encodeI048_050(const cat048::Mode2Code &mode, std::vector<std::byte> &data) {
-    if (mode.code > kCodeMask) {
-        throw std::out_of_range("Mode-2 code does not fit its 12-bit field");
-    }
-
-    std::uint16_t mode2raw = 0;
-    mode2raw = static_cast<std::uint16_t>((mode.code & kCodeMask) |
-                                          ((mode.v << std::countr_zero(kVMask)) & kVMask) |
-                                          ((mode.g << std::countr_zero(kGMask)) & kGMask) |
-                                          ((mode.l << std::countr_zero(kLMask)) & kLMask));
+    std::uint16_t mode2raw = getCategoryField<std::uint16_t>(kMode2Getter, mode);
 
     data.push_back(static_cast<std::byte>((mode2raw >> core::kOctetBits) & core::kOctetMask));
     data.push_back(static_cast<std::byte>(mode2raw & core::kOctetMask));

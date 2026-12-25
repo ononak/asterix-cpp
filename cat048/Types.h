@@ -1,7 +1,7 @@
 #ifndef CAT048_TYPES_H
 #define CAT048_TYPES_H
 
-#include "core/Types.h"
+#include "cat_common/Types.h"
 
 #include <cstdint>
 #include <optional>
@@ -10,7 +10,7 @@
 namespace asterix {
 namespace cat048 {
 
-using Dsi = core::Dsi;
+using Dsi = cat_common::Dsi;
 
 enum class TargetReportType : std::uint8_t {
     NoDetection = 0x00,
@@ -101,6 +101,19 @@ struct Mode2Code {
     bool v = false;
     bool g = false;
     bool l = false;
+};
+
+struct Mode3ACode {
+    std::uint16_t code = 0;
+    bool v = false;
+    bool g = false;
+    bool l = false;
+};
+
+struct FlightLevel {
+    double flight_level_ft = 0.0;
+    bool v = false;
+    bool g = false;
 };
 
 } // namespace cat048
