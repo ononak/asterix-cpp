@@ -2,13 +2,23 @@ cmake_minimum_required(VERSION 3.20)
 
 project(asterix_cpp LANGUAGES CXX)
 
+if(MSVC)
+    add_compile_options(/W4 /WX)
+elseif(CMAKE_CXX_COMPILER_ID MATCHES "^(AppleClang|Clang|GNU)$")
+    add_compile_options(-Wall -Wextra -Wpedantic -Werror)
+else()
+    message(WARNING "Warnings-as-errors flags are not configured for ${CMAKE_CXX_COMPILER_ID}")
+endif()
+
 file(GLOB ASTERIX_LIBRARY_FILES CONFIGURE_DEPENDS
     "${CMAKE_CURRENT_SOURCE_DIR}/cat048/*.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/cat048/*.h"
+    "${CMAKE_CURRENT_SOURCE_DIR}/cat048/data_items/*.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/cat048/data_items/*.h"
+    "${CMAKE_CURRENT_SOURCE_DIR}/cat_common/data_items/*.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/cat_common/data_items/*.h"
     "${CMAKE_CURRENT_SOURCE_DIR}/core/*.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/core/*.h"
-    "${CMAKE_CURRENT_SOURCE_DIR}/decoder/*.cpp"
-    "${CMAKE_CURRENT_SOURCE_DIR}/decoder/*.h"
     "${CMAKE_CURRENT_SOURCE_DIR}/model/*.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/model/*.h"
     "${CMAKE_CURRENT_SOURCE_DIR}/utils/*.cpp"

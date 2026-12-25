@@ -5,7 +5,7 @@
 
 namespace asterix::core {
 
-struct DataSourceIdentifier {
+struct Dsi {
     std::uint8_t sac = 0;
     std::uint8_t sic = 0;
 };

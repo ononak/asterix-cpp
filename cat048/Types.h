@@ -5,11 +5,12 @@
 
 #include <cstdint>
 #include <optional>
+#include <vector>
 
 namespace asterix {
 namespace cat048 {
 
-using DataSourceIdentifier = core::DataSourceIdentifier;
+using Dsi = core::Dsi;
 
 enum class TargetReportType : std::uint8_t {
     NoDetection = 0x00,
@@ -79,6 +80,27 @@ struct TargetReportDescriptor {
     std::optional<TargetReportDescriptorExtension3> extension_3;
     std::optional<TargetReportDescriptorExtension4> extension_4;
     std::optional<TargetReportDescriptorExtension5> extension_5;
+};
+
+struct WarningErrorConditions {
+    std::vector<std::uint8_t> codes;
+};
+
+struct MeasuredPositionInPolarCoordinates {
+    double rho_m = 0.0;
+    double theta_degrees = 0.0;
+};
+
+struct CalculatedPositionInCartesianCoordinates {
+    double x_m = 0.0;
+    double y_m = 0.0;
+};
+
+struct Mode2Code {
+    std::uint16_t code = 0;
+    bool v = false;
+    bool g = false;
+    bool l = false;
 };
 
 } // namespace cat048

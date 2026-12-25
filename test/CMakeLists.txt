@@ -16,8 +16,12 @@ target_link_libraries(stream_reader_tests PRIVATE asterix_cpp GTest::gtest_main)
 gtest_discover_tests(stream_reader_tests)
 
 add_executable(data_item_decoder_tests
-    decoder/TestCat048DataItemDecoders.cpp
     decoder/TestCommonDataItemDecoders.cpp
+    decoder/TestI048_010.cpp
+    decoder/TestI048_020.cpp
+    decoder/TestI048_030.cpp
+    decoder/TestI048_040.cpp
+    decoder/TestI048_050.cpp
 )
 set_target_properties(data_item_decoder_tests PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/bin"
