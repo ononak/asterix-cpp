@@ -13,6 +13,8 @@
   and data members with `snake_case`. Name constants with `kPascalCase`, and
   write acronyms as words in type names and lowercase in identifiers unless
   ASTERIX wire naming requires otherwise.
+- During code reviews, flag inconsistencies with the repository's naming and
+  coding-style conventions, with specific file locations.
 - Add Google Test tests for each class implementation and its meaningful
   behavior and edge cases. Keep tests alongside existing tests in `test/`.
 - Add round-trip tests when applicable, alongside known-byte and error tests.

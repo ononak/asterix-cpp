@@ -116,6 +116,10 @@ struct FlightLevel {
     bool g = false;
 };
 
+struct TrackNumber {
+    std::uint16_t number = 0;
+};
+
 } // namespace cat048
 } // namespace asterix
 
