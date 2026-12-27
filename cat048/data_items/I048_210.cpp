@@ -3,6 +3,7 @@
 #include "cat048/Cat48Record.h"
 #include "cat048/Types.h"
 #include "core/AsterixStreamReader.h"
+#include "core/Units.h"
 
 #include <cstddef>
 #include <iostream>
@@ -13,9 +14,9 @@ namespace asterix::decoder {
 
 namespace {
 constexpr std::size_t kFieldSize = 1;
-constexpr double kMetersPerPositionLsb = 1852.0 / 128.0;
-constexpr double kMetersPerSecondPerSpeedLsb = 1852.0 / (1U << 14);
-constexpr double kDegreesPerHeadingLsb = 360.0 / (1U << 12);
+constexpr double kMetersPerPositionLsb = core::kMetersPerNauticalMile / 128.0;
+constexpr double kMetersPerSecondPerSpeedLsb = core::kMetersPerNauticalMile / (1U << 14);
+constexpr double kDegreesPerHeadingLsb = core::kDegreesPerFullTurn / (1U << 12);
 } // namespace
 
 bool decodeI048_210(core::AsterixStreamReader &reader, cat048::Cat48Record &record) {

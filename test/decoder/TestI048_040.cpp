@@ -13,7 +13,7 @@
 namespace asterix::decoder {
 
 TEST(I048040Test, DecodesKnownBytes) {
-    const std::array bytes{std::byte{0x00}, std::byte{0x80}, std::byte{0x40}, std::byte{0x00}};
+    const std::array bytes{std::byte{0x01}, std::byte{0x00}, std::byte{0x40}, std::byte{0x00}};
     core::AsterixStreamReader reader{bytes};
     cat048::Cat48Record record;
 
@@ -45,14 +45,24 @@ TEST(I048040Test, EncodesKnownBytes) {
 
     encodeI048_040(position, output);
 
-    const std::vector expected{std::byte{0xAA}, std::byte{0x00}, std::byte{0x80}, std::byte{0x40},
+    const std::vector expected{std::byte{0xAA}, std::byte{0x01}, std::byte{0x00}, std::byte{0x40},
                                std::byte{0x00}};
+    EXPECT_EQ(output, expected);
+}
+
+TEST(I048040Test, EncodingKeepsLowTwoBytesOfRawValues) {
+    const cat048::MeasuredPositionInPolarCoordinates position{.rho_m = 65537.0 * (1852.0 / 256.0),
+                                                              .theta_degrees = 360.0};
+    std::vector<std::byte> output;
+    encodeI048_040(position, output);
+
+    const std::vector expected{std::byte{0x00}, std::byte{0x01}, std::byte{0x00}, std::byte{0x00}};
     EXPECT_EQ(output, expected);
 }
 
 TEST(I048040Test, RoundTripsPolarPosition) {
     cat048::MeasuredPositionInPolarCoordinates original;
-    original.rho_m = 256.0 * (1852.0 / 128.0);
+    original.rho_m = 256.0 * (1852.0 / 256.0);
     original.theta_degrees = 90.0;
     std::vector<std::byte> output;
 

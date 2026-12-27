@@ -2,14 +2,15 @@
 
 #include "cat048/Cat48Record.h"
 #include "cat048/Types.h"
-#include "core/AsterixProtocol.h"
 #include "core/AsterixStreamReader.h"
 #include "core/Utils.h"
 
+#include <algorithm>
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
 #include <iostream>
+#include <iterator>
 #include <stdexcept>
 #include <vector>
 
@@ -23,7 +24,7 @@ constexpr std::uint16_t kFlightLevelSignMask = 0x2000;
 constexpr std::uint16_t kFlightLevelMask = 0x3FFF;
 constexpr double kFeetPerFlightLevelLsb = 25.0;
 
-constexpr DataItemSetter<cat048::FlightLevel, std::uint16_t> kFlightLevelSetter[]{
+constexpr core::DataItemSetter<cat048::FlightLevel, std::uint16_t> kFlightLevelSetter[]{
     {.mask = kVMask,
      .setter = [](cat048::FlightLevel &record, std::uint16_t value) { record.v = value; }},
     {.mask = kGMask,
@@ -36,7 +37,7 @@ constexpr DataItemSetter<cat048::FlightLevel, std::uint16_t> kFlightLevelSetter[
          record.flight_level_ft = raw * kFeetPerFlightLevelLsb;
      }}};
 
-constexpr DataItemGetter<cat048::FlightLevel, std::uint16_t> kFlightLevelGetter[]{
+constexpr core::DataItemGetter<cat048::FlightLevel, std::uint16_t> kFlightLevelGetter[]{
     {.mask = kVMask,
      .getter =
          [](const cat048::FlightLevel &record) { return static_cast<std::uint16_t>(record.v); }},
@@ -55,7 +56,7 @@ bool decodeI048_090(core::AsterixStreamReader &reader, cat048::Cat48Record &reco
     try {
         const auto raw = static_cast<std::uint16_t>(reader.readUnsignedBE(kDataSize));
         cat048::FlightLevel flight_level;
-        setCategoryField(kFlightLevelSetter, flight_level, raw);
+        core::setCategoryField(kFlightLevelSetter, flight_level, raw);
         record.flight_level = flight_level;
         return true;
     } catch (const std::out_of_range &error) {
@@ -65,9 +66,9 @@ bool decodeI048_090(core::AsterixStreamReader &reader, cat048::Cat48Record &reco
 }
 
 void encodeI048_090(const cat048::FlightLevel &flight_level, std::vector<std::byte> &output) {
-    const auto raw = getCategoryField<std::uint16_t>(kFlightLevelGetter, flight_level);
-    output.push_back(static_cast<std::byte>((raw >> core::kOctetBits) & core::kOctetMask));
-    output.push_back(static_cast<std::byte>(raw & core::kOctetMask));
+    const auto raw = core::getCategoryField<std::uint16_t>(kFlightLevelGetter, flight_level);
+    const auto bytes = core::asBytes(raw);
+    std::ranges::copy(bytes, std::back_inserter(output));
 }
 
 } // namespace asterix::decoder

@@ -2,13 +2,14 @@
 
 #include "cat048/Cat48Record.h"
 #include "cat048/Types.h"
-#include "core/AsterixProtocol.h"
 #include "core/AsterixStreamReader.h"
 #include "core/Utils.h"
 
+#include <algorithm>
 #include <cstddef>
 #include <cstdint>
 #include <iostream>
+#include <iterator>
 #include <stdexcept>
 #include <vector>
 
@@ -22,7 +23,7 @@ constexpr std::uint16_t kCodeMask = 0x0FFF;
 
 constexpr std::uint8_t kMode2DataSize = 2;
 
-constexpr DataItemSetter<cat048::Mode2Code, std::uint16_t> kMode2Setter[]{
+constexpr core::DataItemSetter<cat048::Mode2Code, std::uint16_t> kMode2Setter[]{
     {.mask = kCodeMask,
      .setter = [](cat048::Mode2Code &record, std::uint16_t value) { record.code = value; }},
     {.mask = kVMask,
@@ -32,7 +33,7 @@ constexpr DataItemSetter<cat048::Mode2Code, std::uint16_t> kMode2Setter[]{
     {.mask = kLMask,
      .setter = [](cat048::Mode2Code &record, std::uint16_t value) { record.l = value; }}};
 
-constexpr DataItemGetter<cat048::Mode2Code, std::uint16_t> kMode2Getter[]{
+constexpr core::DataItemGetter<cat048::Mode2Code, std::uint16_t> kMode2Getter[]{
     {.mask = kCodeMask, .getter = [](const cat048::Mode2Code &record) { return record.code; }},
     {.mask = kVMask,
      .getter =
@@ -49,8 +50,8 @@ constexpr DataItemGetter<cat048::Mode2Code, std::uint16_t> kMode2Getter[]{
 bool decodeI048_050(core::AsterixStreamReader &reader, cat048::Cat48Record &record) {
 
     try {
-        auto mode2raw = static_cast<std::uint16_t>(reader.readUnsignedBE(kMode2DataSize));
-        setCategoryField(kMode2Setter, record.mode_2_code.emplace(), mode2raw);
+        auto mode2_raw = static_cast<std::uint16_t>(reader.readUnsignedBE(kMode2DataSize));
+        core::setCategoryField(kMode2Setter, record.mode_2_code.emplace(), mode2_raw);
 
         return true;
     } catch (const std::out_of_range &error) {
@@ -60,10 +61,10 @@ bool decodeI048_050(core::AsterixStreamReader &reader, cat048::Cat48Record &reco
 }
 
 void encodeI048_050(const cat048::Mode2Code &mode, std::vector<std::byte> &data) {
-    std::uint16_t mode2raw = getCategoryField<std::uint16_t>(kMode2Getter, mode);
+    std::uint16_t mode2_raw = core::getCategoryField<std::uint16_t>(kMode2Getter, mode);
 
-    data.push_back(static_cast<std::byte>((mode2raw >> core::kOctetBits) & core::kOctetMask));
-    data.push_back(static_cast<std::byte>(mode2raw & core::kOctetMask));
+    const auto mode2_bytes = core::asBytes(mode2_raw);
+    std::ranges::copy(mode2_bytes, std::back_inserter(data));
 }
 
 } // namespace asterix::decoder
