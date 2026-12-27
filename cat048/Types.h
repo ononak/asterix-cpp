@@ -150,6 +150,13 @@ struct CalculatedTrackVelocityInPolarCoordinates {
     double heading_degrees = 0.0;
 };
 
+struct TrackQuality {
+    double sigma_x_m = 0.0;
+    double sigma_y_m = 0.0;
+    double sigma_groundspeed_m_per_s = 0.0;
+    double sigma_heading_degrees = 0.0;
+};
+
 } // namespace cat048
 } // namespace asterix
 
