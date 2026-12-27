@@ -2,20 +2,23 @@
 
 #include "cat048/Cat48Record.h"
 #include "cat048/Types.h"
-#include "core/AsterixProtocol.h"
 #include "core/AsterixStreamReader.h"
+#include "core/Units.h"
+#include "core/Utils.h"
 
+#include <algorithm>
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
 #include <iostream>
+#include <iterator>
 #include <stdexcept>
 #include <vector>
 
 namespace asterix::decoder {
 
 namespace {
-constexpr double kI048042MeterPerLsb = 1852.0 / 128;
+constexpr double kI048042MeterPerLsb = core::kMetersPerNauticalMile / 128;
 constexpr std::uint8_t kOctetsPerDataItem = 2;
 } // namespace
 
@@ -43,10 +46,10 @@ void encodeI048_042(const cat048::CalculatedPositionInCartesianCoordinates &posi
     const auto x_unsigned = static_cast<std::uint16_t>(x_raw);
     const auto y_unsigned = static_cast<std::uint16_t>(y_raw);
 
-    data.push_back(static_cast<std::byte>((x_unsigned >> core::kOctetBits) & core::kOctetMask));
-    data.push_back(static_cast<std::byte>(x_unsigned & core::kOctetMask));
-    data.push_back(static_cast<std::byte>((y_unsigned >> core::kOctetBits) & core::kOctetMask));
-    data.push_back(static_cast<std::byte>(y_unsigned & core::kOctetMask));
+    const auto x_bytes = core::asBytes(x_unsigned);
+    const auto y_bytes = core::asBytes(y_unsigned);
+    std::ranges::copy(x_bytes, std::back_inserter(data));
+    std::ranges::copy(y_bytes, std::back_inserter(data));
 }
 
 } // namespace asterix::decoder

@@ -2,12 +2,14 @@
 
 #include "cat048/Cat48Record.h"
 #include "cat048/Types.h"
-#include "core/AsterixProtocol.h"
 #include "core/AsterixStreamReader.h"
+#include "core/Utils.h"
 
+#include <algorithm>
 #include <cstddef>
 #include <cstdint>
 #include <iostream>
+#include <iterator>
 #include <stdexcept>
 #include <vector>
 
@@ -33,10 +35,10 @@ bool decodeI048_161(core::AsterixStreamReader &reader, cat048::Cat48Record &reco
 }
 
 void encodeI048_161(const cat048::TrackNumber &track_number, std::vector<std::byte> &data) {
-    auto raw_track_number = static_cast<std::uint16_t>(track_number.number) & kTrackNumberMask;
-    data.push_back(
-        static_cast<std::byte>((raw_track_number >> core::kOctetBits) & core::kOctetMask));
-    data.push_back(static_cast<std::byte>(raw_track_number & core::kOctetMask));
+    const auto raw_track_number =
+        static_cast<std::uint16_t>(track_number.number & kTrackNumberMask);
+    const auto bytes = core::asBytes(raw_track_number);
+    std::ranges::copy(bytes, std::back_inserter(data));
 }
 
 } // namespace asterix::decoder

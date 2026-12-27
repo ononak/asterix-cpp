@@ -2,13 +2,14 @@
 
 #include "cat048/Cat48Record.h"
 #include "cat048/Types.h"
-#include "core/AsterixProtocol.h"
 #include "core/AsterixStreamReader.h"
 #include "core/Utils.h"
 
+#include <algorithm>
 #include <cstddef>
 #include <cstdint>
 #include <iostream>
+#include <iterator>
 #include <stdexcept>
 #include <vector>
 
@@ -22,7 +23,7 @@ constexpr std::uint16_t kCodeMask = 0x0FFF;
 
 constexpr std::uint8_t kMode3ADataSize = 2;
 
-constexpr DataItemSetter<cat048::Mode3ACode, std::uint16_t> kMode3ASetter[]{
+constexpr core::DataItemSetter<cat048::Mode3ACode, std::uint16_t> kMode3ASetter[]{
     {.mask = kCodeMask,
      .setter = [](cat048::Mode3ACode &record, std::uint16_t value) { record.code = value; }},
     {.mask = kVMask,
@@ -32,7 +33,7 @@ constexpr DataItemSetter<cat048::Mode3ACode, std::uint16_t> kMode3ASetter[]{
     {.mask = kLMask,
      .setter = [](cat048::Mode3ACode &record, std::uint16_t value) { record.l = value; }}};
 
-constexpr DataItemGetter<cat048::Mode3ACode, std::uint16_t> kMode3AGetter[]{
+constexpr core::DataItemGetter<cat048::Mode3ACode, std::uint16_t> kMode3AGetter[]{
     {.mask = kCodeMask, .getter = [](const cat048::Mode3ACode &record) { return record.code; }},
     {.mask = kVMask,
      .getter =
@@ -49,7 +50,7 @@ constexpr DataItemGetter<cat048::Mode3ACode, std::uint16_t> kMode3AGetter[]{
 bool decodeI048_070(core::AsterixStreamReader &reader, cat048::Cat48Record &record) {
     try {
         const auto mode3a_raw = static_cast<std::uint16_t>(reader.readUnsignedBE(kMode3ADataSize));
-        setCategoryField(kMode3ASetter, record.mode_3a_code.emplace(), mode3a_raw);
+        core::setCategoryField(kMode3ASetter, record.mode_3a_code.emplace(), mode3a_raw);
         return true;
     } catch (const std::out_of_range &error) {
         std::cerr << "Decoding error: " << error.what() << '\n';
@@ -58,10 +59,10 @@ bool decodeI048_070(core::AsterixStreamReader &reader, cat048::Cat48Record &reco
 }
 
 void encodeI048_070(const cat048::Mode3ACode &mode_3a_code, std::vector<std::byte> &output) {
-    const auto mode3a_raw = getCategoryField<std::uint16_t>(kMode3AGetter, mode_3a_code);
+    const auto mode3a_raw = core::getCategoryField<std::uint16_t>(kMode3AGetter, mode_3a_code);
 
-    output.push_back(static_cast<std::byte>((mode3a_raw >> core::kOctetBits) & core::kOctetMask));
-    output.push_back(static_cast<std::byte>(mode3a_raw & core::kOctetMask));
+    const auto mode3a_bytes = core::asBytes(mode3a_raw);
+    std::ranges::copy(mode3a_bytes, std::back_inserter(output));
 }
 
 } // namespace asterix::decoder

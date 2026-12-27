@@ -2,20 +2,24 @@
 
 #include "cat048/Cat48Record.h"
 #include "cat048/Types.h"
-#include "core/AsterixProtocol.h"
 #include "core/AsterixStreamReader.h"
+#include "core/Units.h"
+#include "core/Utils.h"
 
+#include <algorithm>
 #include <cmath>
+#include <cstddef>
 #include <cstdint>
 #include <iostream>
+#include <iterator>
 #include <stdexcept>
 #include <vector>
 
 namespace asterix::decoder {
 
 namespace {
-constexpr double kI048040RhoMetersPerLsb = 1852.0 / 128.0;
-constexpr double kI048040ThetaDegreesPerLsb = 360.0 / 65536.0;
+constexpr double kI048040RhoMetersPerLsb = core::kMetersPerNauticalMile / 256.0;
+constexpr double kI048040ThetaDegreesPerLsb = core::kDegreesPerFullTurn / 65536.0;
 constexpr std::uint8_t kOctetsPerDataItem = 2;
 } // namespace
 
@@ -42,10 +46,10 @@ void encodeI048_040(const cat048::MeasuredPositionInPolarCoordinates &position,
     const auto theta_raw =
         static_cast<std::uint32_t>(std::round(position.theta_degrees / kI048040ThetaDegreesPerLsb));
 
-    output.push_back(static_cast<std::byte>((rho_raw >> core::kOctetBits) & core::kOctetMask));
-    output.push_back(static_cast<std::byte>(rho_raw & core::kOctetMask));
-    output.push_back(static_cast<std::byte>((theta_raw >> core::kOctetBits) & core::kOctetMask));
-    output.push_back(static_cast<std::byte>(theta_raw & core::kOctetMask));
+    const auto rho_bytes = core::asBytes(static_cast<std::uint16_t>(rho_raw));
+    const auto theta_bytes = core::asBytes(static_cast<std::uint16_t>(theta_raw));
+    std::ranges::copy(rho_bytes, std::back_inserter(output));
+    std::ranges::copy(theta_bytes, std::back_inserter(output));
 }
 
 } // namespace asterix::decoder

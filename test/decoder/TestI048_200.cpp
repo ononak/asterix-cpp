@@ -48,6 +48,16 @@ TEST(I048200Test, EncodesAndRoundTripsKnownVelocities) {
     }
 }
 
+TEST(I048200Test, EncodingKeepsLowTwoBytesOfRawValues) {
+    const cat048::CalculatedTrackVelocityInPolarCoordinates velocity{.groundspeed_m_per_s = 7408.0,
+                                                                     .heading_degrees = 360.0};
+    std::vector<std::byte> output;
+    encodeI048_200(velocity, output);
+
+    const std::vector expected{std::byte{0x00}, std::byte{0x00}, std::byte{0x00}, std::byte{0x00}};
+    EXPECT_EQ(output, expected);
+}
+
 TEST(I048200Test, ReturnsFalseForTruncatedInput) {
     const std::array bytes{std::byte{0x40}, std::byte{0x00}, std::byte{0xC0}, std::byte{0x00}};
 

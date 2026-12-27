@@ -22,13 +22,13 @@ constexpr std::uint8_t kDouMask = 0x10;
 constexpr std::uint8_t kMahMask = 0x08;
 constexpr std::uint8_t kCdmMask = 0x06;
 
-// First extention
+// First extension
 constexpr std::uint8_t kTreMask = 0x80;
 constexpr std::uint8_t kGhoMask = 0x40;
 constexpr std::uint8_t kSupMask = 0x20;
 constexpr std::uint8_t kTccMask = 0x10;
 
-constexpr DataItemSetter<cat048::TrackStatus, uint8_t> kI048_170Setter[] = {
+constexpr core::DataItemSetter<cat048::TrackStatus, uint8_t> kI048170Setter[] = {
     {.mask = kCnfMask,
      .setter = [](cat048::TrackStatus &status,
                   uint8_t value) { status.tentative = static_cast<bool>(value); }},
@@ -45,7 +45,7 @@ constexpr DataItemSetter<cat048::TrackStatus, uint8_t> kI048_170Setter[] = {
          status.climbing_descending_mode = static_cast<cat048::ClimbingDescendingMode>(value);
      }}};
 
-constexpr DataItemSetter<cat048::TrackStatus, uint8_t> kI048_170SetterExtention[] = {
+constexpr core::DataItemSetter<cat048::TrackStatus, uint8_t> kI048170SetterExtension[] = {
     {.mask = kTreMask,
      .setter = [](cat048::TrackStatus &status,
                   uint8_t value) { status.extension->end_of_track = static_cast<bool>(value); }},
@@ -59,7 +59,7 @@ constexpr DataItemSetter<cat048::TrackStatus, uint8_t> kI048_170SetterExtention[
          status.extension->slant_range_correction_and_projection = static_cast<bool>(value);
      }}};
 
-constexpr DataItemGetter<cat048::TrackStatus, uint8_t> kI048_170Getter[] = {
+constexpr core::DataItemGetter<cat048::TrackStatus, uint8_t> kI048170Getter[] = {
     {.mask = kCnfMask,
      .getter =
          [](const cat048::TrackStatus &status) { return static_cast<uint8_t>(status.tentative); }},
@@ -89,7 +89,7 @@ constexpr DataItemGetter<cat048::TrackStatus, uint8_t> kI048_170Getter[] = {
 
 };
 
-constexpr DataItemGetter<cat048::TrackStatus, uint8_t> kI048_170GetterExtention[] = {
+constexpr core::DataItemGetter<cat048::TrackStatus, uint8_t> kI048170GetterExtension[] = {
     {.mask = kTreMask,
      .getter =
          [](const cat048::TrackStatus &status) {
@@ -119,11 +119,11 @@ bool decodeI048_170(core::AsterixStreamReader &reader, cat048::Cat48Record &reco
 
         cat048::TrackStatus status = {};
 
-        setCategoryField(kI048_170Setter, status, raw);
+        core::setCategoryField(kI048170Setter, status, raw);
         if (extended) {
             auto raw_ext = static_cast<uint8_t>(reader.readUnsignedBE(kTrackStatusDataSize));
             status.extension.emplace();
-            setCategoryField(kI048_170SetterExtention, status, raw_ext);
+            core::setCategoryField(kI048170SetterExtension, status, raw_ext);
         }
         record.track_status = status;
     } catch (const std::out_of_range &error) {
@@ -135,10 +135,10 @@ bool decodeI048_170(core::AsterixStreamReader &reader, cat048::Cat48Record &reco
 
 void encodeI048_170(const cat048::TrackStatus &status, std::vector<std::byte> &data) {
 
-    auto encoded = getCategoryField<std::uint8_t>(kI048_170Getter, status);
+    auto encoded = core::getCategoryField<std::uint8_t>(kI048170Getter, status);
     data.push_back(static_cast<std::byte>(encoded));
     if (status.extension) {
-        encoded = getCategoryField<std::uint8_t>(kI048_170GetterExtention, status);
+        encoded = core::getCategoryField<std::uint8_t>(kI048170GetterExtension, status);
         data.push_back(static_cast<std::byte>(encoded));
     }
 }

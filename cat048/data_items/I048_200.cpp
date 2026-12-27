@@ -2,11 +2,15 @@
 
 #include "cat048/Cat48Record.h"
 #include "cat048/Types.h"
-#include "core/AsterixProtocol.h"
 #include "core/AsterixStreamReader.h"
+#include "core/Units.h"
+#include "core/Utils.h"
 
+#include <algorithm>
 #include <cstddef>
+#include <cstdint>
 #include <iostream>
+#include <iterator>
 #include <stdexcept>
 #include <vector>
 
@@ -14,8 +18,8 @@ namespace asterix::decoder {
 
 namespace {
 constexpr std::size_t kFieldSize = 2;
-constexpr double kMetersPerSecondPerSpeedLsb = 1852.0 / (1U << 14);
-constexpr double kDegreesPerHeadingLsb = 360.0 / (1U << 16);
+constexpr double kMetersPerSecondPerSpeedLsb = core::kMetersPerNauticalMile / (1U << 14);
+constexpr double kDegreesPerHeadingLsb = core::kDegreesPerFullTurn / (1U << 16);
 } // namespace
 
 bool decodeI048_200(core::AsterixStreamReader &reader, cat048::Cat48Record &record) {
@@ -41,13 +45,13 @@ void encodeI048_200(const cat048::CalculatedTrackVelocityInPolarCoordinates &tra
                     std::vector<std::byte> &output) {
     auto speed_raw =
         static_cast<std::size_t>(track_velocity.groundspeed_m_per_s / kMetersPerSecondPerSpeedLsb);
-    output.push_back(static_cast<std::byte>((speed_raw >> core::kOctetBits) & core::kOctetMask));
-    output.push_back(static_cast<std::byte>(speed_raw & core::kOctetMask));
+    const auto speed_bytes = core::asBytes(static_cast<std::uint16_t>(speed_raw));
+    std::ranges::copy(speed_bytes, std::back_inserter(output));
 
     auto heading_raw =
         static_cast<std::size_t>(track_velocity.heading_degrees / kDegreesPerHeadingLsb);
-    output.push_back(static_cast<std::byte>((heading_raw >> core::kOctetBits) & core::kOctetMask));
-    output.push_back(static_cast<std::byte>(heading_raw & core::kOctetMask));
+    const auto heading_bytes = core::asBytes(static_cast<std::uint16_t>(heading_raw));
+    std::ranges::copy(heading_bytes, std::back_inserter(output));
 }
 
 } // namespace asterix::decoder
