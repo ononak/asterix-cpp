@@ -15,6 +15,7 @@ struct TimeOfDay;
 
 namespace asterix::cat048 {
 struct AircraftAddress;
+struct AircraftIdentification;
 struct CalculatedPositionInCartesianCoordinates;
 struct CalculatedTrackVelocityInPolarCoordinates;
 struct Cat48Record;
@@ -45,6 +46,7 @@ namespace asterix::decoder {
 [[nodiscard]] bool decodeI048_200(core::AsterixStreamReader &reader, cat048::Cat48Record &record);
 [[nodiscard]] bool decodeI048_210(core::AsterixStreamReader &reader, cat048::Cat48Record &record);
 [[nodiscard]] bool decodeI048_220(core::AsterixStreamReader &reader, cat048::Cat48Record &record);
+[[nodiscard]] bool decodeI048_240(core::AsterixStreamReader &reader, cat048::Cat48Record &record);
 
 void encodeI048_010(const cat_common::Dsi &dsi, std::vector<std::byte> &output);
 void encodeI048_020(const cat048::TargetReportDescriptor &trd, std::vector<std::byte> &output);
@@ -64,6 +66,8 @@ void encodeI048_200(const cat048::CalculatedTrackVelocityInPolarCoordinates &vel
                     std::vector<std::byte> &output);
 void encodeI048_210(const cat048::TrackQuality &track_quality, std::vector<std::byte> &output);
 void encodeI048_220(const cat048::AircraftAddress &aircraft_address,
+                    std::vector<std::byte> &output);
+void encodeI048_240(const cat048::AircraftIdentification &aircraft_identification,
                     std::vector<std::byte> &output);
 
 } // namespace asterix::decoder

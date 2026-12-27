@@ -29,6 +29,7 @@ struct Cat48Record : public asterix::core::CategoryRecord {
         calculated_track_velocity_in_polar_coordinates;
     std::optional<TrackQuality> track_quality;
     std::optional<AircraftAddress> aircraft_address;
+    std::optional<AircraftIdentification> aircraft_identification;
 };
 
 } // namespace cat048

@@ -3,6 +3,7 @@
 
 #include "cat_common/Types.h"
 
+#include <array>
 #include <cstdint>
 #include <optional>
 #include <vector>
@@ -159,6 +160,10 @@ struct TrackQuality {
 
 struct AircraftAddress {
     std::uint32_t address = 0;
+};
+
+struct AircraftIdentification {
+    std::array<char, 8> identification{};
 };
 
 } // namespace cat048
