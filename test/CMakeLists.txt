@@ -27,6 +27,7 @@ add_executable(data_item_decoder_tests
     decoder/TestI048_140.cpp
     decoder/TestI048_161.cpp
     decoder/TestI048_170.cpp
+    decoder/TestI048_200.cpp
 )
 set_target_properties(data_item_decoder_tests PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/bin"

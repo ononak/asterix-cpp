@@ -25,6 +25,8 @@ struct Cat48Record : public asterix::core::CategoryRecord {
     std::optional<cat_common::TimeOfDay> time_of_day;
     std::optional<TrackNumber> track_number;
     std::optional<TrackStatus> track_status;
+    std::optional<CalculatedTrackVelocityInPolarCoordinates>
+        calculated_track_velocity_in_polar_coordinates;
 };
 
 } // namespace cat048

@@ -145,6 +145,11 @@ struct TrackStatus {
     std::optional<TrackStatusExtension> extension;
 };
 
+struct CalculatedTrackVelocityInPolarCoordinates {
+    double groundspeed_m_per_s = 0.0;
+    double heading_degrees = 0.0;
+};
+
 } // namespace cat048
 } // namespace asterix
 
