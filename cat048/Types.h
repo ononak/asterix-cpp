@@ -157,6 +157,10 @@ struct TrackQuality {
     double sigma_heading_degrees = 0.0;
 };
 
+struct AircraftAddress {
+    std::uint32_t address = 0;
+};
+
 } // namespace cat048
 } // namespace asterix
 

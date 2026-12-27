@@ -11,3 +11,4 @@ wire representation.
 I048/050 and I048/070 support Mode-2 and Mode-3/A code encoding and decoding.
 I048/090 supports Flight Level encoding and decoding; `FlightLevel::flight_level_ft` stores the
 value in feet.
+I048/220 supports 24-bit aircraft address encoding and decoding.
