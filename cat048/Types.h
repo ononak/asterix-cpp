@@ -3,6 +3,7 @@
 
 #include "cat_common/Types.h"
 
+#include <array>
 #include <cstdint>
 #include <optional>
 #include <vector>
@@ -114,6 +115,55 @@ struct FlightLevel {
     double flight_level_ft = 0.0;
     bool v = false;
     bool g = false;
+};
+
+struct TrackNumber {
+    std::uint16_t number = 0;
+};
+
+enum class TrackSensor : std::uint8_t { Combined = 0, Psr = 1, SsrOrModeS = 2, Invalid = 3 };
+
+enum class ClimbingDescendingMode : std::uint8_t {
+    Maintaining = 0,
+    Climbing = 1,
+    Descending = 2,
+    Unknown = 3
+};
+
+struct TrackStatusExtension {
+    bool end_of_track = false;
+    bool ghost = false;
+    bool supplemented = false;
+    bool slant_range_correction_and_projection = false;
+};
+
+struct TrackStatus {
+    bool tentative = false;
+    TrackSensor sensor = TrackSensor::Combined;
+    bool low_confidence = false;
+    bool horizontal_manoeuvre = false;
+    ClimbingDescendingMode climbing_descending_mode = ClimbingDescendingMode::Maintaining;
+    std::optional<TrackStatusExtension> extension;
+};
+
+struct CalculatedTrackVelocityInPolarCoordinates {
+    double groundspeed_m_per_s = 0.0;
+    double heading_degrees = 0.0;
+};
+
+struct TrackQuality {
+    double sigma_x_m = 0.0;
+    double sigma_y_m = 0.0;
+    double sigma_groundspeed_m_per_s = 0.0;
+    double sigma_heading_degrees = 0.0;
+};
+
+struct AircraftAddress {
+    std::uint32_t address = 0;
+};
+
+struct AircraftIdentification {
+    std::array<char, 8> identification{};
 };
 
 } // namespace cat048

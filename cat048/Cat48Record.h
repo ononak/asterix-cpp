@@ -23,6 +23,13 @@ struct Cat48Record : public asterix::core::CategoryRecord {
     std::optional<Mode3ACode> mode_3a_code;
     std::optional<FlightLevel> flight_level;
     std::optional<cat_common::TimeOfDay> time_of_day;
+    std::optional<TrackNumber> track_number;
+    std::optional<TrackStatus> track_status;
+    std::optional<CalculatedTrackVelocityInPolarCoordinates>
+        calculated_track_velocity_in_polar_coordinates;
+    std::optional<TrackQuality> track_quality;
+    std::optional<AircraftAddress> aircraft_address;
+    std::optional<AircraftIdentification> aircraft_identification;
 };
 
 } // namespace cat048

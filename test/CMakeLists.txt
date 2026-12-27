@@ -15,17 +15,10 @@ set_target_properties(stream_reader_tests PROPERTIES
 target_link_libraries(stream_reader_tests PRIVATE asterix_cpp GTest::gtest_main)
 gtest_discover_tests(stream_reader_tests)
 
-add_executable(data_item_decoder_tests
-    decoder/TestCommonDataItemDecoders.cpp
-    decoder/TestI048_010.cpp
-    decoder/TestI048_020.cpp
-    decoder/TestI048_030.cpp
-    decoder/TestI048_040.cpp
-    decoder/TestI048_050.cpp
-    decoder/TestI048_070.cpp
-    decoder/TestI048_090.cpp
-    decoder/TestI048_140.cpp
+file(GLOB DATA_ITEM_DECODER_TEST_FILES CONFIGURE_DEPENDS
+    "${CMAKE_CURRENT_SOURCE_DIR}/decoder/*.cpp"
 )
+add_executable(data_item_decoder_tests ${DATA_ITEM_DECODER_TEST_FILES})
 set_target_properties(data_item_decoder_tests PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/bin"
 )

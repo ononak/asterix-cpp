@@ -1,5 +1,6 @@
 #include "core/Utils.h"
 #include "utils/DecodeUtils.h"
+#include "utils/IcaoCharacters.h"
 
 #include <gtest/gtest.h>
 
@@ -23,6 +24,22 @@ TEST(UnpackFieldTest, ReturnsZeroWhenMaskedBitsAreClear) {
 
 TEST(UnpackFieldTest, ExtractsMostSignificantBit) {
     EXPECT_EQ(unpackField(0b10000000, 0b10000000), 1);
+}
+
+TEST(IcaoCharactersTest, ConvertsSupportedCharactersAndRejectsUnsupportedValues) {
+    EXPECT_EQ(decodeIcaoCharacter(1), 'A');
+    EXPECT_EQ(decodeIcaoCharacter(26), 'Z');
+    EXPECT_EQ(decodeIcaoCharacter(48), '0');
+    EXPECT_EQ(decodeIcaoCharacter(57), '9');
+    EXPECT_EQ(decodeIcaoCharacter(32), ' ');
+    EXPECT_EQ(encodeIcaoCharacter('A'), 1);
+    EXPECT_EQ(encodeIcaoCharacter('Z'), 26);
+    EXPECT_EQ(encodeIcaoCharacter('0'), 48);
+    EXPECT_EQ(encodeIcaoCharacter('9'), 57);
+    EXPECT_EQ(encodeIcaoCharacter(' '), 32);
+    EXPECT_THROW((void)decodeIcaoCharacter(0), std::invalid_argument);
+    EXPECT_THROW((void)decodeIcaoCharacter(63), std::invalid_argument);
+    EXPECT_THROW((void)encodeIcaoCharacter('a'), std::invalid_argument);
 }
 
 } // namespace asterix::utils
