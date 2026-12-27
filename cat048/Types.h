@@ -120,6 +120,31 @@ struct TrackNumber {
     std::uint16_t number = 0;
 };
 
+enum class TrackSensor : std::uint8_t { Combined = 0, Psr = 1, SsrOrModeS = 2, Invalid = 3 };
+
+enum class ClimbingDescendingMode : std::uint8_t {
+    Maintaining = 0,
+    Climbing = 1,
+    Descending = 2,
+    Unknown = 3
+};
+
+struct TrackStatusExtension {
+    bool end_of_track = false;
+    bool ghost = false;
+    bool supplemented = false;
+    bool slant_range_correction_and_projection = false;
+};
+
+struct TrackStatus {
+    bool tentative = false;
+    TrackSensor sensor = TrackSensor::Combined;
+    bool low_confidence = false;
+    bool horizontal_manoeuvre = false;
+    ClimbingDescendingMode climbing_descending_mode = ClimbingDescendingMode::Maintaining;
+    std::optional<TrackStatusExtension> extension;
+};
+
 } // namespace cat048
 } // namespace asterix
 

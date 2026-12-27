@@ -22,6 +22,7 @@ struct Mode2Code;
 struct Mode3ACode;
 struct TargetReportDescriptor;
 struct TrackNumber;
+struct TrackStatus;
 struct WarningErrorConditions;
 } // namespace asterix::cat048
 
@@ -37,6 +38,7 @@ namespace asterix::decoder {
 [[nodiscard]] bool decodeI048_090(core::AsterixStreamReader &reader, cat048::Cat48Record &record);
 [[nodiscard]] bool decodeI048_140(core::AsterixStreamReader &reader, cat048::Cat48Record &record);
 [[nodiscard]] bool decodeI048_161(core::AsterixStreamReader &reader, cat048::Cat48Record &record);
+[[nodiscard]] bool decodeI048_170(core::AsterixStreamReader &reader, cat048::Cat48Record &record);
 
 void encodeI048_010(const cat_common::Dsi &dsi, std::vector<std::byte> &output);
 void encodeI048_020(const cat048::TargetReportDescriptor &trd, std::vector<std::byte> &output);
@@ -51,6 +53,7 @@ void encodeI048_070(const cat048::Mode3ACode &mode_3a_code, std::vector<std::byt
 void encodeI048_090(const cat048::FlightLevel &flight_level, std::vector<std::byte> &output);
 void encodeI048_140(const cat_common::TimeOfDay &time_of_day, std::vector<std::byte> &output);
 void encodeI048_161(const cat048::TrackNumber &track_number, std::vector<std::byte> &output);
+void encodeI048_170(const cat048::TrackStatus &track_status, std::vector<std::byte> &output);
 
 } // namespace asterix::decoder
 
