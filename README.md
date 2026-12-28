@@ -7,7 +7,7 @@
 - I034/000 — Message Type
 - I034/010 — Data Source Identifier
 - I034/020 — Sector Number
-- I034/030 — Time of Message
+- I034/030 — Time of Day
 - I034/041 — Antenna Rotation Period
 - I034/050 — System Configuration and Status
 - I034/060 — System Processing Mode

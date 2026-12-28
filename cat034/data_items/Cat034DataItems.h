@@ -11,7 +11,8 @@ class AsterixStreamReader;
 
 namespace asterix::cat_common {
 struct Dsi;
-}
+struct TimeOfDay;
+} // namespace asterix::cat_common
 
 namespace asterix::cat034 {
 struct Cat034Record;
@@ -29,6 +30,9 @@ void encodeI034_010(const cat_common::Dsi &dsi, std::vector<std::byte> &output);
 
 [[nodiscard]] bool decodeI034_020(core::AsterixStreamReader &reader, cat034::Cat034Record &record);
 void encodeI034_020(const cat034::SectorNumber &sector_number, std::vector<std::byte> &output);
+
+[[nodiscard]] bool decodeI034_030(core::AsterixStreamReader &reader, cat034::Cat034Record &record);
+void encodeI034_030(const cat_common::TimeOfDay &time_of_day, std::vector<std::byte> &output);
 
 } // namespace asterix::decoder
 
