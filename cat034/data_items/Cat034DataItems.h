@@ -1,6 +1,8 @@
 #ifndef CAT034_DATA_ITEMS_CAT034DATAITEMS_H
 #define CAT034_DATA_ITEMS_CAT034DATAITEMS_H
 
+#include "cat034/Types.h"
+
 #include <cstddef>
 #include <cstdint>
 #include <vector>
@@ -16,7 +18,6 @@ struct TimeOfDay;
 
 namespace asterix::cat034 {
 struct Cat034Record;
-struct SectorNumber;
 enum class MessageType : std::uint8_t;
 } // namespace asterix::cat034
 
@@ -33,6 +34,9 @@ void encodeI034_020(const cat034::SectorNumber &sector_number, std::vector<std::
 
 [[nodiscard]] bool decodeI034_030(core::AsterixStreamReader &reader, cat034::Cat034Record &record);
 void encodeI034_030(const cat_common::TimeOfDay &time_of_day, std::vector<std::byte> &output);
+
+[[nodiscard]] bool decodeI034_041(core::AsterixStreamReader &reader, cat034::Cat034Record &record);
+void encodeI034_041(const cat034::AntennaRotationPeriod &period, std::vector<std::byte> &output);
 
 } // namespace asterix::decoder
 

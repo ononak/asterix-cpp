@@ -83,9 +83,7 @@ struct TargetReportDescriptor {
     std::optional<TargetReportDescriptorExtension5> extension_5;
 };
 
-struct WarningErrorConditions {
-    std::vector<std::uint8_t> codes;
-};
+using WarningErrorConditions = std::vector<std::uint8_t>;
 
 struct MeasuredPositionInPolarCoordinates {
     double rho_m = 0.0;
@@ -117,9 +115,7 @@ struct FlightLevel {
     bool g = false;
 };
 
-struct TrackNumber {
-    std::uint16_t number = 0;
-};
+using TrackNumber = std::uint16_t;
 
 enum class TrackSensor : std::uint8_t { Combined = 0, Psr = 1, SsrOrModeS = 2, Invalid = 3 };
 
@@ -158,13 +154,9 @@ struct TrackQuality {
     double sigma_heading_degrees = 0.0;
 };
 
-struct AircraftAddress {
-    std::uint32_t address = 0;
-};
+using AircraftAddress = std::uint32_t;
 
-struct AircraftIdentification {
-    std::array<char, 8> identification{};
-};
+using AircraftIdentification = std::array<char, 8>;
 
 } // namespace cat048
 } // namespace asterix

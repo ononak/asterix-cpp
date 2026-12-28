@@ -35,7 +35,7 @@ TEST(I034020Test, EncodesAndRoundTripsSectorNumbers) {
         cat034::Cat034Record record;
         ASSERT_TRUE(decodeI034_020(reader, record));
         ASSERT_TRUE(record.sector_number.has_value());
-        EXPECT_DOUBLE_EQ(record.sector_number->azimuth_degrees, test_case.azimuth_degrees);
+        EXPECT_DOUBLE_EQ(*record.sector_number, test_case.azimuth_degrees);
         EXPECT_EQ(reader.remaining(), 0U);
     }
 }
@@ -49,7 +49,7 @@ TEST(I034020Test, ReturnsFalseForTruncatedInput) {
     EXPECT_FALSE(decodeI034_020(reader, record));
     EXPECT_EQ(reader.offset(), 0U);
     ASSERT_TRUE(record.sector_number.has_value());
-    EXPECT_DOUBLE_EQ(record.sector_number->azimuth_degrees, 90.0);
+    EXPECT_DOUBLE_EQ(*record.sector_number, 90.0);
 }
 
 } // namespace asterix::decoder

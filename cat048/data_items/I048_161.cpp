@@ -24,8 +24,7 @@ constexpr std::uint8_t kTrackNumberDataSize = 2;
 bool decodeI048_161(core::AsterixStreamReader &reader, cat048::Cat048Record &record) {
     try {
         auto track_number = reader.readUnsignedBE(kTrackNumberDataSize);
-        record.track_number.emplace();
-        record.track_number->number = static_cast<std::uint16_t>(track_number & kTrackNumberMask);
+        record.track_number = static_cast<std::uint16_t>(track_number & kTrackNumberMask);
     } catch (const std::out_of_range &error) {
         std::cerr << "Error decoding I048/161: " << error.what() << std::endl;
         return false;
@@ -35,8 +34,7 @@ bool decodeI048_161(core::AsterixStreamReader &reader, cat048::Cat048Record &rec
 }
 
 void encodeI048_161(const cat048::TrackNumber &track_number, std::vector<std::byte> &data) {
-    const auto raw_track_number =
-        static_cast<std::uint16_t>(track_number.number & kTrackNumberMask);
+    const auto raw_track_number = static_cast<std::uint16_t>(track_number & kTrackNumberMask);
     const auto bytes = core::asBytes(raw_track_number);
     std::ranges::copy(bytes, std::back_inserter(data));
 }

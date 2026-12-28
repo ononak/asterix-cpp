@@ -15,8 +15,7 @@
 namespace asterix::decoder {
 
 TEST(I048240Test, EncodesAndRoundTripsKnownIdentification) {
-    const cat048::AircraftIdentification original{
-        .identification = {'K', 'L', 'M', '1', '0', '2', '3', ' '}};
+    const cat048::AircraftIdentification original{'K', 'L', 'M', '1', '0', '2', '3', ' '};
     const std::vector expected{std::byte{0x2C}, std::byte{0xC3}, std::byte{0x71},
                                std::byte{0xC3}, std::byte{0x2C}, std::byte{0xE0}};
     std::vector<std::byte> output;
@@ -27,7 +26,7 @@ TEST(I048240Test, EncodesAndRoundTripsKnownIdentification) {
     cat048::Cat048Record record;
     ASSERT_TRUE(decodeI048_240(reader, record));
     ASSERT_TRUE(record.aircraft_identification);
-    EXPECT_EQ(record.aircraft_identification->identification, original.identification);
+    EXPECT_EQ(*record.aircraft_identification, original);
     EXPECT_EQ(reader.remaining(), 0U);
 
     std::vector<std::byte> reencoded;
@@ -53,8 +52,7 @@ TEST(I048240Test, ReturnsFalseForTruncatedOrUnsupportedInput) {
 }
 
 TEST(I048240Test, AppendsOutputAndRejectsUnsupportedCharacters) {
-    const cat048::AircraftIdentification valid{
-        .identification = {'K', 'L', 'M', '1', '0', '2', '3', ' '}};
+    const cat048::AircraftIdentification valid{'K', 'L', 'M', '1', '0', '2', '3', ' '};
     std::vector output{std::byte{0xAA}};
     encodeI048_240(valid, output);
     const std::vector expected{std::byte{0xAA}, std::byte{0x2C}, std::byte{0xC3}, std::byte{0x71},
@@ -62,7 +60,7 @@ TEST(I048240Test, AppendsOutputAndRejectsUnsupportedCharacters) {
     ASSERT_EQ(output, expected);
 
     auto invalid = valid;
-    invalid.identification[7] = '!';
+    invalid[7] = '!';
     EXPECT_THROW(encodeI048_240(invalid, output), std::invalid_argument);
     EXPECT_EQ(output, expected);
 }

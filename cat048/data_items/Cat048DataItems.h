@@ -1,6 +1,8 @@
 #ifndef CAT048_DATA_ITEMS_CAT048DATAITEMS_H
 #define CAT048_DATA_ITEMS_CAT048DATAITEMS_H
 
+#include "cat048/Types.h"
+
 #include <cstddef>
 #include <vector>
 
@@ -14,8 +16,6 @@ struct TimeOfDay;
 } // namespace asterix::cat_common
 
 namespace asterix::cat048 {
-struct AircraftAddress;
-struct AircraftIdentification;
 struct CalculatedPositionInCartesianCoordinates;
 struct CalculatedTrackVelocityInPolarCoordinates;
 struct Cat048Record;
@@ -24,10 +24,8 @@ struct MeasuredPositionInPolarCoordinates;
 struct Mode2Code;
 struct Mode3ACode;
 struct TargetReportDescriptor;
-struct TrackNumber;
 struct TrackQuality;
 struct TrackStatus;
-struct WarningErrorConditions;
 } // namespace asterix::cat048
 
 namespace asterix::decoder {

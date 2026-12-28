@@ -34,7 +34,7 @@ bool decodeI048_240(core::AsterixStreamReader &reader, cat048::Cat048Record &rec
         for (std::size_t i = 0; i < kIdentificationCharacterCount; ++i) {
             const auto shift = (kIdentificationCharacterCount - 1 - i) * kCharacterBits;
             const auto code = static_cast<std::uint8_t>((packed >> shift) & kCharacterMask);
-            identification.identification[i] = utils::decodeIcaoCharacter(code);
+            identification[i] = utils::decodeIcaoCharacter(code);
         }
         record.aircraft_identification = identification;
     } catch (const std::out_of_range &error) {
@@ -50,7 +50,7 @@ bool decodeI048_240(core::AsterixStreamReader &reader, cat048::Cat048Record &rec
 void encodeI048_240(const cat048::AircraftIdentification &aircraft_identification,
                     std::vector<std::byte> &output) {
     std::uint64_t packed = 0;
-    for (const auto character : aircraft_identification.identification) {
+    for (const auto character : aircraft_identification) {
         packed = (packed << kCharacterBits) | utils::encodeIcaoCharacter(character);
     }
 

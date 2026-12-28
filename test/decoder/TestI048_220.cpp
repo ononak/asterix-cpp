@@ -27,7 +27,7 @@ TEST(I048220Test, EncodesAndRoundTripsKnownAddresses) {
 
     for (const auto &test_case : cases) {
         SCOPED_TRACE(test_case.address);
-        const cat048::AircraftAddress original{.address = test_case.address};
+        const cat048::AircraftAddress original = test_case.address;
         std::vector<std::byte> output;
         encodeI048_220(original, output);
         EXPECT_EQ(output, test_case.bytes);
@@ -36,7 +36,7 @@ TEST(I048220Test, EncodesAndRoundTripsKnownAddresses) {
         cat048::Cat048Record record;
         ASSERT_TRUE(decodeI048_220(reader, record));
         ASSERT_TRUE(record.aircraft_address);
-        EXPECT_EQ(record.aircraft_address->address, original.address);
+        EXPECT_EQ(*record.aircraft_address, original);
         EXPECT_EQ(reader.remaining(), 0U);
 
         std::vector<std::byte> reencoded;

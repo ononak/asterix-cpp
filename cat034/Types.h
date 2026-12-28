@@ -20,13 +20,8 @@ enum class MessageType : std::uint8_t {
     ModeSJammingStrobe = 7
 };
 
-struct SectorNumber {
-    double azimuth_degrees = 0.0;
-};
-
-struct AntennaRotationPeriod {
-    double period_seconds = 0.0;
-};
+using SectorNumber = double;
+using AntennaRotationPeriod = double;
 
 struct CommonSystemConfiguration {
     bool system_inhibited = false;

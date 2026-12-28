@@ -20,17 +20,17 @@ constexpr std::uint8_t kMaxCodeValue = 37;
 } // namespace
 
 cat048::WarningErrorConditions decodeWarningErrorConditions(core::AsterixStreamReader &reader) {
-    cat048::WarningErrorConditions wec;
+    cat048::WarningErrorConditions codes;
 
     bool extended = true;
     while (extended) {
         const auto octet = reader.readUnsignedBE(1);
         extended = octet & core::kFxMask;
-        wec.codes.push_back(
+        codes.push_back(
             static_cast<std::uint8_t>((octet & kCodeMMask) >> std::countr_zero(kCodeMMask)));
     }
 
-    return wec;
+    return codes;
 }
 
 void encodeWarningErrorConditions(const cat048::WarningErrorConditions &wec,
@@ -38,12 +38,12 @@ void encodeWarningErrorConditions(const cat048::WarningErrorConditions &wec,
     auto count = 0;
     auto shift = std::countr_zero(kCodeMMask);
 
-    for (std::size_t i = 0; i < wec.codes.size(); ++i) {
-        auto code = wec.codes[i];
+    for (std::size_t i = 0; i < wec.size(); ++i) {
+        auto code = wec[i];
         if (code > 0 && code <= kMaxCodeValue) {
             buffer.push_back(static_cast<std::byte>((code << shift) & kCodeMMask));
 
-            if (i < wec.codes.size() - 1) {
+            if (i < wec.size() - 1) {
                 buffer.back() |= static_cast<std::byte>(core::kFxMask);
             }
             count++;

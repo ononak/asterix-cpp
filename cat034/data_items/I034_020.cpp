@@ -23,8 +23,7 @@ bool decodeI034_020(core::AsterixStreamReader &reader, cat034::Cat034Record &rec
         auto azimuth_degrees =
             static_cast<double>(reader.readUnsignedBE(kSectorNumberSize)) * kAzimuthDegreesScale;
 
-        record.sector_number.emplace();
-        record.sector_number->azimuth_degrees = azimuth_degrees;
+        record.sector_number = azimuth_degrees;
     } catch (const std::out_of_range &error) {
         std::cerr << error.what() << '\n';
         return false;
@@ -33,8 +32,7 @@ bool decodeI034_020(core::AsterixStreamReader &reader, cat034::Cat034Record &rec
 }
 
 void encodeI034_020(const cat034::SectorNumber &sector_number, std::vector<std::byte> &output) {
-    auto azimuth_value =
-        static_cast<std::uint8_t>(sector_number.azimuth_degrees / kAzimuthDegreesScale);
+    auto azimuth_value = static_cast<std::uint8_t>(sector_number / kAzimuthDegreesScale);
     output.push_back(static_cast<std::byte>(azimuth_value));
 }
 
