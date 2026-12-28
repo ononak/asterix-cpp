@@ -1,6 +1,6 @@
 #include "cat048/data_items/Cat048DataItems.h"
 
-#include "cat048/Cat48Record.h"
+#include "cat048/Cat048Record.h"
 #include "cat048/Types.h"
 #include "core/AsterixStreamReader.h"
 #include "core/Utils.h"
@@ -47,7 +47,7 @@ constexpr core::DataItemGetter<cat048::Mode2Code, std::uint16_t> kMode2Getter[]{
 
 } // namespace
 
-bool decodeI048_050(core::AsterixStreamReader &reader, cat048::Cat48Record &record) {
+bool decodeI048_050(core::AsterixStreamReader &reader, cat048::Cat048Record &record) {
 
     try {
         auto mode2_raw = static_cast<std::uint16_t>(reader.readUnsignedBE(kMode2DataSize));

@@ -1,6 +1,6 @@
 #include "cat048/data_items/Cat048DataItems.h"
 
-#include "cat048/Cat48Record.h"
+#include "cat048/Cat048Record.h"
 #include "cat_common/data_items/TimeOfDay.h"
 #include "core/AsterixStreamReader.h"
 
@@ -11,7 +11,7 @@
 
 namespace asterix::decoder {
 
-bool decodeI048_140(core::AsterixStreamReader &reader, cat048::Cat48Record &record) {
+bool decodeI048_140(core::AsterixStreamReader &reader, cat048::Cat048Record &record) {
     try {
         record.time_of_day = cat_common::data_items::decodeTimeOfDay(reader);
     } catch (const std::out_of_range &error) {

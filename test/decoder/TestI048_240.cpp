@@ -1,6 +1,6 @@
 #include "cat048/data_items/Cat048DataItems.h"
 
-#include "cat048/Cat48Record.h"
+#include "cat048/Cat048Record.h"
 #include "cat048/Types.h"
 #include "core/AsterixStreamReader.h"
 
@@ -24,7 +24,7 @@ TEST(I048240Test, EncodesAndRoundTripsKnownIdentification) {
     EXPECT_EQ(output, expected);
 
     core::AsterixStreamReader reader{expected};
-    cat048::Cat48Record record;
+    cat048::Cat048Record record;
     ASSERT_TRUE(decodeI048_240(reader, record));
     ASSERT_TRUE(record.aircraft_identification);
     EXPECT_EQ(record.aircraft_identification->identification, original.identification);
@@ -41,14 +41,14 @@ TEST(I048240Test, ReturnsFalseForTruncatedOrUnsupportedInput) {
     for (std::size_t length = 0; length < bytes.size(); ++length) {
         SCOPED_TRACE(length);
         core::AsterixStreamReader reader{std::span{bytes}.first(length)};
-        cat048::Cat48Record record;
+        cat048::Cat048Record record;
         EXPECT_FALSE(decodeI048_240(reader, record));
     }
 
     const std::array unsupported{std::byte{0x00}, std::byte{0x00}, std::byte{0x00},
                                  std::byte{0x00}, std::byte{0x00}, std::byte{0x00}};
     core::AsterixStreamReader reader{unsupported};
-    cat048::Cat48Record record;
+    cat048::Cat048Record record;
     EXPECT_FALSE(decodeI048_240(reader, record));
 }
 

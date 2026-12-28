@@ -1,6 +1,6 @@
 #include "cat048/data_items/Cat048DataItems.h"
 
-#include "cat048/Cat48Record.h"
+#include "cat048/Cat048Record.h"
 #include "cat048/Types.h"
 #include "core/AsterixProtocol.h"
 #include "core/AsterixStreamReader.h"
@@ -54,7 +54,7 @@ void encodeWarningErrorConditions(const cat048::WarningErrorConditions &wec,
     }
 }
 
-bool decodeI048_030(core::AsterixStreamReader &reader, cat048::Cat48Record &record) {
+bool decodeI048_030(core::AsterixStreamReader &reader, cat048::Cat048Record &record) {
     try {
         const auto decoded_data = decodeWarningErrorConditions(reader);
         record.warning_error_conditions = decoded_data;

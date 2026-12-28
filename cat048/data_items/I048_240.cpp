@@ -1,6 +1,6 @@
 #include "cat048/data_items/Cat048DataItems.h"
 
-#include "cat048/Cat48Record.h"
+#include "cat048/Cat048Record.h"
 #include "cat048/Types.h"
 #include "core/AsterixProtocol.h"
 #include "core/AsterixStreamReader.h"
@@ -22,7 +22,7 @@ constexpr std::size_t kCharacterBits = 6;
 constexpr std::uint64_t kCharacterMask = 0x3F;
 } // namespace
 
-bool decodeI048_240(core::AsterixStreamReader &reader, cat048::Cat48Record &record) {
+bool decodeI048_240(core::AsterixStreamReader &reader, cat048::Cat048Record &record) {
     try {
         const auto bytes = reader.readBytes(kIdentificationDataSize);
         std::uint64_t packed = 0;

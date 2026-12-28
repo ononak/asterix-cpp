@@ -1,6 +1,6 @@
 #include "cat048/data_items/Cat048DataItems.h"
 
-#include "cat048/Cat48Record.h"
+#include "cat048/Cat048Record.h"
 #include "cat048/Types.h"
 #include "core/AsterixProtocol.h"
 #include "core/AsterixStreamReader.h"
@@ -111,7 +111,7 @@ constexpr core::DataItemGetter<cat048::TrackStatus, uint8_t> kI048170GetterExten
 
 } // namespace
 
-bool decodeI048_170(core::AsterixStreamReader &reader, cat048::Cat48Record &record) {
+bool decodeI048_170(core::AsterixStreamReader &reader, cat048::Cat048Record &record) {
 
     try {
         auto raw = static_cast<uint8_t>(reader.readUnsignedBE(kTrackStatusDataSize));

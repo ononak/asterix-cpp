@@ -1,0 +1,24 @@
+#ifndef CAT034_DATA_ITEMS_CAT034DATAITEMS_H
+#define CAT034_DATA_ITEMS_CAT034DATAITEMS_H
+
+#include <cstddef>
+#include <cstdint>
+#include <vector>
+
+namespace asterix::core {
+class AsterixStreamReader;
+}
+
+namespace asterix::cat034 {
+struct Cat034Record;
+enum class MessageType : std::uint8_t;
+} // namespace asterix::cat034
+
+namespace asterix::decoder {
+
+[[nodiscard]] bool decodeI034_000(core::AsterixStreamReader &reader, cat034::Cat034Record &record);
+void encodeI034_000(cat034::MessageType message_type, std::vector<std::byte> &output);
+
+} // namespace asterix::decoder
+
+#endif // CAT034_DATA_ITEMS_CAT034DATAITEMS_H

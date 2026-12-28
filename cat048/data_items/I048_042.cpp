@@ -1,6 +1,6 @@
 #include "cat048/data_items/Cat048DataItems.h"
 
-#include "cat048/Cat48Record.h"
+#include "cat048/Cat048Record.h"
 #include "cat048/Types.h"
 #include "core/AsterixStreamReader.h"
 #include "core/Units.h"
@@ -22,7 +22,7 @@ constexpr double kI048042MeterPerLsb = core::kMetersPerNauticalMile / 128;
 constexpr std::uint8_t kOctetsPerDataItem = 2;
 } // namespace
 
-bool decodeI048_042(core::AsterixStreamReader &reader, cat048::Cat48Record &record) {
+bool decodeI048_042(core::AsterixStreamReader &reader, cat048::Cat048Record &record) {
     try {
         auto x_raw = reader.readSignedBE(kOctetsPerDataItem);
         auto y_raw = reader.readSignedBE(kOctetsPerDataItem);

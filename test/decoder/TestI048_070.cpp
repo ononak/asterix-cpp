@@ -1,6 +1,6 @@
 #include "cat048/data_items/Cat048DataItems.h"
 
-#include "cat048/Cat48Record.h"
+#include "cat048/Cat048Record.h"
 #include "cat048/Types.h"
 #include "core/AsterixStreamReader.h"
 
@@ -20,7 +20,7 @@ TEST(I048070Test, RoundTripsMode3ACode) {
     EXPECT_EQ(output, expected);
 
     core::AsterixStreamReader reader{output};
-    cat048::Cat48Record decoded;
+    cat048::Cat048Record decoded;
     ASSERT_TRUE(decodeI048_070(reader, decoded));
     ASSERT_TRUE(decoded.mode_3a_code);
     EXPECT_EQ(decoded.mode_3a_code->code, original.code);

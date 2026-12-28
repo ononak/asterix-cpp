@@ -1,6 +1,6 @@
 #include "cat048/data_items/Cat048DataItems.h"
 
-#include "cat048/Cat48Record.h"
+#include "cat048/Cat048Record.h"
 #include "cat_common/data_items/DataSourceIdentifier.h"
 #include "core/AsterixStreamReader.h"
 
@@ -12,7 +12,7 @@
 namespace asterix {
 namespace decoder {
 
-bool decodeI048_010(core::AsterixStreamReader &reader, cat048::Cat48Record &record) {
+bool decodeI048_010(core::AsterixStreamReader &reader, cat048::Cat048Record &record) {
     try {
         record.dsi = cat_common::data_items::decodeDsi(reader);
     } catch (const std::out_of_range &error) {

@@ -1,6 +1,6 @@
 #include "cat048/data_items/Cat048DataItems.h"
 
-#include "cat048/Cat48Record.h"
+#include "cat048/Cat048Record.h"
 #include "cat048/Types.h"
 #include "core/AsterixProtocol.h"
 #include "core/AsterixStreamReader.h"
@@ -367,7 +367,7 @@ cat048::TargetReportDescriptor decodeTargetReportDescriptor(core::AsterixStreamR
 
 } // namespace
 
-bool decodeI048_020(core::AsterixStreamReader &reader, cat048::Cat48Record &record) {
+bool decodeI048_020(core::AsterixStreamReader &reader, cat048::Cat048Record &record) {
     try {
         const auto decoded_data = decodeTargetReportDescriptor(reader);
         record.target_report_descriptor = decoded_data;

@@ -1,5 +1,5 @@
-#ifndef CAT048_CAT48RECORD_H
-#define CAT048_CAT48RECORD_H
+#ifndef CAT048_CAT048RECORD_H
+#define CAT048_CAT048RECORD_H
 
 #include "cat048/Types.h"
 #include "cat_common/Types.h"
@@ -11,8 +11,8 @@
 namespace asterix {
 namespace cat048 {
 
-struct Cat48Record : public asterix::core::CategoryRecord {
-    Cat48Record() { category = asterix::core::AsterixMessageCategory::Cat048; }
+struct Cat048Record : public asterix::core::CategoryRecord {
+    Cat048Record() { category = asterix::core::AsterixMessageCategory::Cat048; }
     Dsi dsi;
     TargetReportDescriptor target_report_descriptor;
     std::optional<WarningErrorConditions> warning_error_conditions;
@@ -35,4 +35,4 @@ struct Cat48Record : public asterix::core::CategoryRecord {
 } // namespace cat048
 } // namespace asterix
 
-#endif // CAT048_CAT48RECORD_H
+#endif // CAT048_CAT048RECORD_H

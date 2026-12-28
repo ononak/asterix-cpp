@@ -1,6 +1,6 @@
 #include "cat048/data_items/Cat048DataItems.h"
 
-#include "cat048/Cat48Record.h"
+#include "cat048/Cat048Record.h"
 #include "cat048/Types.h"
 #include "core/AsterixStreamReader.h"
 #include "core/Utils.h"
@@ -47,7 +47,7 @@ constexpr core::DataItemGetter<cat048::Mode3ACode, std::uint16_t> kMode3AGetter[
 
 } // namespace
 
-bool decodeI048_070(core::AsterixStreamReader &reader, cat048::Cat48Record &record) {
+bool decodeI048_070(core::AsterixStreamReader &reader, cat048::Cat048Record &record) {
     try {
         const auto mode3a_raw = static_cast<std::uint16_t>(reader.readUnsignedBE(kMode3ADataSize));
         core::setCategoryField(kMode3ASetter, record.mode_3a_code.emplace(), mode3a_raw);

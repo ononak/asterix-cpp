@@ -1,6 +1,6 @@
 #include "cat048/data_items/Cat048DataItems.h"
 
-#include "cat048/Cat48Record.h"
+#include "cat048/Cat048Record.h"
 #include "cat048/Types.h"
 #include "core/AsterixStreamReader.h"
 #include "core/Units.h"
@@ -23,7 +23,7 @@ constexpr double kI048040ThetaDegreesPerLsb = core::kDegreesPerFullTurn / 65536.
 constexpr std::uint8_t kOctetsPerDataItem = 2;
 } // namespace
 
-bool decodeI048_040(core::AsterixStreamReader &reader, cat048::Cat48Record &record) {
+bool decodeI048_040(core::AsterixStreamReader &reader, cat048::Cat048Record &record) {
     try {
         const auto rho_raw = reader.readUnsignedBE(kOctetsPerDataItem);
         const auto theta_raw = reader.readUnsignedBE(kOctetsPerDataItem);

@@ -1,6 +1,6 @@
 #include "cat048/data_items/Cat048DataItems.h"
 
-#include "cat048/Cat48Record.h"
+#include "cat048/Cat048Record.h"
 #include "cat048/Types.h"
 #include "core/AsterixStreamReader.h"
 
@@ -33,7 +33,7 @@ TEST(I048220Test, EncodesAndRoundTripsKnownAddresses) {
         EXPECT_EQ(output, test_case.bytes);
 
         core::AsterixStreamReader reader{test_case.bytes};
-        cat048::Cat48Record record;
+        cat048::Cat048Record record;
         ASSERT_TRUE(decodeI048_220(reader, record));
         ASSERT_TRUE(record.aircraft_address);
         EXPECT_EQ(record.aircraft_address->address, original.address);
@@ -51,7 +51,7 @@ TEST(I048220Test, ReturnsFalseForTruncatedInput) {
     for (std::size_t length = 0; length < bytes.size(); ++length) {
         SCOPED_TRACE(length);
         core::AsterixStreamReader reader{std::span{bytes}.first(length)};
-        cat048::Cat48Record record;
+        cat048::Cat048Record record;
         EXPECT_FALSE(decodeI048_220(reader, record));
     }
 }

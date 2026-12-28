@@ -18,7 +18,7 @@ struct AircraftAddress;
 struct AircraftIdentification;
 struct CalculatedPositionInCartesianCoordinates;
 struct CalculatedTrackVelocityInPolarCoordinates;
-struct Cat48Record;
+struct Cat048Record;
 struct FlightLevel;
 struct MeasuredPositionInPolarCoordinates;
 struct Mode2Code;
@@ -32,21 +32,21 @@ struct WarningErrorConditions;
 
 namespace asterix::decoder {
 
-[[nodiscard]] bool decodeI048_010(core::AsterixStreamReader &reader, cat048::Cat48Record &record);
-[[nodiscard]] bool decodeI048_020(core::AsterixStreamReader &reader, cat048::Cat48Record &record);
-[[nodiscard]] bool decodeI048_030(core::AsterixStreamReader &reader, cat048::Cat48Record &record);
-[[nodiscard]] bool decodeI048_040(core::AsterixStreamReader &reader, cat048::Cat48Record &record);
-[[nodiscard]] bool decodeI048_042(core::AsterixStreamReader &reader, cat048::Cat48Record &record);
-[[nodiscard]] bool decodeI048_050(core::AsterixStreamReader &reader, cat048::Cat48Record &record);
-[[nodiscard]] bool decodeI048_070(core::AsterixStreamReader &reader, cat048::Cat48Record &record);
-[[nodiscard]] bool decodeI048_090(core::AsterixStreamReader &reader, cat048::Cat48Record &record);
-[[nodiscard]] bool decodeI048_140(core::AsterixStreamReader &reader, cat048::Cat48Record &record);
-[[nodiscard]] bool decodeI048_161(core::AsterixStreamReader &reader, cat048::Cat48Record &record);
-[[nodiscard]] bool decodeI048_170(core::AsterixStreamReader &reader, cat048::Cat48Record &record);
-[[nodiscard]] bool decodeI048_200(core::AsterixStreamReader &reader, cat048::Cat48Record &record);
-[[nodiscard]] bool decodeI048_210(core::AsterixStreamReader &reader, cat048::Cat48Record &record);
-[[nodiscard]] bool decodeI048_220(core::AsterixStreamReader &reader, cat048::Cat48Record &record);
-[[nodiscard]] bool decodeI048_240(core::AsterixStreamReader &reader, cat048::Cat48Record &record);
+[[nodiscard]] bool decodeI048_010(core::AsterixStreamReader &reader, cat048::Cat048Record &record);
+[[nodiscard]] bool decodeI048_020(core::AsterixStreamReader &reader, cat048::Cat048Record &record);
+[[nodiscard]] bool decodeI048_030(core::AsterixStreamReader &reader, cat048::Cat048Record &record);
+[[nodiscard]] bool decodeI048_040(core::AsterixStreamReader &reader, cat048::Cat048Record &record);
+[[nodiscard]] bool decodeI048_042(core::AsterixStreamReader &reader, cat048::Cat048Record &record);
+[[nodiscard]] bool decodeI048_050(core::AsterixStreamReader &reader, cat048::Cat048Record &record);
+[[nodiscard]] bool decodeI048_070(core::AsterixStreamReader &reader, cat048::Cat048Record &record);
+[[nodiscard]] bool decodeI048_090(core::AsterixStreamReader &reader, cat048::Cat048Record &record);
+[[nodiscard]] bool decodeI048_140(core::AsterixStreamReader &reader, cat048::Cat048Record &record);
+[[nodiscard]] bool decodeI048_161(core::AsterixStreamReader &reader, cat048::Cat048Record &record);
+[[nodiscard]] bool decodeI048_170(core::AsterixStreamReader &reader, cat048::Cat048Record &record);
+[[nodiscard]] bool decodeI048_200(core::AsterixStreamReader &reader, cat048::Cat048Record &record);
+[[nodiscard]] bool decodeI048_210(core::AsterixStreamReader &reader, cat048::Cat048Record &record);
+[[nodiscard]] bool decodeI048_220(core::AsterixStreamReader &reader, cat048::Cat048Record &record);
+[[nodiscard]] bool decodeI048_240(core::AsterixStreamReader &reader, cat048::Cat048Record &record);
 
 void encodeI048_010(const cat_common::Dsi &dsi, std::vector<std::byte> &output);
 void encodeI048_020(const cat048::TargetReportDescriptor &trd, std::vector<std::byte> &output);
