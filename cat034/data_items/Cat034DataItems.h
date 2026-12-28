@@ -9,6 +9,10 @@ namespace asterix::core {
 class AsterixStreamReader;
 }
 
+namespace asterix::cat_common {
+struct Dsi;
+}
+
 namespace asterix::cat034 {
 struct Cat034Record;
 enum class MessageType : std::uint8_t;
@@ -18,6 +22,9 @@ namespace asterix::decoder {
 
 [[nodiscard]] bool decodeI034_000(core::AsterixStreamReader &reader, cat034::Cat034Record &record);
 void encodeI034_000(cat034::MessageType message_type, std::vector<std::byte> &output);
+
+[[nodiscard]] bool decodeI034_010(core::AsterixStreamReader &reader, cat034::Cat034Record &record);
+void encodeI034_010(const cat_common::Dsi &dsi, std::vector<std::byte> &output);
 
 } // namespace asterix::decoder
 
