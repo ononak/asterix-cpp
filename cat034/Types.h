@@ -24,45 +24,59 @@ using SectorNumber = double;
 using AntennaRotationPeriod = double;
 
 struct CommonSystemConfiguration {
-    bool system_inhibited = false;
-    bool rdpc_2_selected = false;
-    bool rdpc_reset = false;
-    bool rdp_overloaded = false;
-    bool transmission_overloaded = false;
-    bool monitoring_system_disconnected = false;
-    bool time_source_invalid = false;
+    bool nogo = false;
+    bool rdpc = false;
+    bool rdpr = false;
+    bool ovl_rdp = false;
+    bool ovl_xmt = false;
+    bool msc = false;
+    bool tsv = false;
+};
+
+enum class PsrChannelSelection : std::uint8_t {
+    None = 0,
+    ChannelA = 1,
+    ChannelB = 2,
+    Diversity = 3
+};
+
+enum class SsrModeSChannelSelection : std::uint8_t {
+    None = 0,
+    ChannelA = 1,
+    ChannelB = 2,
+    Invalid = 3
 };
 
 struct PsrSystemConfiguration {
-    bool antenna_2_selected = false;
-    std::uint8_t channel_selection = 0;
-    bool overloaded = false;
-    bool monitoring_system_disconnected = false;
+    bool ant = false;
+    PsrChannelSelection ch_a_b = PsrChannelSelection::None;
+    bool ovl = false;
+    bool msc = false;
 };
 
 struct SsrSystemConfiguration {
-    bool antenna_2_selected = false;
-    std::uint8_t channel_selection = 0;
-    bool overloaded = false;
-    bool monitoring_system_disconnected = false;
+    bool ant = false;
+    SsrModeSChannelSelection ch_a_b = SsrModeSChannelSelection::None;
+    bool ovl = false;
+    bool msc = false;
 };
 
 struct ModeSSystemConfiguration {
-    bool antenna_2_selected = false;
-    std::uint8_t channel_selection = 0;
-    bool surveillance_overloaded = false;
-    bool monitoring_system_disconnected = false;
-    bool surveillance_coordination_channel_b_selected = false;
-    bool data_link_channel_b_selected = false;
-    bool surveillance_coordination_overloaded = false;
-    bool data_link_overloaded = false;
+    bool ant = false;
+    SsrModeSChannelSelection ch_a_b = SsrModeSChannelSelection::None;
+    bool ovl_sur = false;
+    bool msc = false;
+    bool scf = false;
+    bool dlf = false;
+    bool ovl_scf = false;
+    bool ovl_dlf = false;
 };
 
 struct SystemConfigurationAndStatus {
-    std::optional<CommonSystemConfiguration> common;
+    std::optional<CommonSystemConfiguration> com;
     std::optional<PsrSystemConfiguration> psr;
     std::optional<SsrSystemConfiguration> ssr;
-    std::optional<ModeSSystemConfiguration> mode_s;
+    std::optional<ModeSSystemConfiguration> mds;
 };
 
 struct CommonSystemProcessingMode {

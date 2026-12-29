@@ -38,6 +38,10 @@ void encodeI034_030(const cat_common::TimeOfDay &time_of_day, std::vector<std::b
 [[nodiscard]] bool decodeI034_041(core::AsterixStreamReader &reader, cat034::Cat034Record &record);
 void encodeI034_041(const cat034::AntennaRotationPeriod &period, std::vector<std::byte> &output);
 
+[[nodiscard]] bool decodeI034_050(core::AsterixStreamReader &reader, cat034::Cat034Record &record);
+void encodeI034_050(const cat034::SystemConfigurationAndStatus &configuration,
+                    std::vector<std::byte> &output);
+
 } // namespace asterix::decoder
 
 #endif // CAT034_DATA_ITEMS_CAT034DATAITEMS_H

@@ -1,0 +1,325 @@
+#include "cat034/data_items/Cat034DataItems.h"
+
+#include "cat034/Cat034Record.h"
+#include "cat034/Types.h"
+#include "core/AsterixProtocol.h"
+#include "core/AsterixStreamReader.h"
+#include "core/Utils.h"
+
+#include <cstddef>
+#include <cstdint>
+#include <iostream>
+#include <stdexcept>
+#include <vector>
+
+namespace asterix::decoder {
+
+namespace {
+constexpr std::uint8_t kPrimaryFieldSize = 1;
+
+constexpr std::uint8_t kComFlagMask = 0x80;
+constexpr std::uint8_t kComFieldSize = 1;
+constexpr std::uint8_t kComNogoMask = 0x80;
+constexpr std::uint8_t kComRdpcMask = 0x40;
+constexpr std::uint8_t kComRdprMask = 0x20;
+constexpr std::uint8_t kComOvlRdpMask = 0x10;
+constexpr std::uint8_t kComOvlXmtMask = 0x08;
+constexpr std::uint8_t kComMscMask = 0x04;
+constexpr std::uint8_t kComTsvMask = 0x02;
+
+constexpr std::uint8_t kPsrFlagMask = 0x10;
+constexpr std::uint8_t kPsrFieldSize = 1;
+constexpr std::uint8_t kPsrAntMask = 0x80;
+constexpr std::uint8_t kPsrChABMask = 0x60;
+constexpr std::uint8_t kPsrOvlMask = 0x10;
+constexpr std::uint8_t kPsrMscMask = 0x08;
+
+constexpr std::uint8_t kSsrFlagMask = 0x08;
+constexpr std::uint8_t kSsrFieldSize = 1;
+constexpr std::uint8_t kSsrAntMask = 0x80;
+constexpr std::uint8_t kSsrChABMask = 0x60;
+constexpr std::uint8_t kSsrOvlMask = 0x10;
+constexpr std::uint8_t kSsrMscMask = 0x08;
+
+constexpr std::uint8_t kMdsFlagMask = 0x04;
+constexpr std::uint8_t kMdsFieldSize = 2;
+constexpr std::uint16_t kMdsAntMask = 0x8000;
+constexpr std::uint16_t kMdsChABMask = 0x6000;
+constexpr std::uint16_t kMdsOvlMask = 0x1000;
+constexpr std::uint16_t kMdsMscMask = 0x0800;
+constexpr std::uint16_t kMdsScfMask = 0x0400;
+constexpr std::uint16_t kMdsDlfMask = 0x0200;
+constexpr std::uint16_t kMdsOvlScfMask = 0x0100;
+constexpr std::uint16_t kMdsOvlDlfMask = 0x0080;
+
+constexpr core::DataItemSetter<cat034::CommonSystemConfiguration, std::uint8_t>
+    kComSubFieldSetters[]{
+        {.mask = kComNogoMask,
+         .setter = [](cat034::CommonSystemConfiguration &s,
+                      std::uint8_t v) { s.nogo = static_cast<bool>(v); }},
+        {.mask = kComRdpcMask,
+         .setter = [](cat034::CommonSystemConfiguration &s,
+                      std::uint8_t v) { s.rdpc = static_cast<bool>(v); }},
+        {.mask = kComRdprMask,
+         .setter = [](cat034::CommonSystemConfiguration &s,
+                      std::uint8_t v) { s.rdpr = static_cast<bool>(v); }},
+        {.mask = kComOvlRdpMask,
+         .setter = [](cat034::CommonSystemConfiguration &s,
+                      std::uint8_t v) { s.ovl_rdp = static_cast<bool>(v); }},
+        {.mask = kComOvlXmtMask,
+         .setter = [](cat034::CommonSystemConfiguration &s,
+                      std::uint8_t v) { s.ovl_xmt = static_cast<bool>(v); }},
+        {.mask = kComMscMask,
+         .setter = [](cat034::CommonSystemConfiguration &s,
+                      std::uint8_t v) { s.msc = static_cast<bool>(v); }},
+        {.mask = kComTsvMask, .setter = [](cat034::CommonSystemConfiguration &s, std::uint8_t v) {
+             s.tsv = static_cast<bool>(v);
+         }}};
+
+constexpr core::DataItemGetter<cat034::CommonSystemConfiguration, std::uint8_t>
+    kComSubFieldGetters[]{
+        {.mask = kComNogoMask,
+         .getter =
+             [](const cat034::CommonSystemConfiguration &s) {
+                 return static_cast<std::uint8_t>(s.nogo);
+             }},
+        {.mask = kComRdpcMask,
+         .getter =
+             [](const cat034::CommonSystemConfiguration &s) {
+                 return static_cast<std::uint8_t>(s.rdpc);
+             }},
+        {.mask = kComRdprMask,
+         .getter =
+             [](const cat034::CommonSystemConfiguration &s) {
+                 return static_cast<std::uint8_t>(s.rdpr);
+             }},
+        {.mask = kComOvlRdpMask,
+         .getter =
+             [](const cat034::CommonSystemConfiguration &s) {
+                 return static_cast<std::uint8_t>(s.ovl_rdp);
+             }},
+        {.mask = kComOvlXmtMask,
+         .getter =
+             [](const cat034::CommonSystemConfiguration &s) {
+                 return static_cast<std::uint8_t>(s.ovl_xmt);
+             }},
+        {.mask = kComMscMask,
+         .getter =
+             [](const cat034::CommonSystemConfiguration &s) {
+                 return static_cast<std::uint8_t>(s.msc);
+             }},
+        {.mask = kComTsvMask, .getter = [](const cat034::CommonSystemConfiguration &s) {
+             return static_cast<std::uint8_t>(s.tsv);
+         }}};
+
+constexpr core::DataItemSetter<cat034::PsrSystemConfiguration, std::uint8_t> kPsrSubFieldSetters[]{
+    {.mask = kPsrAntMask,
+     .setter = [](cat034::PsrSystemConfiguration &s,
+                  std::uint8_t v) { s.ant = static_cast<bool>(v); }},
+    {.mask = kPsrChABMask,
+     .setter = [](cat034::PsrSystemConfiguration &s,
+                  std::uint8_t v) { s.ch_a_b = static_cast<cat034::PsrChannelSelection>(v); }},
+    {.mask = kPsrOvlMask,
+     .setter = [](cat034::PsrSystemConfiguration &s,
+                  std::uint8_t v) { s.ovl = static_cast<bool>(v); }},
+    {.mask = kPsrMscMask, .setter = [](cat034::PsrSystemConfiguration &s, std::uint8_t v) {
+         s.msc = static_cast<bool>(v);
+     }}};
+
+constexpr core::DataItemGetter<cat034::PsrSystemConfiguration, std::uint8_t> kPsrSubFieldGetters[]{
+    {.mask = kPsrAntMask,
+     .getter =
+         [](const cat034::PsrSystemConfiguration &s) { return static_cast<std::uint8_t>(s.ant); }},
+    {.mask = kPsrChABMask,
+     .getter =
+         [](const cat034::PsrSystemConfiguration &s) {
+             return static_cast<std::uint8_t>(s.ch_a_b);
+         }},
+    {.mask = kPsrOvlMask,
+     .getter =
+         [](const cat034::PsrSystemConfiguration &s) { return static_cast<std::uint8_t>(s.ovl); }},
+    {.mask = kPsrMscMask, .getter = [](const cat034::PsrSystemConfiguration &s) {
+         return static_cast<std::uint8_t>(s.msc);
+     }}};
+
+constexpr core::DataItemSetter<cat034::SsrSystemConfiguration, std::uint8_t> kSsrSubFieldSetters[]{
+    {.mask = kSsrAntMask,
+     .setter = [](cat034::SsrSystemConfiguration &s,
+                  std::uint8_t v) { s.ant = static_cast<bool>(v); }},
+    {.mask = kSsrChABMask,
+     .setter = [](cat034::SsrSystemConfiguration &s,
+                  std::uint8_t v) { s.ch_a_b = static_cast<cat034::SsrModeSChannelSelection>(v); }},
+    {.mask = kSsrOvlMask,
+     .setter = [](cat034::SsrSystemConfiguration &s,
+                  std::uint8_t v) { s.ovl = static_cast<bool>(v); }},
+    {.mask = kSsrMscMask, .setter = [](cat034::SsrSystemConfiguration &s, std::uint8_t v) {
+         s.msc = static_cast<bool>(v);
+     }}};
+
+constexpr core::DataItemGetter<cat034::SsrSystemConfiguration, std::uint8_t> kSsrSubFieldGetters[]{
+    {.mask = kSsrAntMask,
+     .getter =
+         [](const cat034::SsrSystemConfiguration &s) { return static_cast<std::uint8_t>(s.ant); }},
+    {.mask = kSsrChABMask,
+     .getter =
+         [](const cat034::SsrSystemConfiguration &s) {
+             return static_cast<std::uint8_t>(s.ch_a_b);
+         }},
+    {.mask = kSsrOvlMask,
+     .getter =
+         [](const cat034::SsrSystemConfiguration &s) { return static_cast<std::uint8_t>(s.ovl); }},
+    {.mask = kSsrMscMask, .getter = [](const cat034::SsrSystemConfiguration &s) {
+         return static_cast<std::uint8_t>(s.msc);
+     }}};
+
+constexpr core::DataItemSetter<cat034::ModeSSystemConfiguration, std::uint16_t>
+    kMdsSubFieldSetters[]{{.mask = kMdsAntMask,
+                           .setter = [](cat034::ModeSSystemConfiguration &s,
+                                        std::uint16_t v) { s.ant = static_cast<bool>(v); }},
+                          {.mask = kMdsChABMask,
+                           .setter =
+                               [](cat034::ModeSSystemConfiguration &s, std::uint16_t v) {
+                                   s.ch_a_b = static_cast<cat034::SsrModeSChannelSelection>(v);
+                               }},
+                          {.mask = kMdsOvlMask,
+                           .setter = [](cat034::ModeSSystemConfiguration &s,
+                                        std::uint16_t v) { s.ovl_sur = static_cast<bool>(v); }},
+                          {.mask = kMdsMscMask,
+                           .setter = [](cat034::ModeSSystemConfiguration &s,
+                                        std::uint16_t v) { s.msc = static_cast<bool>(v); }},
+                          {.mask = kMdsScfMask,
+                           .setter = [](cat034::ModeSSystemConfiguration &s,
+                                        std::uint16_t v) { s.scf = static_cast<bool>(v); }},
+                          {.mask = kMdsDlfMask,
+                           .setter = [](cat034::ModeSSystemConfiguration &s,
+                                        std::uint16_t v) { s.dlf = static_cast<bool>(v); }},
+                          {.mask = kMdsOvlScfMask,
+                           .setter = [](cat034::ModeSSystemConfiguration &s,
+                                        std::uint16_t v) { s.ovl_scf = static_cast<bool>(v); }},
+                          {.mask = kMdsOvlDlfMask,
+                           .setter = [](cat034::ModeSSystemConfiguration &s, std::uint16_t v) {
+                               s.ovl_dlf = static_cast<bool>(v);
+                           }}};
+
+constexpr core::DataItemGetter<cat034::ModeSSystemConfiguration, std::uint16_t>
+    kMdsSubFieldGetters[]{
+        {.mask = kMdsAntMask,
+         .getter =
+             [](const cat034::ModeSSystemConfiguration &s) {
+                 return static_cast<std::uint16_t>(s.ant);
+             }},
+        {.mask = kMdsChABMask,
+         .getter =
+             [](const cat034::ModeSSystemConfiguration &s) {
+                 return static_cast<std::uint16_t>(s.ch_a_b);
+             }},
+        {.mask = kMdsOvlMask,
+         .getter =
+             [](const cat034::ModeSSystemConfiguration &s) {
+                 return static_cast<std::uint16_t>(s.ovl_sur);
+             }},
+        {.mask = kMdsMscMask,
+         .getter =
+             [](const cat034::ModeSSystemConfiguration &s) {
+                 return static_cast<std::uint16_t>(s.msc);
+             }},
+        {.mask = kMdsScfMask,
+         .getter =
+             [](const cat034::ModeSSystemConfiguration &s) {
+                 return static_cast<std::uint16_t>(s.scf);
+             }},
+        {.mask = kMdsDlfMask,
+         .getter =
+             [](const cat034::ModeSSystemConfiguration &s) {
+                 return static_cast<std::uint16_t>(s.dlf);
+             }},
+        {.mask = kMdsOvlScfMask,
+         .getter =
+             [](const cat034::ModeSSystemConfiguration &s) {
+                 return static_cast<std::uint16_t>(s.ovl_scf);
+             }},
+        {.mask = kMdsOvlDlfMask, .getter = [](const cat034::ModeSSystemConfiguration &s) {
+             return static_cast<std::uint16_t>(s.ovl_dlf);
+         }}};
+
+} // namespace
+
+bool decodeI034_050(core::AsterixStreamReader &reader, cat034::Cat034Record &record) {
+
+    try {
+        record.system_configuration_and_status.emplace();
+        const auto raw_primary_subfield = reader.readUnsignedBE(kPrimaryFieldSize);
+        if (raw_primary_subfield & kComFlagMask) {
+            const auto raw_com_subfield =
+                static_cast<std::uint8_t>(reader.readUnsignedBE(kComFieldSize));
+            cat034::CommonSystemConfiguration com{};
+            setCategoryField(kComSubFieldSetters, com, raw_com_subfield);
+            record.system_configuration_and_status->com = com;
+        }
+        if (raw_primary_subfield & kPsrFlagMask) {
+            const auto raw_psr_subfield =
+                static_cast<std::uint8_t>(reader.readUnsignedBE(kPsrFieldSize));
+            cat034::PsrSystemConfiguration psr{};
+            setCategoryField(kPsrSubFieldSetters, psr, raw_psr_subfield);
+            record.system_configuration_and_status->psr = psr;
+        }
+        if (raw_primary_subfield & kSsrFlagMask) {
+            const auto raw_ssr_subfield =
+                static_cast<std::uint8_t>(reader.readUnsignedBE(kSsrFieldSize));
+            cat034::SsrSystemConfiguration ssr{};
+            setCategoryField(kSsrSubFieldSetters, ssr, raw_ssr_subfield);
+            record.system_configuration_and_status->ssr = ssr;
+        }
+        if (raw_primary_subfield & kMdsFlagMask) {
+            const auto raw_mds_subfield =
+                static_cast<std::uint16_t>(reader.readUnsignedBE(kMdsFieldSize));
+            cat034::ModeSSystemConfiguration mds{};
+            setCategoryField(kMdsSubFieldSetters, mds, raw_mds_subfield);
+            record.system_configuration_and_status->mds = mds;
+        }
+    } catch (const std::out_of_range &e) {
+        std::cerr << e.what() << '\n';
+        return false;
+    }
+    return true;
+}
+
+void encodeI034_050(const cat034::SystemConfigurationAndStatus &system_configuration_and_status,
+                    std::vector<std::byte> &data) {
+    std::uint8_t primary_subfield = 0;
+    data.push_back(static_cast<std::byte>(primary_subfield));
+    const std::size_t primary_subfield_index = data.size() - 1;
+
+    if (system_configuration_and_status.com) {
+        primary_subfield |= kComFlagMask;
+        const auto raw_com_subfield = getCategoryField<std::uint8_t>(
+            kComSubFieldGetters, *system_configuration_and_status.com);
+        // Append raw_com_subfield to the output vector
+        data.push_back(static_cast<std::byte>(raw_com_subfield));
+    }
+    if (system_configuration_and_status.psr) {
+        primary_subfield |= kPsrFlagMask;
+        const auto raw_psr_subfield = getCategoryField<std::uint8_t>(
+            kPsrSubFieldGetters, *system_configuration_and_status.psr);
+        // Append raw_psr_subfield to the output vector
+        data.push_back(static_cast<std::byte>(raw_psr_subfield));
+    }
+    if (system_configuration_and_status.ssr) {
+        primary_subfield |= kSsrFlagMask;
+        const auto raw_ssr_subfield = getCategoryField<std::uint8_t>(
+            kSsrSubFieldGetters, *system_configuration_and_status.ssr);
+        // Append raw_ssr_subfield to the output vector
+        data.push_back(static_cast<std::byte>(raw_ssr_subfield));
+    }
+    if (system_configuration_and_status.mds) {
+        primary_subfield |= kMdsFlagMask;
+        const auto raw_mds_subfield = getCategoryField<std::uint16_t>(
+            kMdsSubFieldGetters, *system_configuration_and_status.mds);
+        // Append raw_mds_subfield to the output vector
+        data.push_back(static_cast<std::byte>(raw_mds_subfield >> core::kOctetBits));
+        data.push_back(static_cast<std::byte>(raw_mds_subfield & core::kOctetMask));
+    }
+    data[primary_subfield_index] = static_cast<std::byte>(primary_subfield);
+}
+
+} // namespace asterix::decoder
