@@ -79,31 +79,44 @@ struct SystemConfigurationAndStatus {
     std::optional<ModeSSystemConfiguration> mds;
 };
 
-struct CommonSystemProcessingMode {
-    std::uint8_t rdp_reduction_steps = 0;
-    std::uint8_t transmission_reduction_steps = 0;
+enum class ReductionStep : std::uint8_t {
+    None = 0,
+    Step1 = 1,
+    Step2 = 2,
+    Step3 = 3,
+    Step4 = 4,
+    Step5 = 5,
+    Step6 = 6,
+    Step7 = 7
 };
 
+struct CommonSystemProcessingMode {
+    ReductionStep red_rdp = ReductionStep::None;
+    ReductionStep red_xmt = ReductionStep::None;
+};
+
+enum class StcMap : std::uint8_t { Map1 = 0, Map2 = 1, Map3 = 2, Map4 = 3 };
+
 struct PsrSystemProcessingMode {
-    bool circular_polarization = false;
-    std::uint8_t reduction_steps = 0;
-    std::uint8_t stc_map = 0;
+    bool pol = false;
+    ReductionStep red_rad = ReductionStep::None;
+    StcMap stc = StcMap::Map1;
 };
 
 struct SsrSystemProcessingMode {
-    std::uint8_t reduction_steps = 0;
+    ReductionStep red_rad = ReductionStep::None;
 };
 
 struct ModeSSystemProcessingMode {
-    std::uint8_t reduction_steps = 0;
-    bool non_autonomous = false;
+    ReductionStep red_rad = ReductionStep::None;
+    bool clu = false;
 };
 
 struct SystemProcessingMode {
-    std::optional<CommonSystemProcessingMode> common;
+    std::optional<CommonSystemProcessingMode> com;
     std::optional<PsrSystemProcessingMode> psr;
     std::optional<SsrSystemProcessingMode> ssr;
-    std::optional<ModeSSystemProcessingMode> mode_s;
+    std::optional<ModeSSystemProcessingMode> mds;
 };
 
 enum class MessageCounterType : std::uint8_t {

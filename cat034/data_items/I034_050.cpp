@@ -55,192 +55,208 @@ constexpr std::uint16_t kMdsOvlDlfMask = 0x0080;
 constexpr core::DataItemSetter<cat034::CommonSystemConfiguration, std::uint8_t>
     kComSubFieldSetters[]{
         {.mask = kComNogoMask,
-         .setter = [](cat034::CommonSystemConfiguration &s,
-                      std::uint8_t v) { s.nogo = static_cast<bool>(v); }},
+         .setter = [](cat034::CommonSystemConfiguration &configuration,
+                      std::uint8_t value) { configuration.nogo = static_cast<bool>(value); }},
         {.mask = kComRdpcMask,
-         .setter = [](cat034::CommonSystemConfiguration &s,
-                      std::uint8_t v) { s.rdpc = static_cast<bool>(v); }},
+         .setter = [](cat034::CommonSystemConfiguration &configuration,
+                      std::uint8_t value) { configuration.rdpc = static_cast<bool>(value); }},
         {.mask = kComRdprMask,
-         .setter = [](cat034::CommonSystemConfiguration &s,
-                      std::uint8_t v) { s.rdpr = static_cast<bool>(v); }},
+         .setter = [](cat034::CommonSystemConfiguration &configuration,
+                      std::uint8_t value) { configuration.rdpr = static_cast<bool>(value); }},
         {.mask = kComOvlRdpMask,
-         .setter = [](cat034::CommonSystemConfiguration &s,
-                      std::uint8_t v) { s.ovl_rdp = static_cast<bool>(v); }},
+         .setter = [](cat034::CommonSystemConfiguration &configuration,
+                      std::uint8_t value) { configuration.ovl_rdp = static_cast<bool>(value); }},
         {.mask = kComOvlXmtMask,
-         .setter = [](cat034::CommonSystemConfiguration &s,
-                      std::uint8_t v) { s.ovl_xmt = static_cast<bool>(v); }},
+         .setter = [](cat034::CommonSystemConfiguration &configuration,
+                      std::uint8_t value) { configuration.ovl_xmt = static_cast<bool>(value); }},
         {.mask = kComMscMask,
-         .setter = [](cat034::CommonSystemConfiguration &s,
-                      std::uint8_t v) { s.msc = static_cast<bool>(v); }},
-        {.mask = kComTsvMask, .setter = [](cat034::CommonSystemConfiguration &s, std::uint8_t v) {
-             s.tsv = static_cast<bool>(v);
+         .setter = [](cat034::CommonSystemConfiguration &configuration,
+                      std::uint8_t value) { configuration.msc = static_cast<bool>(value); }},
+        {.mask = kComTsvMask,
+         .setter = [](cat034::CommonSystemConfiguration &configuration, std::uint8_t value) {
+             configuration.tsv = static_cast<bool>(value);
          }}};
 
 constexpr core::DataItemGetter<cat034::CommonSystemConfiguration, std::uint8_t>
     kComSubFieldGetters[]{
         {.mask = kComNogoMask,
          .getter =
-             [](const cat034::CommonSystemConfiguration &s) {
-                 return static_cast<std::uint8_t>(s.nogo);
+             [](const cat034::CommonSystemConfiguration &configuration) {
+                 return static_cast<std::uint8_t>(configuration.nogo);
              }},
         {.mask = kComRdpcMask,
          .getter =
-             [](const cat034::CommonSystemConfiguration &s) {
-                 return static_cast<std::uint8_t>(s.rdpc);
+             [](const cat034::CommonSystemConfiguration &configuration) {
+                 return static_cast<std::uint8_t>(configuration.rdpc);
              }},
         {.mask = kComRdprMask,
          .getter =
-             [](const cat034::CommonSystemConfiguration &s) {
-                 return static_cast<std::uint8_t>(s.rdpr);
+             [](const cat034::CommonSystemConfiguration &configuration) {
+                 return static_cast<std::uint8_t>(configuration.rdpr);
              }},
         {.mask = kComOvlRdpMask,
          .getter =
-             [](const cat034::CommonSystemConfiguration &s) {
-                 return static_cast<std::uint8_t>(s.ovl_rdp);
+             [](const cat034::CommonSystemConfiguration &configuration) {
+                 return static_cast<std::uint8_t>(configuration.ovl_rdp);
              }},
         {.mask = kComOvlXmtMask,
          .getter =
-             [](const cat034::CommonSystemConfiguration &s) {
-                 return static_cast<std::uint8_t>(s.ovl_xmt);
+             [](const cat034::CommonSystemConfiguration &configuration) {
+                 return static_cast<std::uint8_t>(configuration.ovl_xmt);
              }},
         {.mask = kComMscMask,
          .getter =
-             [](const cat034::CommonSystemConfiguration &s) {
-                 return static_cast<std::uint8_t>(s.msc);
+             [](const cat034::CommonSystemConfiguration &configuration) {
+                 return static_cast<std::uint8_t>(configuration.msc);
              }},
-        {.mask = kComTsvMask, .getter = [](const cat034::CommonSystemConfiguration &s) {
-             return static_cast<std::uint8_t>(s.tsv);
+        {.mask = kComTsvMask, .getter = [](const cat034::CommonSystemConfiguration &configuration) {
+             return static_cast<std::uint8_t>(configuration.tsv);
          }}};
 
 constexpr core::DataItemSetter<cat034::PsrSystemConfiguration, std::uint8_t> kPsrSubFieldSetters[]{
     {.mask = kPsrAntMask,
-     .setter = [](cat034::PsrSystemConfiguration &s,
-                  std::uint8_t v) { s.ant = static_cast<bool>(v); }},
+     .setter = [](cat034::PsrSystemConfiguration &configuration,
+                  std::uint8_t value) { configuration.ant = static_cast<bool>(value); }},
     {.mask = kPsrChABMask,
-     .setter = [](cat034::PsrSystemConfiguration &s,
-                  std::uint8_t v) { s.ch_a_b = static_cast<cat034::PsrChannelSelection>(v); }},
+     .setter =
+         [](cat034::PsrSystemConfiguration &configuration, std::uint8_t value) {
+             configuration.ch_a_b = static_cast<cat034::PsrChannelSelection>(value);
+         }},
     {.mask = kPsrOvlMask,
-     .setter = [](cat034::PsrSystemConfiguration &s,
-                  std::uint8_t v) { s.ovl = static_cast<bool>(v); }},
-    {.mask = kPsrMscMask, .setter = [](cat034::PsrSystemConfiguration &s, std::uint8_t v) {
-         s.msc = static_cast<bool>(v);
+     .setter = [](cat034::PsrSystemConfiguration &configuration,
+                  std::uint8_t value) { configuration.ovl = static_cast<bool>(value); }},
+    {.mask = kPsrMscMask,
+     .setter = [](cat034::PsrSystemConfiguration &configuration, std::uint8_t value) {
+         configuration.msc = static_cast<bool>(value);
      }}};
 
 constexpr core::DataItemGetter<cat034::PsrSystemConfiguration, std::uint8_t> kPsrSubFieldGetters[]{
     {.mask = kPsrAntMask,
      .getter =
-         [](const cat034::PsrSystemConfiguration &s) { return static_cast<std::uint8_t>(s.ant); }},
+         [](const cat034::PsrSystemConfiguration &configuration) {
+             return static_cast<std::uint8_t>(configuration.ant);
+         }},
     {.mask = kPsrChABMask,
      .getter =
-         [](const cat034::PsrSystemConfiguration &s) {
-             return static_cast<std::uint8_t>(s.ch_a_b);
+         [](const cat034::PsrSystemConfiguration &configuration) {
+             return static_cast<std::uint8_t>(configuration.ch_a_b);
          }},
     {.mask = kPsrOvlMask,
      .getter =
-         [](const cat034::PsrSystemConfiguration &s) { return static_cast<std::uint8_t>(s.ovl); }},
-    {.mask = kPsrMscMask, .getter = [](const cat034::PsrSystemConfiguration &s) {
-         return static_cast<std::uint8_t>(s.msc);
+         [](const cat034::PsrSystemConfiguration &configuration) {
+             return static_cast<std::uint8_t>(configuration.ovl);
+         }},
+    {.mask = kPsrMscMask, .getter = [](const cat034::PsrSystemConfiguration &configuration) {
+         return static_cast<std::uint8_t>(configuration.msc);
      }}};
 
 constexpr core::DataItemSetter<cat034::SsrSystemConfiguration, std::uint8_t> kSsrSubFieldSetters[]{
     {.mask = kSsrAntMask,
-     .setter = [](cat034::SsrSystemConfiguration &s,
-                  std::uint8_t v) { s.ant = static_cast<bool>(v); }},
+     .setter = [](cat034::SsrSystemConfiguration &configuration,
+                  std::uint8_t value) { configuration.ant = static_cast<bool>(value); }},
     {.mask = kSsrChABMask,
-     .setter = [](cat034::SsrSystemConfiguration &s,
-                  std::uint8_t v) { s.ch_a_b = static_cast<cat034::SsrModeSChannelSelection>(v); }},
+     .setter =
+         [](cat034::SsrSystemConfiguration &configuration, std::uint8_t value) {
+             configuration.ch_a_b = static_cast<cat034::SsrModeSChannelSelection>(value);
+         }},
     {.mask = kSsrOvlMask,
-     .setter = [](cat034::SsrSystemConfiguration &s,
-                  std::uint8_t v) { s.ovl = static_cast<bool>(v); }},
-    {.mask = kSsrMscMask, .setter = [](cat034::SsrSystemConfiguration &s, std::uint8_t v) {
-         s.msc = static_cast<bool>(v);
+     .setter = [](cat034::SsrSystemConfiguration &configuration,
+                  std::uint8_t value) { configuration.ovl = static_cast<bool>(value); }},
+    {.mask = kSsrMscMask,
+     .setter = [](cat034::SsrSystemConfiguration &configuration, std::uint8_t value) {
+         configuration.msc = static_cast<bool>(value);
      }}};
 
 constexpr core::DataItemGetter<cat034::SsrSystemConfiguration, std::uint8_t> kSsrSubFieldGetters[]{
     {.mask = kSsrAntMask,
      .getter =
-         [](const cat034::SsrSystemConfiguration &s) { return static_cast<std::uint8_t>(s.ant); }},
+         [](const cat034::SsrSystemConfiguration &configuration) {
+             return static_cast<std::uint8_t>(configuration.ant);
+         }},
     {.mask = kSsrChABMask,
      .getter =
-         [](const cat034::SsrSystemConfiguration &s) {
-             return static_cast<std::uint8_t>(s.ch_a_b);
+         [](const cat034::SsrSystemConfiguration &configuration) {
+             return static_cast<std::uint8_t>(configuration.ch_a_b);
          }},
     {.mask = kSsrOvlMask,
      .getter =
-         [](const cat034::SsrSystemConfiguration &s) { return static_cast<std::uint8_t>(s.ovl); }},
-    {.mask = kSsrMscMask, .getter = [](const cat034::SsrSystemConfiguration &s) {
-         return static_cast<std::uint8_t>(s.msc);
+         [](const cat034::SsrSystemConfiguration &configuration) {
+             return static_cast<std::uint8_t>(configuration.ovl);
+         }},
+    {.mask = kSsrMscMask, .getter = [](const cat034::SsrSystemConfiguration &configuration) {
+         return static_cast<std::uint8_t>(configuration.msc);
      }}};
 
 constexpr core::DataItemSetter<cat034::ModeSSystemConfiguration, std::uint16_t>
-    kMdsSubFieldSetters[]{{.mask = kMdsAntMask,
-                           .setter = [](cat034::ModeSSystemConfiguration &s,
-                                        std::uint16_t v) { s.ant = static_cast<bool>(v); }},
-                          {.mask = kMdsChABMask,
-                           .setter =
-                               [](cat034::ModeSSystemConfiguration &s, std::uint16_t v) {
-                                   s.ch_a_b = static_cast<cat034::SsrModeSChannelSelection>(v);
-                               }},
-                          {.mask = kMdsOvlMask,
-                           .setter = [](cat034::ModeSSystemConfiguration &s,
-                                        std::uint16_t v) { s.ovl_sur = static_cast<bool>(v); }},
-                          {.mask = kMdsMscMask,
-                           .setter = [](cat034::ModeSSystemConfiguration &s,
-                                        std::uint16_t v) { s.msc = static_cast<bool>(v); }},
-                          {.mask = kMdsScfMask,
-                           .setter = [](cat034::ModeSSystemConfiguration &s,
-                                        std::uint16_t v) { s.scf = static_cast<bool>(v); }},
-                          {.mask = kMdsDlfMask,
-                           .setter = [](cat034::ModeSSystemConfiguration &s,
-                                        std::uint16_t v) { s.dlf = static_cast<bool>(v); }},
-                          {.mask = kMdsOvlScfMask,
-                           .setter = [](cat034::ModeSSystemConfiguration &s,
-                                        std::uint16_t v) { s.ovl_scf = static_cast<bool>(v); }},
-                          {.mask = kMdsOvlDlfMask,
-                           .setter = [](cat034::ModeSSystemConfiguration &s, std::uint16_t v) {
-                               s.ovl_dlf = static_cast<bool>(v);
-                           }}};
-
-constexpr core::DataItemGetter<cat034::ModeSSystemConfiguration, std::uint16_t>
-    kMdsSubFieldGetters[]{
+    kMdsSubFieldSetters[]{
         {.mask = kMdsAntMask,
-         .getter =
-             [](const cat034::ModeSSystemConfiguration &s) {
-                 return static_cast<std::uint16_t>(s.ant);
-             }},
+         .setter = [](cat034::ModeSSystemConfiguration &configuration,
+                      std::uint16_t value) { configuration.ant = static_cast<bool>(value); }},
         {.mask = kMdsChABMask,
-         .getter =
-             [](const cat034::ModeSSystemConfiguration &s) {
-                 return static_cast<std::uint16_t>(s.ch_a_b);
+         .setter =
+             [](cat034::ModeSSystemConfiguration &configuration, std::uint16_t value) {
+                 configuration.ch_a_b = static_cast<cat034::SsrModeSChannelSelection>(value);
              }},
         {.mask = kMdsOvlMask,
-         .getter =
-             [](const cat034::ModeSSystemConfiguration &s) {
-                 return static_cast<std::uint16_t>(s.ovl_sur);
-             }},
+         .setter = [](cat034::ModeSSystemConfiguration &configuration,
+                      std::uint16_t value) { configuration.ovl_sur = static_cast<bool>(value); }},
         {.mask = kMdsMscMask,
-         .getter =
-             [](const cat034::ModeSSystemConfiguration &s) {
-                 return static_cast<std::uint16_t>(s.msc);
-             }},
+         .setter = [](cat034::ModeSSystemConfiguration &configuration,
+                      std::uint16_t value) { configuration.msc = static_cast<bool>(value); }},
         {.mask = kMdsScfMask,
-         .getter =
-             [](const cat034::ModeSSystemConfiguration &s) {
-                 return static_cast<std::uint16_t>(s.scf);
-             }},
+         .setter = [](cat034::ModeSSystemConfiguration &configuration,
+                      std::uint16_t value) { configuration.scf = static_cast<bool>(value); }},
         {.mask = kMdsDlfMask,
-         .getter =
-             [](const cat034::ModeSSystemConfiguration &s) {
-                 return static_cast<std::uint16_t>(s.dlf);
-             }},
+         .setter = [](cat034::ModeSSystemConfiguration &configuration,
+                      std::uint16_t value) { configuration.dlf = static_cast<bool>(value); }},
         {.mask = kMdsOvlScfMask,
-         .getter =
-             [](const cat034::ModeSSystemConfiguration &s) {
-                 return static_cast<std::uint16_t>(s.ovl_scf);
-             }},
-        {.mask = kMdsOvlDlfMask, .getter = [](const cat034::ModeSSystemConfiguration &s) {
-             return static_cast<std::uint16_t>(s.ovl_dlf);
+         .setter = [](cat034::ModeSSystemConfiguration &configuration,
+                      std::uint16_t value) { configuration.ovl_scf = static_cast<bool>(value); }},
+        {.mask = kMdsOvlDlfMask,
+         .setter = [](cat034::ModeSSystemConfiguration &configuration, std::uint16_t value) {
+             configuration.ovl_dlf = static_cast<bool>(value);
          }}};
+
+constexpr core::DataItemGetter<cat034::ModeSSystemConfiguration, std::uint16_t>
+    kMdsSubFieldGetters[]{{.mask = kMdsAntMask,
+                           .getter =
+                               [](const cat034::ModeSSystemConfiguration &configuration) {
+                                   return static_cast<std::uint16_t>(configuration.ant);
+                               }},
+                          {.mask = kMdsChABMask,
+                           .getter =
+                               [](const cat034::ModeSSystemConfiguration &configuration) {
+                                   return static_cast<std::uint16_t>(configuration.ch_a_b);
+                               }},
+                          {.mask = kMdsOvlMask,
+                           .getter =
+                               [](const cat034::ModeSSystemConfiguration &configuration) {
+                                   return static_cast<std::uint16_t>(configuration.ovl_sur);
+                               }},
+                          {.mask = kMdsMscMask,
+                           .getter =
+                               [](const cat034::ModeSSystemConfiguration &configuration) {
+                                   return static_cast<std::uint16_t>(configuration.msc);
+                               }},
+                          {.mask = kMdsScfMask,
+                           .getter =
+                               [](const cat034::ModeSSystemConfiguration &configuration) {
+                                   return static_cast<std::uint16_t>(configuration.scf);
+                               }},
+                          {.mask = kMdsDlfMask,
+                           .getter =
+                               [](const cat034::ModeSSystemConfiguration &configuration) {
+                                   return static_cast<std::uint16_t>(configuration.dlf);
+                               }},
+                          {.mask = kMdsOvlScfMask,
+                           .getter =
+                               [](const cat034::ModeSSystemConfiguration &configuration) {
+                                   return static_cast<std::uint16_t>(configuration.ovl_scf);
+                               }},
+                          {.mask = kMdsOvlDlfMask,
+                           .getter = [](const cat034::ModeSSystemConfiguration &configuration) {
+                               return static_cast<std::uint16_t>(configuration.ovl_dlf);
+                           }}};
 
 } // namespace
 
@@ -277,8 +293,8 @@ bool decodeI034_050(core::AsterixStreamReader &reader, cat034::Cat034Record &rec
             setCategoryField(kMdsSubFieldSetters, mds, raw_mds_subfield);
             record.system_configuration_and_status->mds = mds;
         }
-    } catch (const std::out_of_range &e) {
-        std::cerr << e.what() << '\n';
+    } catch (const std::out_of_range &error) {
+        std::cerr << error.what() << '\n';
         return false;
     }
     return true;
