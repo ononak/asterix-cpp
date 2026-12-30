@@ -16,7 +16,9 @@ target_link_libraries(stream_reader_tests PRIVATE asterix_cpp GTest::gtest_main)
 gtest_discover_tests(stream_reader_tests)
 
 file(GLOB DATA_ITEM_DECODER_TEST_FILES CONFIGURE_DEPENDS
-    "${CMAKE_CURRENT_SOURCE_DIR}/decoder/*.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/cat034/*.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/cat048/*.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/cat_common/*.cpp"
 )
 add_executable(data_item_decoder_tests ${DATA_ITEM_DECODER_TEST_FILES})
 set_target_properties(data_item_decoder_tests PROPERTIES
