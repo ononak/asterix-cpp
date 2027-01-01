@@ -11,7 +11,7 @@
 #include <span>
 #include <vector>
 
-namespace asterix::decoder {
+namespace asterix::data_items {
 
 TEST(I034120Test, EncodesAndRoundTripsKnownPositions) {
     constexpr double kDegreesPerLsb = 180.0 / 8388608.0;
@@ -37,14 +37,14 @@ TEST(I034120Test, EncodesAndRoundTripsKnownPositions) {
     for (const auto &test_case : cases) {
         SCOPED_TRACE(test_case.position.height_m);
         std::vector output{std::byte{0xAA}};
-        encodeI034_120(test_case.position, output);
+        writeI034_120(test_case.position, output);
         std::vector expected{std::byte{0xAA}};
         expected.insert(expected.end(), test_case.bytes.begin(), test_case.bytes.end());
         ASSERT_EQ(output, expected);
 
         core::BufferReader reader{test_case.bytes};
         cat034::Cat034Record record;
-        ASSERT_TRUE(decodeI034_120(reader, record));
+        ASSERT_TRUE(readI034_120(reader, record));
         ASSERT_TRUE(record.data_source_position);
         EXPECT_DOUBLE_EQ(record.data_source_position->height_m, test_case.position.height_m);
         EXPECT_DOUBLE_EQ(record.data_source_position->latitude_degrees,
@@ -58,7 +58,7 @@ TEST(I034120Test, EncodesAndRoundTripsKnownPositions) {
 TEST(I034120Test, EncodingRoundsToNearestUnit) {
     constexpr double kDegreesPerLsb = 180.0 / 8388608.0;
     std::vector<std::byte> output;
-    encodeI034_120({100.6, 1.6 * kDegreesPerLsb, -1.6 * kDegreesPerLsb}, output);
+    writeI034_120({100.6, 1.6 * kDegreesPerLsb, -1.6 * kDegreesPerLsb}, output);
     const std::vector expected{std::byte{0x00}, std::byte{0x65}, std::byte{0x00}, std::byte{0x00},
                                std::byte{0x02}, std::byte{0xFF}, std::byte{0xFF}, std::byte{0xFE}};
     EXPECT_EQ(output, expected);
@@ -70,8 +70,8 @@ TEST(I034120Test, ReturnsFalseForTruncatedInput) {
         SCOPED_TRACE(length);
         core::BufferReader reader{std::span{bytes}.first(length)};
         cat034::Cat034Record record;
-        EXPECT_FALSE(decodeI034_120(reader, record));
+        EXPECT_FALSE(readI034_120(reader, record));
     }
 }
 
-} // namespace asterix::decoder
+} // namespace asterix::data_items

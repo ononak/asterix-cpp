@@ -11,7 +11,7 @@
 #include <stdexcept>
 #include <vector>
 
-namespace asterix::decoder {
+namespace asterix::data_items {
 namespace {
 constexpr std::uint8_t kPrimaryFieldSize = 1;
 
@@ -123,7 +123,7 @@ constexpr core::DataItemGetter<cat034::ModeSSystemProcessingMode, std::uint8_t>
 
 } // namespace
 
-bool decodeI034_060(core::BufferReader &reader, cat034::Cat034Record &record) {
+bool readI034_060(core::BufferReader &reader, cat034::Cat034Record &record) {
     try {
         record.system_processing_mode.emplace();
         const auto raw_primary_subfield = reader.readUnsignedBE(kPrimaryFieldSize);
@@ -162,8 +162,8 @@ bool decodeI034_060(core::BufferReader &reader, cat034::Cat034Record &record) {
     return true;
 }
 
-void encodeI034_060(const cat034::SystemProcessingMode &system_processing_mode,
-                    std::vector<std::byte> &data) {
+void writeI034_060(const cat034::SystemProcessingMode &system_processing_mode,
+                   std::vector<std::byte> &data) {
     std::uint8_t primary_subfield = 0;
     data.push_back(static_cast<std::byte>(primary_subfield));
     const std::size_t primary_subfield_index = data.size() - 1;
@@ -199,4 +199,4 @@ void encodeI034_060(const cat034::SystemProcessingMode &system_processing_mode,
     data[primary_subfield_index] = static_cast<std::byte>(primary_subfield);
 }
 
-} // namespace asterix::decoder
+} // namespace asterix::data_items

@@ -10,7 +10,7 @@
 #include <cstddef>
 #include <vector>
 
-namespace asterix::decoder {
+namespace asterix::data_items {
 
 namespace {
 constexpr double kFeetPerFlightLevelLsb = 25.0;
@@ -20,13 +20,13 @@ TEST(I048090Test, EncodesAndRoundTripsKnownNegativeFlightLevel) {
     const cat048::FlightLevel original{.flight_level_ft = -125.0, .v = true, .g = true};
     std::vector<std::byte> output;
 
-    encodeI048_090(original, output);
+    writeI048_090(original, output);
     const std::vector expected{std::byte{0xFF}, std::byte{0xFB}};
     EXPECT_EQ(output, expected);
 
     core::BufferReader reader{output};
     cat048::Cat048Record decoded;
-    ASSERT_TRUE(decodeI048_090(reader, decoded));
+    ASSERT_TRUE(readI048_090(reader, decoded));
     ASSERT_TRUE(decoded.flight_level);
     EXPECT_DOUBLE_EQ(decoded.flight_level->flight_level_ft, original.flight_level_ft);
     EXPECT_EQ(decoded.flight_level->v, original.v);
@@ -34,7 +34,7 @@ TEST(I048090Test, EncodesAndRoundTripsKnownNegativeFlightLevel) {
     EXPECT_EQ(reader.remaining(), 0U);
 
     std::vector<std::byte> reencoded;
-    encodeI048_090(*decoded.flight_level, reencoded);
+    writeI048_090(*decoded.flight_level, reencoded);
     EXPECT_EQ(reencoded, output);
 }
 
@@ -43,11 +43,11 @@ TEST(I048090Test, RoundTripsSignedFlightLevelBounds) {
                                           8191 * kFeetPerFlightLevelLsb};
     for (const auto flight_level_ft : flight_levels_ft) {
         std::vector<std::byte> output;
-        encodeI048_090({.flight_level_ft = flight_level_ft}, output);
+        writeI048_090({.flight_level_ft = flight_level_ft}, output);
 
         core::BufferReader reader{output};
         cat048::Cat048Record decoded;
-        ASSERT_TRUE(decodeI048_090(reader, decoded));
+        ASSERT_TRUE(readI048_090(reader, decoded));
         ASSERT_TRUE(decoded.flight_level);
         EXPECT_DOUBLE_EQ(decoded.flight_level->flight_level_ft, flight_level_ft);
     }
@@ -59,7 +59,7 @@ TEST(I048090Test, LeavesRecordUnchangedWhenInputIsTruncated) {
     cat048::Cat048Record record;
     record.flight_level = cat048::FlightLevel{.flight_level_ft = 100.0, .v = true, .g = false};
 
-    EXPECT_FALSE(decodeI048_090(reader, record));
+    EXPECT_FALSE(readI048_090(reader, record));
     ASSERT_TRUE(record.flight_level);
     EXPECT_DOUBLE_EQ(record.flight_level->flight_level_ft, 100.0);
     EXPECT_TRUE(record.flight_level->v);
@@ -67,4 +67,4 @@ TEST(I048090Test, LeavesRecordUnchangedWhenInputIsTruncated) {
     EXPECT_EQ(reader.offset(), 0U);
 }
 
-} // namespace asterix::decoder
+} // namespace asterix::data_items

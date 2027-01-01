@@ -12,7 +12,7 @@
 #include <span>
 #include <vector>
 
-namespace asterix::decoder {
+namespace asterix::data_items {
 
 TEST(I034060Test, DecodesAndRoundTripsAllSubfields) {
     const std::array bytes{std::byte{0x9C}, std::byte{0x5C}, std::byte{0xBC}, std::byte{0x40},
@@ -20,7 +20,7 @@ TEST(I034060Test, DecodesAndRoundTripsAllSubfields) {
     core::BufferReader reader{bytes};
     cat034::Cat034Record record;
 
-    ASSERT_TRUE(decodeI034_060(reader, record));
+    ASSERT_TRUE(readI034_060(reader, record));
     ASSERT_TRUE(record.system_processing_mode);
     const auto &mode = *record.system_processing_mode;
     ASSERT_TRUE(mode.com);
@@ -38,7 +38,7 @@ TEST(I034060Test, DecodesAndRoundTripsAllSubfields) {
     EXPECT_EQ(reader.remaining(), 0U);
 
     std::vector output{std::byte{0xAA}};
-    encodeI034_060(mode, output);
+    writeI034_060(mode, output);
     const std::vector expected{std::byte{0xAA}, std::byte{0x9C}, std::byte{0x5C},
                                std::byte{0xBC}, std::byte{0x40}, std::byte{0xF0}};
     EXPECT_EQ(output, expected);
@@ -67,7 +67,7 @@ TEST(I034060Test, EncodesAndDecodesSubfieldPresenceCombinations) {
         }
 
         std::vector<std::byte> output;
-        encodeI034_060(mode, output);
+        writeI034_060(mode, output);
         std::vector expected{static_cast<std::byte>(primary)};
         for (const bool present : std::array{mode.com.has_value(), mode.psr.has_value(),
                                              mode.ssr.has_value(), mode.mds.has_value()}) {
@@ -84,7 +84,7 @@ TEST(I034060Test, EncodesAndDecodesSubfieldPresenceCombinations) {
         record.system_processing_mode->psr.emplace();
         record.system_processing_mode->ssr.emplace();
         record.system_processing_mode->mds.emplace();
-        ASSERT_TRUE(decodeI034_060(reader, record));
+        ASSERT_TRUE(readI034_060(reader, record));
         ASSERT_TRUE(record.system_processing_mode);
         EXPECT_EQ(record.system_processing_mode->com.has_value(), mode.com.has_value());
         EXPECT_EQ(record.system_processing_mode->psr.has_value(), mode.psr.has_value());
@@ -111,12 +111,12 @@ TEST(I034060Test, EncodesAndDecodesStcMaps) {
         mode.psr.emplace().stc = test_case.stc;
 
         std::vector<std::byte> output;
-        encodeI034_060(mode, output);
+        writeI034_060(mode, output);
         ASSERT_EQ(output, (std::vector{std::byte{0x10}, test_case.byte}));
 
         core::BufferReader reader{output};
         cat034::Cat034Record record;
-        ASSERT_TRUE(decodeI034_060(reader, record));
+        ASSERT_TRUE(readI034_060(reader, record));
         ASSERT_TRUE(record.system_processing_mode);
         ASSERT_TRUE(record.system_processing_mode->psr);
         EXPECT_EQ(record.system_processing_mode->psr->stc, test_case.stc);
@@ -130,8 +130,8 @@ TEST(I034060Test, ReturnsFalseForTruncatedInput) {
         SCOPED_TRACE(length);
         core::BufferReader reader{std::span{bytes}.first(length)};
         cat034::Cat034Record record;
-        EXPECT_FALSE(decodeI034_060(reader, record));
+        EXPECT_FALSE(readI034_060(reader, record));
     }
 }
 
-} // namespace asterix::decoder
+} // namespace asterix::data_items

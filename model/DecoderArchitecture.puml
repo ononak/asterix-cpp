@@ -12,8 +12,8 @@ package "Stream and dispatch" {
 
     DecoderFactory ..> CategoryDecoder : creates
     CategoryDecoder ..> BufferReader : reads bounded block
-    CategoryDecoder ..> DecodeI048010 : invokes for I048/010
-    CategoryDecoder ..> DecodeI048020 : invokes for I048/020
+    CategoryDecoder ..> ReadI048010 : invokes for I048/010
+    CategoryDecoder ..> ReadI048020 : invokes for I048/020
 }
 
 package "Category decoders" {
@@ -28,14 +28,14 @@ package "Category decoders" {
 }
 
 package "Data item decoders" {
-    class "decodeI048_010(...)" as DecodeI048010 <<function>>
-    class "decodeI048_020(...)" as DecodeI048020 <<function>>
+    class "readI048_010(...)" as ReadI048010 <<function>>
+    class "readI048_020(...)" as ReadI048020 <<function>>
 }
 
 package "Common data items" {
-    class "decodeDataSourceIdentifier(...)" as DecodeDataSourceIdentifier <<function>>
+    class "readDsi(...)" as ReadDsi <<function>>
 }
 
-DecodeI048010 ..> DecodeDataSourceIdentifier : uses
+ReadI048010 ..> ReadDsi : uses
 
 @enduml

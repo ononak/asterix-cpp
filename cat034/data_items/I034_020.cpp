@@ -11,14 +11,14 @@
 #include <stdexcept>
 #include <vector>
 
-namespace asterix::decoder {
+namespace asterix::data_items {
 
 namespace {
 constexpr std::size_t kSectorNumberSize = 1;
 constexpr double kAzimuthDegreesScale = core::kDegreesPerFullTurn / 256.0;
 } // unnamed namespace
 
-bool decodeI034_020(core::BufferReader &reader, cat034::Cat034Record &record) {
+bool readI034_020(core::BufferReader &reader, cat034::Cat034Record &record) {
     try {
         auto azimuth_degrees =
             static_cast<double>(reader.readUnsignedBE(kSectorNumberSize)) * kAzimuthDegreesScale;
@@ -31,9 +31,9 @@ bool decodeI034_020(core::BufferReader &reader, cat034::Cat034Record &record) {
     return true;
 }
 
-void encodeI034_020(const cat034::SectorNumber &sector_number, std::vector<std::byte> &output) {
+void writeI034_020(const cat034::SectorNumber &sector_number, std::vector<std::byte> &output) {
     auto azimuth_value = static_cast<std::uint8_t>(sector_number / kAzimuthDegreesScale);
     output.push_back(static_cast<std::byte>(azimuth_value));
 }
 
-} // namespace asterix::decoder
+} // namespace asterix::data_items

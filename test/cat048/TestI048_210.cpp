@@ -11,7 +11,7 @@
 #include <span>
 #include <vector>
 
-namespace asterix::decoder {
+namespace asterix::data_items {
 
 TEST(I048210Test, EncodesAndRoundTripsKnownTrackQualities) {
     struct TestCase {
@@ -39,12 +39,12 @@ TEST(I048210Test, EncodesAndRoundTripsKnownTrackQualities) {
     for (const auto &test_case : cases) {
         SCOPED_TRACE(test_case.quality.sigma_x_m);
         std::vector<std::byte> output;
-        encodeI048_210(test_case.quality, output);
+        writeI048_210(test_case.quality, output);
         EXPECT_EQ(output, test_case.bytes);
 
         core::BufferReader reader{test_case.bytes};
         cat048::Cat048Record record;
-        ASSERT_TRUE(decodeI048_210(reader, record));
+        ASSERT_TRUE(readI048_210(reader, record));
         ASSERT_TRUE(record.track_quality);
         const auto &decoded = *record.track_quality;
         EXPECT_DOUBLE_EQ(decoded.sigma_x_m, test_case.quality.sigma_x_m);
@@ -55,7 +55,7 @@ TEST(I048210Test, EncodesAndRoundTripsKnownTrackQualities) {
         EXPECT_EQ(reader.remaining(), 0U);
 
         std::vector<std::byte> reencoded;
-        encodeI048_210(decoded, reencoded);
+        writeI048_210(decoded, reencoded);
         EXPECT_EQ(reencoded, test_case.bytes);
     }
 }
@@ -67,8 +67,8 @@ TEST(I048210Test, ReturnsFalseForTruncatedInput) {
         SCOPED_TRACE(length);
         core::BufferReader reader{std::span{bytes}.first(length)};
         cat048::Cat048Record record;
-        EXPECT_FALSE(decodeI048_210(reader, record));
+        EXPECT_FALSE(readI048_210(reader, record));
     }
 }
 
-} // namespace asterix::decoder
+} // namespace asterix::data_items

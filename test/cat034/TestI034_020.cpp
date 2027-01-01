@@ -11,7 +11,7 @@
 #include <span>
 #include <vector>
 
-namespace asterix::decoder {
+namespace asterix::data_items {
 
 TEST(I034020Test, EncodesAndRoundTripsSectorNumbers) {
     struct TestCase {
@@ -28,12 +28,12 @@ TEST(I034020Test, EncodesAndRoundTripsSectorNumbers) {
     for (const auto &test_case : cases) {
         SCOPED_TRACE(test_case.azimuth_degrees);
         std::vector output{std::byte{0xAA}};
-        encodeI034_020(cat034::SectorNumber{test_case.azimuth_degrees}, output);
+        writeI034_020(cat034::SectorNumber{test_case.azimuth_degrees}, output);
         ASSERT_EQ(output, (std::vector{std::byte{0xAA}, test_case.byte}));
 
         core::BufferReader reader{std::span{output}.subspan(1)};
         cat034::Cat034Record record;
-        ASSERT_TRUE(decodeI034_020(reader, record));
+        ASSERT_TRUE(readI034_020(reader, record));
         ASSERT_TRUE(record.sector_number.has_value());
         EXPECT_DOUBLE_EQ(*record.sector_number, test_case.azimuth_degrees);
         EXPECT_EQ(reader.remaining(), 0U);
@@ -46,10 +46,10 @@ TEST(I034020Test, ReturnsFalseForTruncatedInput) {
     cat034::Cat034Record record;
     record.sector_number = cat034::SectorNumber{90.0};
 
-    EXPECT_FALSE(decodeI034_020(reader, record));
+    EXPECT_FALSE(readI034_020(reader, record));
     EXPECT_EQ(reader.offset(), 0U);
     ASSERT_TRUE(record.sector_number.has_value());
     EXPECT_DOUBLE_EQ(*record.sector_number, 90.0);
 }
 
-} // namespace asterix::decoder
+} // namespace asterix::data_items

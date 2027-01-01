@@ -2,9 +2,9 @@
 
 #include "cat048/Cat048Record.h"
 #include "cat048/Types.h"
-#include "core/AsterixProtocol.h"
 #include "core/BufferReader.h"
 #include "core/Utils.h"
+#include "core/WireFormat.h"
 
 #include <array>
 #include <cstddef>
@@ -16,7 +16,7 @@
 #include <vector>
 
 namespace asterix {
-namespace decoder {
+namespace data_items {
 
 namespace {
 
@@ -367,7 +367,7 @@ cat048::TargetReportDescriptor decodeTargetReportDescriptor(core::BufferReader &
 
 } // namespace
 
-bool decodeI048_020(core::BufferReader &reader, cat048::Cat048Record &record) {
+bool readI048_020(core::BufferReader &reader, cat048::Cat048Record &record) {
     try {
         const auto decoded_data = decodeTargetReportDescriptor(reader);
         record.target_report_descriptor = decoded_data;
@@ -382,7 +382,7 @@ bool decodeI048_020(core::BufferReader &reader, cat048::Cat048Record &record) {
     return true;
 }
 
-void encodeI048_020(const cat048::TargetReportDescriptor &trd, std::vector<std::byte> &output) {
+void writeI048_020(const cat048::TargetReportDescriptor &trd, std::vector<std::byte> &output) {
     std::array<std::uint8_t, 6> octets{};
     octets[0] = encodeFields(kBaseGetters, trd);
     std::size_t last_octet = 0;
@@ -415,5 +415,5 @@ void encodeI048_020(const cat048::TargetReportDescriptor &trd, std::vector<std::
     output.insert(output.end(), encoded.begin(), encoded.begin() + last_octet + 1);
 }
 
-} // namespace decoder
+} // namespace data_items
 } // namespace asterix

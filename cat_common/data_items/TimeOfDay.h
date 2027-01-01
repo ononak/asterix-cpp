@@ -12,9 +12,9 @@ class BufferReader;
 
 namespace asterix::cat_common::data_items {
 
-[[nodiscard]] TimeOfDay decodeTimeOfDay(core::BufferReader &reader);
+[[nodiscard]] TimeOfDay readTimeOfDay(core::BufferReader &reader);
 
-void encodeTimeOfDay(const TimeOfDay &time_of_day, std::vector<std::byte> &output);
+void writeTimeOfDay(const TimeOfDay &time_of_day, std::vector<std::byte> &output);
 
 } // namespace asterix::cat_common::data_items
 

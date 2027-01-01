@@ -14,7 +14,7 @@
 #include <stdexcept>
 #include <vector>
 
-namespace asterix::decoder {
+namespace asterix::data_items {
 
 namespace {
 constexpr std::uint8_t kDataSize = 2;
@@ -52,7 +52,7 @@ constexpr core::DataItemGetter<cat048::FlightLevel, std::uint16_t> kFlightLevelG
 
 } // namespace
 
-bool decodeI048_090(core::BufferReader &reader, cat048::Cat048Record &record) {
+bool readI048_090(core::BufferReader &reader, cat048::Cat048Record &record) {
     try {
         const auto raw = static_cast<std::uint16_t>(reader.readUnsignedBE(kDataSize));
         cat048::FlightLevel flight_level;
@@ -65,10 +65,10 @@ bool decodeI048_090(core::BufferReader &reader, cat048::Cat048Record &record) {
     }
 }
 
-void encodeI048_090(const cat048::FlightLevel &flight_level, std::vector<std::byte> &output) {
+void writeI048_090(const cat048::FlightLevel &flight_level, std::vector<std::byte> &output) {
     const auto raw = core::getCategoryField<std::uint16_t>(kFlightLevelGetter, flight_level);
     const auto bytes = core::asBytes(raw);
     std::ranges::copy(bytes, std::back_inserter(output));
 }
 
-} // namespace asterix::decoder
+} // namespace asterix::data_items

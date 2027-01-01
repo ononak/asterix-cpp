@@ -12,25 +12,25 @@
 #include <stdexcept>
 #include <vector>
 
-namespace asterix::decoder {
+namespace asterix::data_items {
 
 TEST(I048240Test, EncodesAndRoundTripsKnownIdentification) {
     const cat048::AircraftIdentification original{'K', 'L', 'M', '1', '0', '2', '3', ' '};
     const std::vector expected{std::byte{0x2C}, std::byte{0xC3}, std::byte{0x71},
                                std::byte{0xC3}, std::byte{0x2C}, std::byte{0xE0}};
     std::vector<std::byte> output;
-    encodeI048_240(original, output);
+    writeI048_240(original, output);
     EXPECT_EQ(output, expected);
 
     core::BufferReader reader{expected};
     cat048::Cat048Record record;
-    ASSERT_TRUE(decodeI048_240(reader, record));
+    ASSERT_TRUE(readI048_240(reader, record));
     ASSERT_TRUE(record.aircraft_identification);
     EXPECT_EQ(*record.aircraft_identification, original);
     EXPECT_EQ(reader.remaining(), 0U);
 
     std::vector<std::byte> reencoded;
-    encodeI048_240(*record.aircraft_identification, reencoded);
+    writeI048_240(*record.aircraft_identification, reencoded);
     EXPECT_EQ(reencoded, expected);
 }
 
@@ -41,28 +41,28 @@ TEST(I048240Test, ReturnsFalseForTruncatedOrUnsupportedInput) {
         SCOPED_TRACE(length);
         core::BufferReader reader{std::span{bytes}.first(length)};
         cat048::Cat048Record record;
-        EXPECT_FALSE(decodeI048_240(reader, record));
+        EXPECT_FALSE(readI048_240(reader, record));
     }
 
     const std::array unsupported{std::byte{0x00}, std::byte{0x00}, std::byte{0x00},
                                  std::byte{0x00}, std::byte{0x00}, std::byte{0x00}};
     core::BufferReader reader{unsupported};
     cat048::Cat048Record record;
-    EXPECT_FALSE(decodeI048_240(reader, record));
+    EXPECT_FALSE(readI048_240(reader, record));
 }
 
 TEST(I048240Test, AppendsOutputAndRejectsUnsupportedCharacters) {
     const cat048::AircraftIdentification valid{'K', 'L', 'M', '1', '0', '2', '3', ' '};
     std::vector output{std::byte{0xAA}};
-    encodeI048_240(valid, output);
+    writeI048_240(valid, output);
     const std::vector expected{std::byte{0xAA}, std::byte{0x2C}, std::byte{0xC3}, std::byte{0x71},
                                std::byte{0xC3}, std::byte{0x2C}, std::byte{0xE0}};
     ASSERT_EQ(output, expected);
 
     auto invalid = valid;
     invalid[7] = '!';
-    EXPECT_THROW(encodeI048_240(invalid, output), std::invalid_argument);
+    EXPECT_THROW(writeI048_240(invalid, output), std::invalid_argument);
     EXPECT_EQ(output, expected);
 }
 
-} // namespace asterix::decoder
+} // namespace asterix::data_items

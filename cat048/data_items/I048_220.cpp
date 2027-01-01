@@ -2,21 +2,21 @@
 
 #include "cat048/Cat048Record.h"
 #include "cat048/Types.h"
-#include "core/AsterixProtocol.h"
 #include "core/BufferReader.h"
+#include "core/WireFormat.h"
 
 #include <cstddef>
 #include <iostream>
 #include <stdexcept>
 #include <vector>
 
-namespace asterix::decoder {
+namespace asterix::data_items {
 
 namespace {
 constexpr std::size_t kFieldSize = 3;
 } // namespace
 
-bool decodeI048_220(core::BufferReader &reader, cat048::Cat048Record &record) {
+bool readI048_220(core::BufferReader &reader, cat048::Cat048Record &record) {
     try {
         auto address = reader.readUnsignedBE(kFieldSize);
         record.aircraft_address = address;
@@ -27,11 +27,11 @@ bool decodeI048_220(core::BufferReader &reader, cat048::Cat048Record &record) {
     return true;
 }
 
-void encodeI048_220(const cat048::AircraftAddress &aircraft_address,
-                    std::vector<std::byte> &output) {
+void writeI048_220(const cat048::AircraftAddress &aircraft_address,
+                   std::vector<std::byte> &output) {
     output.push_back(static_cast<std::byte>(aircraft_address >> 2 * core::kOctetBits));
     output.push_back(static_cast<std::byte>(aircraft_address >> core::kOctetBits));
     output.push_back(static_cast<std::byte>(aircraft_address));
 }
 
-} // namespace asterix::decoder
+} // namespace asterix::data_items

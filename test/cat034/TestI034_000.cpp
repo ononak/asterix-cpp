@@ -10,7 +10,7 @@
 #include <cstddef>
 #include <vector>
 
-namespace asterix::decoder {
+namespace asterix::data_items {
 
 TEST(I034000Test, EncodesAndRoundTripsMessageTypes) {
     struct TestCase {
@@ -30,19 +30,19 @@ TEST(I034000Test, EncodesAndRoundTripsMessageTypes) {
     for (const auto &test_case : cases) {
         SCOPED_TRACE(static_cast<int>(test_case.type));
         std::vector output{std::byte{0xAA}};
-        encodeI034_000(test_case.type, output);
+        writeI034_000(test_case.type, output);
         const std::vector expected{std::byte{0xAA}, test_case.byte};
         ASSERT_EQ(output, expected);
 
         const std::array bytes{test_case.byte};
         core::BufferReader reader{bytes};
         cat034::Cat034Record record;
-        ASSERT_TRUE(decodeI034_000(reader, record));
+        ASSERT_TRUE(readI034_000(reader, record));
         EXPECT_EQ(record.message_type, test_case.type);
         EXPECT_EQ(reader.remaining(), 0U);
 
         std::vector<std::byte> reencoded;
-        encodeI034_000(record.message_type, reencoded);
+        writeI034_000(record.message_type, reencoded);
         EXPECT_EQ(reencoded, (std::vector{test_case.byte}));
     }
 }
@@ -53,9 +53,9 @@ TEST(I034000Test, ReturnsFalseForTruncatedInput) {
     cat034::Cat034Record record;
     record.message_type = cat034::MessageType::SectorCrossing;
 
-    EXPECT_FALSE(decodeI034_000(reader, record));
+    EXPECT_FALSE(readI034_000(reader, record));
     EXPECT_EQ(reader.offset(), 0U);
     EXPECT_EQ(record.message_type, cat034::MessageType::SectorCrossing);
 }
 
-} // namespace asterix::decoder
+} // namespace asterix::data_items

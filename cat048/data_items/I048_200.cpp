@@ -14,7 +14,7 @@
 #include <stdexcept>
 #include <vector>
 
-namespace asterix::decoder {
+namespace asterix::data_items {
 
 namespace {
 constexpr std::size_t kFieldSize = 2;
@@ -22,7 +22,7 @@ constexpr double kMetersPerSecondPerSpeedLsb = core::kMetersPerNauticalMile / (1
 constexpr double kDegreesPerHeadingLsb = core::kDegreesPerFullTurn / (1U << 16);
 } // namespace
 
-bool decodeI048_200(core::BufferReader &reader, cat048::Cat048Record &record) {
+bool readI048_200(core::BufferReader &reader, cat048::Cat048Record &record) {
 
     try {
         record.calculated_track_velocity_in_polar_coordinates.emplace();
@@ -41,8 +41,8 @@ bool decodeI048_200(core::BufferReader &reader, cat048::Cat048Record &record) {
     return true;
 }
 
-void encodeI048_200(const cat048::CalculatedTrackVelocityInPolarCoordinates &track_velocity,
-                    std::vector<std::byte> &output) {
+void writeI048_200(const cat048::CalculatedTrackVelocityInPolarCoordinates &track_velocity,
+                   std::vector<std::byte> &output) {
     auto speed_raw =
         static_cast<std::size_t>(track_velocity.groundspeed_m_per_s / kMetersPerSecondPerSpeedLsb);
     const auto speed_bytes = core::asBytes(static_cast<std::uint16_t>(speed_raw));
@@ -54,4 +54,4 @@ void encodeI048_200(const cat048::CalculatedTrackVelocityInPolarCoordinates &tra
     std::ranges::copy(heading_bytes, std::back_inserter(output));
 }
 
-} // namespace asterix::decoder
+} // namespace asterix::data_items

@@ -2,9 +2,9 @@
 
 #include "cat034/Cat034Record.h"
 #include "cat034/Types.h"
-#include "core/AsterixProtocol.h"
 #include "core/BufferReader.h"
 #include "core/Utils.h"
+#include "core/WireFormat.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -12,7 +12,7 @@
 #include <stdexcept>
 #include <vector>
 
-namespace asterix::decoder {
+namespace asterix::data_items {
 
 namespace {
 constexpr std::uint8_t kPrimaryFieldSize = 1;
@@ -260,7 +260,7 @@ constexpr core::DataItemGetter<cat034::ModeSSystemConfiguration, std::uint16_t>
 
 } // namespace
 
-bool decodeI034_050(core::BufferReader &reader, cat034::Cat034Record &record) {
+bool readI034_050(core::BufferReader &reader, cat034::Cat034Record &record) {
 
     try {
         record.system_configuration_and_status.emplace();
@@ -300,8 +300,8 @@ bool decodeI034_050(core::BufferReader &reader, cat034::Cat034Record &record) {
     return true;
 }
 
-void encodeI034_050(const cat034::SystemConfigurationAndStatus &system_configuration_and_status,
-                    std::vector<std::byte> &data) {
+void writeI034_050(const cat034::SystemConfigurationAndStatus &system_configuration_and_status,
+                   std::vector<std::byte> &data) {
     std::uint8_t primary_subfield = 0;
     data.push_back(static_cast<std::byte>(primary_subfield));
     const std::size_t primary_subfield_index = data.size() - 1;
@@ -338,4 +338,4 @@ void encodeI034_050(const cat034::SystemConfigurationAndStatus &system_configura
     data[primary_subfield_index] = static_cast<std::byte>(primary_subfield);
 }
 
-} // namespace asterix::decoder
+} // namespace asterix::data_items

@@ -16,7 +16,7 @@
 #include <stdexcept>
 #include <vector>
 
-namespace asterix::decoder {
+namespace asterix::data_items {
 
 namespace {
 constexpr std::uint8_t kHeightDataSize = 2;
@@ -25,7 +25,7 @@ constexpr double kDegreeScale = core::kDegreesPerFullTurn / (1 << 24);
 
 } // namespace
 
-bool decodeI034_120(core::BufferReader &reader, cat034::Cat034Record &record) {
+bool readI034_120(core::BufferReader &reader, cat034::Cat034Record &record) {
 
     try {
         record.data_source_position = cat034::DataSourcePosition{};
@@ -45,8 +45,8 @@ bool decodeI034_120(core::BufferReader &reader, cat034::Cat034Record &record) {
     return true;
 }
 
-void encodeI034_120(const cat034::DataSourcePosition &data_source_position,
-                    std::vector<std::byte> &output) {
+void writeI034_120(const cat034::DataSourcePosition &data_source_position,
+                   std::vector<std::byte> &output) {
 
     const auto height_raw = std::round(data_source_position.height_m);
     auto height_bytes = core::asBytes<std::uint16_t>(static_cast<std::int16_t>(height_raw));
@@ -63,4 +63,4 @@ void encodeI034_120(const cat034::DataSourcePosition &data_source_position,
     std::ranges::copy(longitude_bytes | std::views::drop(1), std::back_inserter(output));
 }
 
-} // namespace asterix::decoder
+} // namespace asterix::data_items

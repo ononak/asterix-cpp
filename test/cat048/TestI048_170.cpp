@@ -10,7 +10,7 @@
 #include <cstddef>
 #include <vector>
 
-namespace asterix::decoder {
+namespace asterix::data_items {
 
 TEST(I048170Test, EncodesAndRoundTripsBaseStatus) {
     const cat048::TrackStatus original{
@@ -24,13 +24,13 @@ TEST(I048170Test, EncodesAndRoundTripsBaseStatus) {
     const std::vector expected{std::byte{0xDC}};
     std::vector<std::byte> output;
 
-    encodeI048_170(original, output);
+    writeI048_170(original, output);
     EXPECT_EQ(output, expected);
 
     core::BufferReader reader{expected};
     cat048::Cat048Record record;
     record.track_status.emplace().extension.emplace();
-    ASSERT_TRUE(decodeI048_170(reader, record));
+    ASSERT_TRUE(readI048_170(reader, record));
     ASSERT_TRUE(record.track_status);
     EXPECT_TRUE(record.track_status->tentative);
     EXPECT_EQ(record.track_status->sensor, original.sensor);
@@ -41,7 +41,7 @@ TEST(I048170Test, EncodesAndRoundTripsBaseStatus) {
     EXPECT_EQ(reader.remaining(), 0U);
 
     std::vector<std::byte> reencoded;
-    encodeI048_170(*record.track_status, reencoded);
+    writeI048_170(*record.track_status, reencoded);
     EXPECT_EQ(reencoded, expected);
 }
 
@@ -63,12 +63,12 @@ TEST(I048170Test, EncodesAndRoundTripsExtendedStatus) {
     const std::vector expected{std::byte{0xDD}, std::byte{0xA0}};
     std::vector<std::byte> output;
 
-    encodeI048_170(original, output);
+    writeI048_170(original, output);
     EXPECT_EQ(output, expected);
 
     core::BufferReader reader{expected};
     cat048::Cat048Record record;
-    ASSERT_TRUE(decodeI048_170(reader, record));
+    ASSERT_TRUE(readI048_170(reader, record));
     ASSERT_TRUE(record.track_status);
     EXPECT_TRUE(record.track_status->tentative);
     EXPECT_EQ(record.track_status->sensor, original.sensor);
@@ -83,7 +83,7 @@ TEST(I048170Test, EncodesAndRoundTripsExtendedStatus) {
     EXPECT_EQ(reader.remaining(), 0U);
 
     std::vector<std::byte> reencoded;
-    encodeI048_170(*record.track_status, reencoded);
+    writeI048_170(*record.track_status, reencoded);
     EXPECT_EQ(reencoded, expected);
 }
 
@@ -93,10 +93,10 @@ TEST(I048170Test, RejectsTruncatedExtensionWithoutChangingRecord) {
     cat048::Cat048Record record;
     record.track_status.emplace().sensor = cat048::TrackSensor::Psr;
 
-    EXPECT_FALSE(decodeI048_170(reader, record));
+    EXPECT_FALSE(readI048_170(reader, record));
     ASSERT_TRUE(record.track_status);
     EXPECT_EQ(record.track_status->sensor, cat048::TrackSensor::Psr);
     EXPECT_FALSE(record.track_status->extension);
 }
 
-} // namespace asterix::decoder
+} // namespace asterix::data_items

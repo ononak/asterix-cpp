@@ -4,6 +4,7 @@
 #include "cat034/Types.h"
 #include "core/BufferReader.h"
 #include "core/Units.h"
+#include "core/WireFormat.h"
 
 #include <cmath>
 #include <cstddef>
@@ -12,7 +13,7 @@
 #include <stdexcept>
 #include <vector>
 
-namespace asterix::decoder {
+namespace asterix::data_items {
 
 namespace {
 constexpr std::size_t kErrorDataSize = 2;
@@ -26,7 +27,7 @@ std::int16_t decodeSignedOctet(std::uint16_t raw_value) {
 }
 } // namespace
 
-bool decodeI034_090(core::BufferReader &reader, cat034::Cat034Record &record) {
+bool readI034_090(core::BufferReader &reader, cat034::Cat034Record &record) {
     try {
         const auto raw_error = static_cast<std::uint16_t>(reader.readUnsignedBE(kErrorDataSize));
         const auto range_raw = decodeSignedOctet(raw_error >> core::kOctetBits);
@@ -44,8 +45,8 @@ bool decodeI034_090(core::BufferReader &reader, cat034::Cat034Record &record) {
     return true;
 }
 
-void encodeI034_090(const cat034::CollimationError &collimation_error,
-                    std::vector<std::byte> &output) {
+void writeI034_090(const cat034::CollimationError &collimation_error,
+                   std::vector<std::byte> &output) {
     const auto range_raw =
         static_cast<std::int16_t>(std::round(collimation_error.range_error_m / kRangeMeterPerLsb));
     const auto azimuth_raw = static_cast<std::int16_t>(
@@ -55,4 +56,4 @@ void encodeI034_090(const cat034::CollimationError &collimation_error,
     output.push_back(static_cast<std::byte>(static_cast<std::uint8_t>(azimuth_raw)));
 }
 
-} // namespace asterix::decoder
+} // namespace asterix::data_items

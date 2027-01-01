@@ -1,7 +1,7 @@
 #ifndef CORE_UTILS_H
 #define CORE_UTILS_H
 
-#include "core/AsterixProtocol.h"
+#include "core/WireFormat.h"
 
 #include <array>
 #include <bit>

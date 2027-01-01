@@ -3,8 +3,8 @@
 
 #include "cat048/Types.h"
 #include "cat_common/Types.h"
-#include "core/AsterixProtocol.h"
 #include "core/CategoryRecord.h"
+#include "core/WireFormat.h"
 
 #include <optional>
 

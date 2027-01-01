@@ -11,7 +11,7 @@
 #include <span>
 #include <vector>
 
-namespace asterix::decoder {
+namespace asterix::data_items {
 
 TEST(I034070Test, EncodesAndRoundTripsMessageCountValues) {
     const std::vector<cat034::MessageCountValue> values{
@@ -21,7 +21,7 @@ TEST(I034070Test, EncodesAndRoundTripsMessageCountValues) {
     };
 
     std::vector<std::byte> output;
-    encodeI034_070(values, output);
+    writeI034_070(values, output);
     const std::vector expected{
         std::byte{0x03}, std::byte{0x00}, std::byte{0x00}, std::byte{0x0F},
         std::byte{0xFF}, std::byte{0xA1}, std::byte{0x23},
@@ -30,7 +30,7 @@ TEST(I034070Test, EncodesAndRoundTripsMessageCountValues) {
 
     core::BufferReader reader{output};
     cat034::Cat034Record record;
-    ASSERT_TRUE(decodeI034_070(reader, record));
+    ASSERT_TRUE(readI034_070(reader, record));
     ASSERT_TRUE(record.message_count_values);
     ASSERT_EQ(record.message_count_values->size(), values.size());
     for (std::size_t i = 0; i < values.size(); ++i) {
@@ -48,20 +48,20 @@ TEST(I034070Test, RejectsUnsupportedAndTruncatedInput) {
     };
     core::BufferReader unsupported_reader{unsupported};
     cat034::Cat034Record unsupported_record;
-    EXPECT_FALSE(decodeI034_070(unsupported_reader, unsupported_record));
+    EXPECT_FALSE(readI034_070(unsupported_reader, unsupported_record));
     EXPECT_FALSE(unsupported_record.message_count_values);
 
     for (std::size_t length = 0; length < 3; ++length) {
         core::BufferReader reader{std::span{unsupported}.first(length)};
         cat034::Cat034Record record;
-        EXPECT_FALSE(decodeI034_070(reader, record));
+        EXPECT_FALSE(readI034_070(reader, record));
         EXPECT_FALSE(record.message_count_values);
     }
 }
 
 TEST(I034070Test, FitsCounterIntoTheWireFormat) {
     std::vector<std::byte> output;
-    encodeI034_070({{cat034::MessageCounterType::ModeSFruitPerSector, 0x0800}}, output);
+    writeI034_070({{cat034::MessageCounterType::ModeSFruitPerSector, 0x0800}}, output);
     EXPECT_EQ(output, (std::vector{std::byte{0x01}, std::byte{0xA0}, std::byte{0x00}}));
 }
 
@@ -69,9 +69,9 @@ TEST(I034070Test, CapsRepetitionCountAt255) {
     std::vector<cat034::MessageCountValue> values(
         256, {cat034::MessageCounterType::NoDetection, 0x0001});
     std::vector<std::byte> output;
-    encodeI034_070(values, output);
+    writeI034_070(values, output);
     EXPECT_EQ(output.front(), std::byte{0xFF});
     EXPECT_EQ(output.size(), 1U + 255U * 2U);
 }
 
-} // namespace asterix::decoder
+} // namespace asterix::data_items

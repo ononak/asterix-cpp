@@ -10,11 +10,11 @@
 #include <vector>
 
 namespace asterix {
-namespace decoder {
+namespace data_items {
 
-bool decodeI048_010(core::BufferReader &reader, cat048::Cat048Record &record) {
+bool readI048_010(core::BufferReader &reader, cat048::Cat048Record &record) {
     try {
-        record.dsi = cat_common::data_items::decodeDsi(reader);
+        record.dsi = cat_common::data_items::readDsi(reader);
     } catch (const std::out_of_range &error) {
         std::cerr << error.what() << '\n';
         return false;
@@ -23,9 +23,9 @@ bool decodeI048_010(core::BufferReader &reader, cat048::Cat048Record &record) {
     return true;
 }
 
-void encodeI048_010(const cat_common::Dsi &dsi, std::vector<std::byte> &output) {
-    cat_common::data_items::encodeDsi(dsi, output);
+void writeI048_010(const cat_common::Dsi &dsi, std::vector<std::byte> &output) {
+    cat_common::data_items::writeDsi(dsi, output);
 }
 
-} // namespace decoder
+} // namespace data_items
 } // namespace asterix

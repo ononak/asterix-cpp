@@ -11,14 +11,14 @@
 #include <cstdint>
 #include <vector>
 
-namespace asterix::decoder {
+namespace asterix::data_items {
 
 TEST(I048030Test, DecodesKnownBytes) {
     const std::array bytes{std::byte{0x03}, std::byte{0x04}, std::byte{0xAA}};
     core::BufferReader reader{bytes};
     cat048::Cat048Record record;
 
-    ASSERT_TRUE(decodeI048_030(reader, record));
+    ASSERT_TRUE(readI048_030(reader, record));
     ASSERT_TRUE(record.warning_error_conditions);
     const std::vector<std::uint8_t> expected{1, 2};
     EXPECT_EQ(*record.warning_error_conditions, expected);
@@ -31,7 +31,7 @@ TEST(I048030Test, LeavesRecordUnchangedWhenInputIsTruncated) {
     cat048::Cat048Record record;
     record.warning_error_conditions = std::vector<std::uint8_t>{2};
 
-    EXPECT_FALSE(decodeI048_030(reader, record));
+    EXPECT_FALSE(readI048_030(reader, record));
     ASSERT_TRUE(record.warning_error_conditions);
     EXPECT_EQ(*record.warning_error_conditions, std::vector<std::uint8_t>{2});
 }
@@ -40,7 +40,7 @@ TEST(I048030Test, EncodesKnownBytes) {
     const cat048::WarningErrorConditions conditions{1, 2, 3};
     std::vector<std::byte> output{std::byte{0xAA}};
 
-    encodeI048_030(conditions, output);
+    writeI048_030(conditions, output);
 
     const std::vector expected{std::byte{0xAA}, std::byte{0x03}, std::byte{0x05}, std::byte{0x06}};
     EXPECT_EQ(output, expected);
@@ -49,38 +49,38 @@ TEST(I048030Test, EncodesKnownBytes) {
 TEST(I048030Test, RoundTripsCodes) {
     const cat048::WarningErrorConditions original{1, 2, 3};
     std::vector<std::byte> output;
-    encodeI048_030(original, output);
+    writeI048_030(original, output);
 
     const std::vector expected{std::byte{0x03}, std::byte{0x05}, std::byte{0x06}};
     EXPECT_EQ(output, expected);
 
     core::BufferReader reader{output};
     cat048::Cat048Record decoded;
-    ASSERT_TRUE(decodeI048_030(reader, decoded));
+    ASSERT_TRUE(readI048_030(reader, decoded));
     ASSERT_TRUE(decoded.warning_error_conditions);
     EXPECT_EQ(*decoded.warning_error_conditions, original);
     EXPECT_EQ(reader.remaining(), 0U);
 
     std::vector<std::byte> reencoded;
-    encodeI048_030(*decoded.warning_error_conditions, reencoded);
+    writeI048_030(*decoded.warning_error_conditions, reencoded);
     EXPECT_EQ(reencoded, output);
 }
 
 TEST(I048030Test, RoundTripsLargestDefinedCode) {
     const cat048::WarningErrorConditions original{37};
     std::vector<std::byte> output;
-    encodeI048_030(original, output);
+    writeI048_030(original, output);
 
     ASSERT_EQ(output, std::vector{std::byte{0x4A}});
     core::BufferReader reader{output};
     cat048::Cat048Record decoded;
-    ASSERT_TRUE(decodeI048_030(reader, decoded));
+    ASSERT_TRUE(readI048_030(reader, decoded));
     ASSERT_TRUE(decoded.warning_error_conditions);
     EXPECT_EQ(*decoded.warning_error_conditions, original);
     EXPECT_EQ(reader.remaining(), 0U);
 
     std::vector<std::byte> reencoded;
-    encodeI048_030(*decoded.warning_error_conditions, reencoded);
+    writeI048_030(*decoded.warning_error_conditions, reencoded);
     EXPECT_EQ(reencoded, output);
 }
 
@@ -90,7 +90,7 @@ TEST(I048030Test, LastEncodedOctetHasNoFxWhenTrailingCodeIsSkipped) {
         const cat048::WarningErrorConditions conditions{1, skipped_code};
         std::vector<std::byte> output;
 
-        encodeI048_030(conditions, output);
+        writeI048_030(conditions, output);
 
         ASSERT_FALSE(output.empty());
         EXPECT_EQ(output.back() & std::byte{0x01}, std::byte{0x00});
@@ -108,11 +108,11 @@ TEST(I048030Test, LeavesOutputUnchangedWhenNoCodesAreEncoded) {
             const cat048::WarningErrorConditions conditions = codes;
             auto output = initial_output;
 
-            encodeI048_030(conditions, output);
+            writeI048_030(conditions, output);
 
             EXPECT_EQ(output, initial_output);
         }
     }
 }
 
-} // namespace asterix::decoder
+} // namespace asterix::data_items

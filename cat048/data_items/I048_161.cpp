@@ -13,7 +13,7 @@
 #include <stdexcept>
 #include <vector>
 
-namespace asterix::decoder {
+namespace asterix::data_items {
 
 namespace {
 constexpr std::uint16_t kTrackNumberMask = 0x0FFF;
@@ -21,7 +21,7 @@ constexpr std::uint8_t kTrackNumberDataSize = 2;
 
 } // namespace
 
-bool decodeI048_161(core::BufferReader &reader, cat048::Cat048Record &record) {
+bool readI048_161(core::BufferReader &reader, cat048::Cat048Record &record) {
     try {
         auto track_number = reader.readUnsignedBE(kTrackNumberDataSize);
         record.track_number = static_cast<std::uint16_t>(track_number & kTrackNumberMask);
@@ -33,10 +33,10 @@ bool decodeI048_161(core::BufferReader &reader, cat048::Cat048Record &record) {
     return true;
 }
 
-void encodeI048_161(const cat048::TrackNumber &track_number, std::vector<std::byte> &data) {
+void writeI048_161(const cat048::TrackNumber &track_number, std::vector<std::byte> &data) {
     const auto raw_track_number = static_cast<std::uint16_t>(track_number & kTrackNumberMask);
     const auto bytes = core::asBytes(raw_track_number);
     std::ranges::copy(bytes, std::back_inserter(data));
 }
 
-} // namespace asterix::decoder
+} // namespace asterix::data_items

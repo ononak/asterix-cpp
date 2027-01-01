@@ -15,7 +15,7 @@
 #include <stdexcept>
 #include <vector>
 
-namespace asterix::decoder {
+namespace asterix::data_items {
 
 namespace {
 constexpr double kI048040RhoMetersPerLsb = core::kMetersPerNauticalMile / 256.0;
@@ -23,7 +23,7 @@ constexpr double kI048040ThetaDegreesPerLsb = core::kDegreesPerFullTurn / 65536.
 constexpr std::uint8_t kOctetsPerDataItem = 2;
 } // namespace
 
-bool decodeI048_040(core::BufferReader &reader, cat048::Cat048Record &record) {
+bool readI048_040(core::BufferReader &reader, cat048::Cat048Record &record) {
     try {
         const auto rho_raw = reader.readUnsignedBE(kOctetsPerDataItem);
         const auto theta_raw = reader.readUnsignedBE(kOctetsPerDataItem);
@@ -39,8 +39,8 @@ bool decodeI048_040(core::BufferReader &reader, cat048::Cat048Record &record) {
     return true;
 }
 
-void encodeI048_040(const cat048::MeasuredPositionInPolarCoordinates &position,
-                    std::vector<std::byte> &output) {
+void writeI048_040(const cat048::MeasuredPositionInPolarCoordinates &position,
+                   std::vector<std::byte> &output) {
     const auto rho_raw =
         static_cast<std::uint32_t>(std::round(position.rho_m / kI048040RhoMetersPerLsb));
     const auto theta_raw =
@@ -52,4 +52,4 @@ void encodeI048_040(const cat048::MeasuredPositionInPolarCoordinates &position,
     std::ranges::copy(theta_bytes, std::back_inserter(output));
 }
 
-} // namespace asterix::decoder
+} // namespace asterix::data_items

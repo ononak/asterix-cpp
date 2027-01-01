@@ -12,7 +12,7 @@
 #include <span>
 #include <vector>
 
-namespace asterix::decoder {
+namespace asterix::data_items {
 
 TEST(I048220Test, EncodesAndRoundTripsKnownAddresses) {
     struct TestCase {
@@ -29,18 +29,18 @@ TEST(I048220Test, EncodesAndRoundTripsKnownAddresses) {
         SCOPED_TRACE(test_case.address);
         const cat048::AircraftAddress original = test_case.address;
         std::vector<std::byte> output;
-        encodeI048_220(original, output);
+        writeI048_220(original, output);
         EXPECT_EQ(output, test_case.bytes);
 
         core::BufferReader reader{test_case.bytes};
         cat048::Cat048Record record;
-        ASSERT_TRUE(decodeI048_220(reader, record));
+        ASSERT_TRUE(readI048_220(reader, record));
         ASSERT_TRUE(record.aircraft_address);
         EXPECT_EQ(*record.aircraft_address, original);
         EXPECT_EQ(reader.remaining(), 0U);
 
         std::vector<std::byte> reencoded;
-        encodeI048_220(*record.aircraft_address, reencoded);
+        writeI048_220(*record.aircraft_address, reencoded);
         EXPECT_EQ(reencoded, test_case.bytes);
     }
 }
@@ -52,8 +52,8 @@ TEST(I048220Test, ReturnsFalseForTruncatedInput) {
         SCOPED_TRACE(length);
         core::BufferReader reader{std::span{bytes}.first(length)};
         cat048::Cat048Record record;
-        EXPECT_FALSE(decodeI048_220(reader, record));
+        EXPECT_FALSE(readI048_220(reader, record));
     }
 }
 
-} // namespace asterix::decoder
+} // namespace asterix::data_items

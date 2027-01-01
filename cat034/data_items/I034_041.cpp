@@ -13,7 +13,7 @@
 #include <stdexcept>
 #include <vector>
 
-namespace asterix::decoder {
+namespace asterix::data_items {
 
 namespace {
 constexpr std::size_t kAntennaRotationPeriodDataSize = 2;
@@ -21,7 +21,7 @@ constexpr double kAntennaRotationScalePerBit = 1.0 / 128.0;
 
 } // namespace
 
-bool decodeI034_041(core::BufferReader &reader, cat034::Cat034Record &record) {
+bool readI034_041(core::BufferReader &reader, cat034::Cat034Record &record) {
     try {
         const auto raw_period = reader.readUnsignedBE(kAntennaRotationPeriodDataSize);
         const auto period = static_cast<double>(raw_period) * kAntennaRotationScalePerBit;
@@ -34,12 +34,12 @@ bool decodeI034_041(core::BufferReader &reader, cat034::Cat034Record &record) {
     return true;
 }
 
-void encodeI034_041(const cat034::AntennaRotationPeriod &antenna_rotation_period,
-                    std::vector<std::byte> &output) {
+void writeI034_041(const cat034::AntennaRotationPeriod &antenna_rotation_period,
+                   std::vector<std::byte> &output) {
     const auto raw_period =
         static_cast<std::uint16_t>(antenna_rotation_period / kAntennaRotationScalePerBit);
     const auto bytes = core::asBytes(raw_period);
     std::ranges::copy(bytes, std::back_inserter(output));
 }
 
-} // namespace asterix::decoder
+} // namespace asterix::data_items

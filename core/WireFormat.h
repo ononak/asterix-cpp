@@ -1,5 +1,5 @@
-#ifndef CORE_ASTERIXPROTOCOL_H
-#define CORE_ASTERIXPROTOCOL_H
+#ifndef CORE_WIRE_FORMAT_H
+#define CORE_WIRE_FORMAT_H
 
 #include <cstddef>
 #include <cstdint>
@@ -18,4 +18,4 @@ enum class AsterixMessageCategory : std::size_t {
 
 } // namespace asterix::core
 
-#endif // CORE_ASTERIXPROTOCOL_H
+#endif // CORE_WIRE_FORMAT_H

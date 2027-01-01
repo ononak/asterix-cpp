@@ -9,11 +9,11 @@
 #include <stdexcept>
 #include <vector>
 
-namespace asterix::decoder {
+namespace asterix::data_items {
 
-bool decodeI048_140(core::BufferReader &reader, cat048::Cat048Record &record) {
+bool readI048_140(core::BufferReader &reader, cat048::Cat048Record &record) {
     try {
-        record.time_of_day = cat_common::data_items::decodeTimeOfDay(reader);
+        record.time_of_day = cat_common::data_items::readTimeOfDay(reader);
     } catch (const std::out_of_range &error) {
         std::cerr << "Decoding error: " << error.what() << '\n';
         return false;
@@ -21,8 +21,8 @@ bool decodeI048_140(core::BufferReader &reader, cat048::Cat048Record &record) {
     return true;
 }
 
-void encodeI048_140(const cat_common::TimeOfDay &time_of_day, std::vector<std::byte> &output) {
-    cat_common::data_items::encodeTimeOfDay(time_of_day, output);
+void writeI048_140(const cat_common::TimeOfDay &time_of_day, std::vector<std::byte> &output) {
+    cat_common::data_items::writeTimeOfDay(time_of_day, output);
 }
 
-} // namespace asterix::decoder
+} // namespace asterix::data_items

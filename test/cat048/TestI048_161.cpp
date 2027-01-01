@@ -11,7 +11,7 @@
 #include <cstdint>
 #include <vector>
 
-namespace asterix::decoder {
+namespace asterix::data_items {
 
 TEST(I048161Test, EncodesAndRoundTripsTrackNumbers) {
     struct TestCase {
@@ -28,18 +28,18 @@ TEST(I048161Test, EncodesAndRoundTripsTrackNumbers) {
         SCOPED_TRACE(test_case.number);
         const cat048::TrackNumber original = test_case.number;
         std::vector<std::byte> output;
-        encodeI048_161(original, output);
+        writeI048_161(original, output);
         EXPECT_EQ(output, test_case.bytes);
 
         core::BufferReader reader{test_case.bytes};
         cat048::Cat048Record record;
-        ASSERT_TRUE(decodeI048_161(reader, record));
+        ASSERT_TRUE(readI048_161(reader, record));
         ASSERT_TRUE(record.track_number);
         EXPECT_EQ(*record.track_number, original);
         EXPECT_EQ(reader.remaining(), 0U);
 
         std::vector<std::byte> reencoded;
-        encodeI048_161(*record.track_number, reencoded);
+        writeI048_161(*record.track_number, reencoded);
         EXPECT_EQ(reencoded, test_case.bytes);
     }
 }
@@ -50,7 +50,7 @@ TEST(I048161Test, ReturnsFalseAndLeavesRecordUnchangedWhenInputIsTruncated) {
     cat048::Cat048Record record;
     record.track_number = cat048::TrackNumber{42};
 
-    EXPECT_FALSE(decodeI048_161(reader, record));
+    EXPECT_FALSE(readI048_161(reader, record));
     ASSERT_TRUE(record.track_number);
     EXPECT_EQ(*record.track_number, 42);
     EXPECT_EQ(reader.offset(), 0U);
@@ -60,10 +60,10 @@ TEST(I048161Test, EncodingKeepsSpareBitsClear) {
     const cat048::TrackNumber track_number = 0xFABC;
     std::vector<std::byte> output;
 
-    encodeI048_161(track_number, output);
+    writeI048_161(track_number, output);
 
     const std::vector expected{std::byte{0x0A}, std::byte{0xBC}};
     EXPECT_EQ(output, expected);
 }
 
-} // namespace asterix::decoder
+} // namespace asterix::data_items

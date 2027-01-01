@@ -11,7 +11,7 @@
 #include <span>
 #include <vector>
 
-namespace asterix::decoder {
+namespace asterix::data_items {
 
 TEST(I048200Test, EncodesAndRoundTripsKnownVelocities) {
     struct TestCase {
@@ -30,12 +30,12 @@ TEST(I048200Test, EncodesAndRoundTripsKnownVelocities) {
     for (const auto &test_case : cases) {
         SCOPED_TRACE(test_case.velocity.groundspeed_m_per_s);
         std::vector<std::byte> output;
-        encodeI048_200(test_case.velocity, output);
+        writeI048_200(test_case.velocity, output);
         EXPECT_EQ(output, test_case.bytes);
 
         core::BufferReader reader{test_case.bytes};
         cat048::Cat048Record record;
-        ASSERT_TRUE(decodeI048_200(reader, record));
+        ASSERT_TRUE(readI048_200(reader, record));
         ASSERT_TRUE(record.calculated_track_velocity_in_polar_coordinates);
         const auto &decoded = *record.calculated_track_velocity_in_polar_coordinates;
         EXPECT_DOUBLE_EQ(decoded.groundspeed_m_per_s, test_case.velocity.groundspeed_m_per_s);
@@ -43,7 +43,7 @@ TEST(I048200Test, EncodesAndRoundTripsKnownVelocities) {
         EXPECT_EQ(reader.remaining(), 0U);
 
         std::vector<std::byte> reencoded;
-        encodeI048_200(decoded, reencoded);
+        writeI048_200(decoded, reencoded);
         EXPECT_EQ(reencoded, test_case.bytes);
     }
 }
@@ -52,7 +52,7 @@ TEST(I048200Test, EncodingKeepsLowTwoBytesOfRawValues) {
     const cat048::CalculatedTrackVelocityInPolarCoordinates velocity{.groundspeed_m_per_s = 7408.0,
                                                                      .heading_degrees = 360.0};
     std::vector<std::byte> output;
-    encodeI048_200(velocity, output);
+    writeI048_200(velocity, output);
 
     const std::vector expected{std::byte{0x00}, std::byte{0x00}, std::byte{0x00}, std::byte{0x00}};
     EXPECT_EQ(output, expected);
@@ -65,8 +65,8 @@ TEST(I048200Test, ReturnsFalseForTruncatedInput) {
         SCOPED_TRACE(length);
         core::BufferReader reader{std::span{bytes}.first(length)};
         cat048::Cat048Record record;
-        EXPECT_FALSE(decodeI048_200(reader, record));
+        EXPECT_FALSE(readI048_200(reader, record));
     }
 }
 
-} // namespace asterix::decoder
+} // namespace asterix::data_items

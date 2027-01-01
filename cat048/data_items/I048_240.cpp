@@ -2,8 +2,8 @@
 
 #include "cat048/Cat048Record.h"
 #include "cat048/Types.h"
-#include "core/AsterixProtocol.h"
 #include "core/BufferReader.h"
+#include "core/WireFormat.h"
 #include "utils/IcaoCharacters.h"
 
 #include <array>
@@ -13,7 +13,7 @@
 #include <stdexcept>
 #include <vector>
 
-namespace asterix::decoder {
+namespace asterix::data_items {
 
 namespace {
 constexpr std::size_t kIdentificationDataSize = 6;
@@ -22,7 +22,7 @@ constexpr std::size_t kCharacterBits = 6;
 constexpr std::uint64_t kCharacterMask = 0x3F;
 } // namespace
 
-bool decodeI048_240(core::BufferReader &reader, cat048::Cat048Record &record) {
+bool readI048_240(core::BufferReader &reader, cat048::Cat048Record &record) {
     try {
         const auto bytes = reader.readBytes(kIdentificationDataSize);
         std::uint64_t packed = 0;
@@ -47,8 +47,8 @@ bool decodeI048_240(core::BufferReader &reader, cat048::Cat048Record &record) {
     return true;
 }
 
-void encodeI048_240(const cat048::AircraftIdentification &aircraft_identification,
-                    std::vector<std::byte> &output) {
+void writeI048_240(const cat048::AircraftIdentification &aircraft_identification,
+                   std::vector<std::byte> &output) {
     std::uint64_t packed = 0;
     for (const auto character : aircraft_identification) {
         packed = (packed << kCharacterBits) | utils::encodeIcaoCharacter(character);
@@ -62,4 +62,4 @@ void encodeI048_240(const cat048::AircraftIdentification &aircraft_identificatio
     output.insert(output.end(), bytes.begin(), bytes.end());
 }
 
-} // namespace asterix::decoder
+} // namespace asterix::data_items

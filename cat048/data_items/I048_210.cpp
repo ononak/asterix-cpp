@@ -10,7 +10,7 @@
 #include <stdexcept>
 #include <vector>
 
-namespace asterix::decoder {
+namespace asterix::data_items {
 
 namespace {
 constexpr std::size_t kFieldSize = 1;
@@ -19,7 +19,7 @@ constexpr double kMetersPerSecondPerSpeedLsb = core::kMetersPerNauticalMile / (1
 constexpr double kDegreesPerHeadingLsb = core::kDegreesPerFullTurn / (1U << 12);
 } // namespace
 
-bool decodeI048_210(core::BufferReader &reader, cat048::Cat048Record &record) {
+bool readI048_210(core::BufferReader &reader, cat048::Cat048Record &record) {
     try {
         auto x_raw = reader.readUnsignedBE(kFieldSize);
         auto y_raw = reader.readUnsignedBE(kFieldSize);
@@ -44,7 +44,7 @@ bool decodeI048_210(core::BufferReader &reader, cat048::Cat048Record &record) {
     return true;
 }
 
-void encodeI048_210(const cat048::TrackQuality &track_quality, std::vector<std::byte> &output) {
+void writeI048_210(const cat048::TrackQuality &track_quality, std::vector<std::byte> &output) {
     output.push_back(static_cast<std::byte>(track_quality.sigma_x_m / kMetersPerPositionLsb));
     output.push_back(static_cast<std::byte>(track_quality.sigma_y_m / kMetersPerPositionLsb));
     output.push_back(static_cast<std::byte>(track_quality.sigma_groundspeed_m_per_s /
@@ -53,4 +53,4 @@ void encodeI048_210(const cat048::TrackQuality &track_quality, std::vector<std::
         static_cast<std::byte>(track_quality.sigma_heading_degrees / kDegreesPerHeadingLsb));
 }
 
-} // namespace asterix::decoder
+} // namespace asterix::data_items

@@ -13,7 +13,7 @@
 #include <stdexcept>
 #include <vector>
 
-namespace asterix::decoder {
+namespace asterix::data_items {
 
 namespace {
 constexpr std::uint16_t kVMask = 0x8000;
@@ -47,7 +47,7 @@ constexpr core::DataItemGetter<cat048::Mode3ACode, std::uint16_t> kMode3AGetter[
 
 } // namespace
 
-bool decodeI048_070(core::BufferReader &reader, cat048::Cat048Record &record) {
+bool readI048_070(core::BufferReader &reader, cat048::Cat048Record &record) {
     try {
         const auto mode3a_raw = static_cast<std::uint16_t>(reader.readUnsignedBE(kMode3ADataSize));
         core::setCategoryField(kMode3ASetter, record.mode_3a_code.emplace(), mode3a_raw);
@@ -58,11 +58,11 @@ bool decodeI048_070(core::BufferReader &reader, cat048::Cat048Record &record) {
     }
 }
 
-void encodeI048_070(const cat048::Mode3ACode &mode_3a_code, std::vector<std::byte> &output) {
+void writeI048_070(const cat048::Mode3ACode &mode_3a_code, std::vector<std::byte> &output) {
     const auto mode3a_raw = core::getCategoryField<std::uint16_t>(kMode3AGetter, mode_3a_code);
 
     const auto mode3a_bytes = core::asBytes(mode3a_raw);
     std::ranges::copy(mode3a_bytes, std::back_inserter(output));
 }
 
-} // namespace asterix::decoder
+} // namespace asterix::data_items

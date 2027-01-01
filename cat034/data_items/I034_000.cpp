@@ -8,13 +8,13 @@
 #include <stdexcept>
 #include <vector>
 
-namespace asterix::decoder {
+namespace asterix::data_items {
 
 namespace {
 constexpr std::size_t kMessageTypeSize = 1;
 } // unnamed namespace
 
-[[nodiscard]] bool decodeI034_000(core::BufferReader &reader, cat034::Cat034Record &record) {
+[[nodiscard]] bool readI034_000(core::BufferReader &reader, cat034::Cat034Record &record) {
     try {
         record.message_type =
             static_cast<cat034::MessageType>(reader.readUnsignedBE(kMessageTypeSize));
@@ -25,8 +25,8 @@ constexpr std::size_t kMessageTypeSize = 1;
     return true;
 }
 
-void encodeI034_000(cat034::MessageType message_type, std::vector<std::byte> &output) {
+void writeI034_000(cat034::MessageType message_type, std::vector<std::byte> &output) {
     output.push_back(static_cast<std::byte>(message_type));
 }
 
-} // namespace asterix::decoder
+} // namespace asterix::data_items

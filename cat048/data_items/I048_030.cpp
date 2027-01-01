@@ -2,8 +2,8 @@
 
 #include "cat048/Cat048Record.h"
 #include "cat048/Types.h"
-#include "core/AsterixProtocol.h"
 #include "core/BufferReader.h"
+#include "core/WireFormat.h"
 
 #include <bit>
 #include <cstddef>
@@ -12,7 +12,7 @@
 #include <stdexcept>
 #include <vector>
 
-namespace asterix::decoder {
+namespace asterix::data_items {
 
 namespace {
 constexpr std::uint8_t kCodeMMask = 0xFE;
@@ -54,7 +54,7 @@ void encodeWarningErrorConditions(const cat048::WarningErrorConditions &wec,
     }
 }
 
-bool decodeI048_030(core::BufferReader &reader, cat048::Cat048Record &record) {
+bool readI048_030(core::BufferReader &reader, cat048::Cat048Record &record) {
     try {
         const auto decoded_data = decodeWarningErrorConditions(reader);
         record.warning_error_conditions = decoded_data;
@@ -69,9 +69,9 @@ bool decodeI048_030(core::BufferReader &reader, cat048::Cat048Record &record) {
     return true;
 }
 
-void encodeI048_030(const cat048::WarningErrorConditions &conditions,
-                    std::vector<std::byte> &buffer) {
+void writeI048_030(const cat048::WarningErrorConditions &conditions,
+                   std::vector<std::byte> &buffer) {
     encodeWarningErrorConditions(conditions, buffer);
 }
 
-} // namespace asterix::decoder
+} // namespace asterix::data_items

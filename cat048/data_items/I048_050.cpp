@@ -13,7 +13,7 @@
 #include <stdexcept>
 #include <vector>
 
-namespace asterix::decoder {
+namespace asterix::data_items {
 
 namespace {
 constexpr std::uint16_t kVMask = 0x8000;
@@ -47,7 +47,7 @@ constexpr core::DataItemGetter<cat048::Mode2Code, std::uint16_t> kMode2Getter[]{
 
 } // namespace
 
-bool decodeI048_050(core::BufferReader &reader, cat048::Cat048Record &record) {
+bool readI048_050(core::BufferReader &reader, cat048::Cat048Record &record) {
 
     try {
         auto mode2_raw = static_cast<std::uint16_t>(reader.readUnsignedBE(kMode2DataSize));
@@ -60,11 +60,11 @@ bool decodeI048_050(core::BufferReader &reader, cat048::Cat048Record &record) {
     }
 }
 
-void encodeI048_050(const cat048::Mode2Code &mode, std::vector<std::byte> &data) {
+void writeI048_050(const cat048::Mode2Code &mode, std::vector<std::byte> &data) {
     std::uint16_t mode2_raw = core::getCategoryField<std::uint16_t>(kMode2Getter, mode);
 
     const auto mode2_bytes = core::asBytes(mode2_raw);
     std::ranges::copy(mode2_bytes, std::back_inserter(data));
 }
 
-} // namespace asterix::decoder
+} // namespace asterix::data_items

@@ -11,7 +11,7 @@
 #include <span>
 #include <vector>
 
-namespace asterix::decoder {
+namespace asterix::data_items {
 
 TEST(I034030Test, EncodesAndRoundTripsTimeOfDay) {
     struct TestCase {
@@ -27,14 +27,14 @@ TEST(I034030Test, EncodesAndRoundTripsTimeOfDay) {
     for (const auto &test_case : cases) {
         SCOPED_TRACE(test_case.seconds_since_midnight);
         std::vector output{std::byte{0xAA}};
-        encodeI034_030(cat_common::TimeOfDay{test_case.seconds_since_midnight}, output);
+        writeI034_030(cat_common::TimeOfDay{test_case.seconds_since_midnight}, output);
         const std::vector expected{std::byte{0xAA}, test_case.bytes[0], test_case.bytes[1],
                                    test_case.bytes[2]};
         ASSERT_EQ(output, expected);
 
         core::BufferReader reader{std::span{output}.subspan(1)};
         cat034::Cat034Record record;
-        ASSERT_TRUE(decodeI034_030(reader, record));
+        ASSERT_TRUE(readI034_030(reader, record));
         ASSERT_TRUE(record.time_of_day);
         EXPECT_DOUBLE_EQ(record.time_of_day->seconds_since_midnight,
                          test_case.seconds_since_midnight);
@@ -50,11 +50,11 @@ TEST(I034030Test, ReturnsFalseAndPreservesRecordForTruncatedInput) {
         cat034::Cat034Record record;
         record.time_of_day = cat_common::TimeOfDay{42.0};
 
-        EXPECT_FALSE(decodeI034_030(reader, record));
+        EXPECT_FALSE(readI034_030(reader, record));
         EXPECT_EQ(reader.offset(), 0U);
         ASSERT_TRUE(record.time_of_day);
         EXPECT_DOUBLE_EQ(record.time_of_day->seconds_since_midnight, 42.0);
     }
 }
 
-} // namespace asterix::decoder
+} // namespace asterix::data_items

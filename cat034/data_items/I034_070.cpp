@@ -15,7 +15,7 @@
 #include <utility>
 #include <vector>
 
-namespace asterix::decoder {
+namespace asterix::data_items {
 
 namespace {
 constexpr std::uint8_t kRepDataSize = 1;
@@ -24,7 +24,7 @@ constexpr std::uint16_t kTypeMask = 0xF800;
 constexpr std::uint16_t kCounterMask = 0x07FF;
 } // namespace
 
-bool decodeI034_070(core::BufferReader &reader, cat034::Cat034Record &record) {
+bool readI034_070(core::BufferReader &reader, cat034::Cat034Record &record) {
     try {
         const auto rep_count = static_cast<std::uint8_t>(reader.readUnsignedBE(kRepDataSize));
         std::vector<cat034::MessageCountValue> message_count_values;
@@ -52,8 +52,8 @@ bool decodeI034_070(core::BufferReader &reader, cat034::Cat034Record &record) {
     return true;
 }
 
-void encodeI034_070(const std::vector<cat034::MessageCountValue> &message_count_values,
-                    std::vector<std::byte> &output) {
+void writeI034_070(const std::vector<cat034::MessageCountValue> &message_count_values,
+                   std::vector<std::byte> &output) {
     const auto rep_count = std::min(message_count_values.size(),
                                     std::size_t{std::numeric_limits<std::uint8_t>::max()});
     output.push_back(static_cast<std::byte>(rep_count));
@@ -69,4 +69,4 @@ void encodeI034_070(const std::vector<cat034::MessageCountValue> &message_count_
     }
 }
 
-} // namespace asterix::decoder
+} // namespace asterix::data_items
