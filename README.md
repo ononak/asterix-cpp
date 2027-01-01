@@ -12,8 +12,7 @@
 - I021/210 — ADS-B protocol version
 - I021/020 — Aircraft or emitter classification
 
-### CAT034 — Monoradar Service Messages (planned; not implemented)
-
+### CAT034 — Monoradar Service Messages
 - I034/000 — Message Type
 - I034/010 — Data Source Identifier
 - I034/020 — Sector Number
