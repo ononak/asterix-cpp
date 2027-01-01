@@ -11,6 +11,10 @@ else()
 endif()
 
 file(GLOB ASTERIX_LIBRARY_FILES CONFIGURE_DEPENDS
+    "${CMAKE_CURRENT_SOURCE_DIR}/cat034/*.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/cat034/*.h"
+    "${CMAKE_CURRENT_SOURCE_DIR}/cat034/data_items/*.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/cat034/data_items/*.h"
     "${CMAKE_CURRENT_SOURCE_DIR}/cat048/*.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/cat048/*.h"
     "${CMAKE_CURRENT_SOURCE_DIR}/cat048/data_items/*.cpp"

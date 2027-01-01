@@ -13,6 +13,8 @@
   and data members with `snake_case`. Name constants with `kPascalCase`, and
   write acronyms as words in type names and lowercase in identifiers unless
   ASTERIX wire naming requires otherwise.
+- Name ASTERIX data-item fields using the identifiers in the applicable
+  specification (for example, `NOGO` becomes `nogo`), adapted to `snake_case`.
 - During code reviews, flag inconsistencies with the repository's naming and
   coding-style conventions, with specific file locations.
 - Add Google Test tests for each class implementation and its meaningful

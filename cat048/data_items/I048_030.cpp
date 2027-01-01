@@ -1,9 +1,9 @@
 #include "cat048/data_items/Cat048DataItems.h"
 
-#include "cat048/Cat48Record.h"
+#include "cat048/Cat048TargetReport.h"
 #include "cat048/Types.h"
-#include "core/AsterixProtocol.h"
-#include "core/AsterixStreamReader.h"
+#include "core/BufferReader.h"
+#include "core/WireFormat.h"
 
 #include <bit>
 #include <cstddef>
@@ -12,25 +12,25 @@
 #include <stdexcept>
 #include <vector>
 
-namespace asterix::decoder {
+namespace asterix::data_items {
 
 namespace {
 constexpr std::uint8_t kCodeMMask = 0xFE;
 constexpr std::uint8_t kMaxCodeValue = 37;
 } // namespace
 
-cat048::WarningErrorConditions decodeWarningErrorConditions(core::AsterixStreamReader &reader) {
-    cat048::WarningErrorConditions wec;
+cat048::WarningErrorConditions decodeWarningErrorConditions(core::BufferReader &reader) {
+    cat048::WarningErrorConditions codes;
 
     bool extended = true;
     while (extended) {
         const auto octet = reader.readUnsignedBE(1);
         extended = octet & core::kFxMask;
-        wec.codes.push_back(
+        codes.push_back(
             static_cast<std::uint8_t>((octet & kCodeMMask) >> std::countr_zero(kCodeMMask)));
     }
 
-    return wec;
+    return codes;
 }
 
 void encodeWarningErrorConditions(const cat048::WarningErrorConditions &wec,
@@ -38,12 +38,12 @@ void encodeWarningErrorConditions(const cat048::WarningErrorConditions &wec,
     auto count = 0;
     auto shift = std::countr_zero(kCodeMMask);
 
-    for (std::size_t i = 0; i < wec.codes.size(); ++i) {
-        auto code = wec.codes[i];
+    for (std::size_t i = 0; i < wec.size(); ++i) {
+        auto code = wec[i];
         if (code > 0 && code <= kMaxCodeValue) {
             buffer.push_back(static_cast<std::byte>((code << shift) & kCodeMMask));
 
-            if (i < wec.codes.size() - 1) {
+            if (i < wec.size() - 1) {
                 buffer.back() |= static_cast<std::byte>(core::kFxMask);
             }
             count++;
@@ -54,7 +54,7 @@ void encodeWarningErrorConditions(const cat048::WarningErrorConditions &wec,
     }
 }
 
-bool decodeI048_030(core::AsterixStreamReader &reader, cat048::Cat48Record &record) {
+bool readI048_030(core::BufferReader &reader, cat048::Cat048TargetReport &record) {
     try {
         const auto decoded_data = decodeWarningErrorConditions(reader);
         record.warning_error_conditions = decoded_data;
@@ -69,9 +69,9 @@ bool decodeI048_030(core::AsterixStreamReader &reader, cat048::Cat48Record &reco
     return true;
 }
 
-void encodeI048_030(const cat048::WarningErrorConditions &conditions,
-                    std::vector<std::byte> &buffer) {
+void writeI048_030(const cat048::WarningErrorConditions &conditions,
+                   std::vector<std::byte> &buffer) {
     encodeWarningErrorConditions(conditions, buffer);
 }
 
-} // namespace asterix::decoder
+} // namespace asterix::data_items

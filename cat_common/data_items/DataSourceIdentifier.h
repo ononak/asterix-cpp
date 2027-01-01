@@ -7,16 +7,16 @@
 #include <vector>
 
 namespace asterix::core {
-class AsterixStreamReader;
+class BufferReader;
 }
 
 namespace asterix::cat_common::data_items {
 
 constexpr std::size_t kDsiByteSize = 2;
 
-[[nodiscard]] Dsi decodeDsi(core::AsterixStreamReader &reader);
+[[nodiscard]] Dsi readDsi(core::BufferReader &reader);
 
-void encodeDsi(const Dsi &dsi, std::vector<std::byte> &output);
+void writeDsi(const Dsi &dsi, std::vector<std::byte> &output);
 
 } // namespace asterix::cat_common::data_items
 

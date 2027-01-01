@@ -1,10 +1,10 @@
 #include "cat048/data_items/Cat048DataItems.h"
 
-#include "cat048/Cat48Record.h"
+#include "cat048/Cat048TargetReport.h"
 #include "cat048/Types.h"
-#include "core/AsterixStreamReader.h"
-#include "core/Units.h"
+#include "core/BufferReader.h"
 #include "core/Utils.h"
+#include "utils/Units.h"
 
 #include <algorithm>
 #include <cmath>
@@ -15,14 +15,14 @@
 #include <stdexcept>
 #include <vector>
 
-namespace asterix::decoder {
+namespace asterix::data_items {
 
 namespace {
-constexpr double kI048042MeterPerLsb = core::kMetersPerNauticalMile / 128;
+constexpr double kI048042MeterPerLsb = utils::kMetersPerNauticalMile / 128;
 constexpr std::uint8_t kOctetsPerDataItem = 2;
 } // namespace
 
-bool decodeI048_042(core::AsterixStreamReader &reader, cat048::Cat48Record &record) {
+bool readI048_042(core::BufferReader &reader, cat048::Cat048TargetReport &record) {
     try {
         auto x_raw = reader.readSignedBE(kOctetsPerDataItem);
         auto y_raw = reader.readSignedBE(kOctetsPerDataItem);
@@ -38,8 +38,8 @@ bool decodeI048_042(core::AsterixStreamReader &reader, cat048::Cat48Record &reco
     return true;
 }
 
-void encodeI048_042(const cat048::CalculatedPositionInCartesianCoordinates &position,
-                    std::vector<std::byte> &data) {
+void writeI048_042(const cat048::CalculatedPositionInCartesianCoordinates &position,
+                   std::vector<std::byte> &data) {
     const auto x_raw = static_cast<std::int32_t>(std::round(position.x_m / kI048042MeterPerLsb));
     const auto y_raw = static_cast<std::int32_t>(std::round(position.y_m / kI048042MeterPerLsb));
 
@@ -52,4 +52,4 @@ void encodeI048_042(const cat048::CalculatedPositionInCartesianCoordinates &posi
     std::ranges::copy(y_bytes, std::back_inserter(data));
 }
 
-} // namespace asterix::decoder
+} // namespace asterix::data_items

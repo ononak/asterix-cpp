@@ -1,7 +1,7 @@
 #ifndef CORE_UTILS_H
 #define CORE_UTILS_H
 
-#include "core/AsterixProtocol.h"
+#include "core/WireFormat.h"
 
 #include <array>
 #include <bit>
@@ -39,8 +39,8 @@ template <std::ranges::input_range TSetters, typename TRecord, typename TFieldVa
 void setCategoryField(const TSetters &setters, TRecord &record, TFieldValue value) {
     for (const auto &field : setters) {
         if (field.setter) {
-            const auto v = extractBits(value, field.mask);
-            field.setter(record, v);
+            const auto field_value = extractBits(value, field.mask);
+            field.setter(record, field_value);
         }
     }
 }

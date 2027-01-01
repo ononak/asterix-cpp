@@ -1,10 +1,10 @@
 #include "cat048/data_items/Cat048DataItems.h"
 
-#include "cat048/Cat48Record.h"
+#include "cat048/Cat048TargetReport.h"
 #include "cat048/Types.h"
-#include "core/AsterixStreamReader.h"
-#include "core/Units.h"
+#include "core/BufferReader.h"
 #include "core/Utils.h"
+#include "utils/Units.h"
 
 #include <algorithm>
 #include <cmath>
@@ -15,15 +15,15 @@
 #include <stdexcept>
 #include <vector>
 
-namespace asterix::decoder {
+namespace asterix::data_items {
 
 namespace {
-constexpr double kI048040RhoMetersPerLsb = core::kMetersPerNauticalMile / 256.0;
-constexpr double kI048040ThetaDegreesPerLsb = core::kDegreesPerFullTurn / 65536.0;
+constexpr double kI048040RhoMetersPerLsb = utils::kMetersPerNauticalMile / 256.0;
+constexpr double kI048040ThetaDegreesPerLsb = utils::kDegreesPerFullTurn / 65536.0;
 constexpr std::uint8_t kOctetsPerDataItem = 2;
 } // namespace
 
-bool decodeI048_040(core::AsterixStreamReader &reader, cat048::Cat48Record &record) {
+bool readI048_040(core::BufferReader &reader, cat048::Cat048TargetReport &record) {
     try {
         const auto rho_raw = reader.readUnsignedBE(kOctetsPerDataItem);
         const auto theta_raw = reader.readUnsignedBE(kOctetsPerDataItem);
@@ -39,8 +39,8 @@ bool decodeI048_040(core::AsterixStreamReader &reader, cat048::Cat48Record &reco
     return true;
 }
 
-void encodeI048_040(const cat048::MeasuredPositionInPolarCoordinates &position,
-                    std::vector<std::byte> &output) {
+void writeI048_040(const cat048::MeasuredPositionInPolarCoordinates &position,
+                   std::vector<std::byte> &output) {
     const auto rho_raw =
         static_cast<std::uint32_t>(std::round(position.rho_m / kI048040RhoMetersPerLsb));
     const auto theta_raw =
@@ -52,4 +52,4 @@ void encodeI048_040(const cat048::MeasuredPositionInPolarCoordinates &position,
     std::ranges::copy(theta_bytes, std::back_inserter(output));
 }
 
-} // namespace asterix::decoder
+} // namespace asterix::data_items

@@ -1,10 +1,10 @@
 #include "cat048/data_items/Cat048DataItems.h"
 
-#include "cat048/Cat48Record.h"
+#include "cat048/Cat048TargetReport.h"
 #include "cat048/Types.h"
-#include "core/AsterixProtocol.h"
-#include "core/AsterixStreamReader.h"
+#include "core/BufferReader.h"
 #include "core/Utils.h"
+#include "core/WireFormat.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -12,7 +12,7 @@
 #include <stdexcept>
 #include <vector>
 
-namespace asterix::decoder {
+namespace asterix::data_items {
 
 namespace {
 constexpr std::uint8_t kTrackStatusDataSize = 1;
@@ -111,7 +111,7 @@ constexpr core::DataItemGetter<cat048::TrackStatus, uint8_t> kI048170GetterExten
 
 } // namespace
 
-bool decodeI048_170(core::AsterixStreamReader &reader, cat048::Cat48Record &record) {
+bool readI048_170(core::BufferReader &reader, cat048::Cat048TargetReport &record) {
 
     try {
         auto raw = static_cast<uint8_t>(reader.readUnsignedBE(kTrackStatusDataSize));
@@ -133,7 +133,7 @@ bool decodeI048_170(core::AsterixStreamReader &reader, cat048::Cat48Record &reco
     return true;
 }
 
-void encodeI048_170(const cat048::TrackStatus &status, std::vector<std::byte> &data) {
+void writeI048_170(const cat048::TrackStatus &status, std::vector<std::byte> &data) {
 
     auto encoded = core::getCategoryField<std::uint8_t>(kI048170Getter, status);
     data.push_back(static_cast<std::byte>(encoded));
@@ -143,4 +143,4 @@ void encodeI048_170(const cat048::TrackStatus &status, std::vector<std::byte> &d
     }
 }
 
-} // namespace asterix::decoder
+} // namespace asterix::data_items

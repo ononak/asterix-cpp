@@ -1,7 +1,7 @@
 #ifndef CORE_CATEGORY_RECORD_H
 #define CORE_CATEGORY_RECORD_H
 
-#include "core/AsterixProtocol.h"
+#include "core/WireFormat.h"
 
 namespace asterix::core {
 
