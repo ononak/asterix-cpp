@@ -45,6 +45,10 @@ void encodeI034_050(const cat034::SystemConfigurationAndStatus &configuration,
 [[nodiscard]] bool decodeI034_060(core::AsterixStreamReader &reader, cat034::Cat034Record &record);
 void encodeI034_060(const cat034::SystemProcessingMode &mode, std::vector<std::byte> &output);
 
+[[nodiscard]] bool decodeI034_070(core::AsterixStreamReader &reader, cat034::Cat034Record &record);
+void encodeI034_070(const std::vector<cat034::MessageCountValue> &message_count_values,
+                    std::vector<std::byte> &output);
+
 } // namespace asterix::decoder
 
 #endif // CAT034_DATA_ITEMS_CAT034DATAITEMS_H
