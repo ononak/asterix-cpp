@@ -3,7 +3,7 @@
 #include "cat048/Cat048Record.h"
 #include "cat048/Types.h"
 #include "core/AsterixProtocol.h"
-#include "core/AsterixStreamReader.h"
+#include "core/BufferReader.h"
 
 #include <bit>
 #include <cstddef>
@@ -19,7 +19,7 @@ constexpr std::uint8_t kCodeMMask = 0xFE;
 constexpr std::uint8_t kMaxCodeValue = 37;
 } // namespace
 
-cat048::WarningErrorConditions decodeWarningErrorConditions(core::AsterixStreamReader &reader) {
+cat048::WarningErrorConditions decodeWarningErrorConditions(core::BufferReader &reader) {
     cat048::WarningErrorConditions codes;
 
     bool extended = true;
@@ -54,7 +54,7 @@ void encodeWarningErrorConditions(const cat048::WarningErrorConditions &wec,
     }
 }
 
-bool decodeI048_030(core::AsterixStreamReader &reader, cat048::Cat048Record &record) {
+bool decodeI048_030(core::BufferReader &reader, cat048::Cat048Record &record) {
     try {
         const auto decoded_data = decodeWarningErrorConditions(reader);
         record.warning_error_conditions = decoded_data;

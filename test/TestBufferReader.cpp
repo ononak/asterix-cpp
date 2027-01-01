@@ -1,4 +1,4 @@
-#include "core/AsterixStreamReader.h"
+#include "core/BufferReader.h"
 
 #include <gtest/gtest.h>
 
@@ -9,9 +9,9 @@
 
 namespace asterix::core {
 
-TEST(AsterixStreamReaderTest, ReadsUnsignedBigEndianValueAndAdvances) {
+TEST(BufferReaderTest, ReadsUnsignedBigEndianValueAndAdvances) {
     const std::array bytes{std::byte{0x12}, std::byte{0x34}, std::byte{0x56}, std::byte{0x78}};
-    AsterixStreamReader reader{bytes};
+    BufferReader reader{bytes};
 
     EXPECT_EQ(reader.readUnsignedBE(2), 0x1234u);
     EXPECT_EQ(reader.offset(), 2u);
@@ -19,16 +19,16 @@ TEST(AsterixStreamReaderTest, ReadsUnsignedBigEndianValueAndAdvances) {
     EXPECT_EQ(reader.readUnsignedBE(2), 0x5678u);
 }
 
-TEST(AsterixStreamReaderTest, ReadsFourByteUnsignedValue) {
+TEST(BufferReaderTest, ReadsFourByteUnsignedValue) {
     const std::array bytes{std::byte{0x12}, std::byte{0x34}, std::byte{0x56}, std::byte{0x78}};
-    AsterixStreamReader reader{bytes};
+    BufferReader reader{bytes};
 
     EXPECT_EQ(reader.readUnsignedBE(4), 0x12345678u);
 }
 
-TEST(AsterixStreamReaderTest, ReadsBytesAndAdvances) {
+TEST(BufferReaderTest, ReadsBytesAndAdvances) {
     const std::array bytes{std::byte{0x12}, std::byte{0x34}};
-    AsterixStreamReader reader{bytes};
+    BufferReader reader{bytes};
 
     const auto result = reader.readBytes(2);
 
@@ -38,31 +38,31 @@ TEST(AsterixStreamReaderTest, ReadsBytesAndAdvances) {
     EXPECT_EQ(reader.offset(), 2u);
 }
 
-TEST(AsterixStreamReaderTest, ReadsSignedBigEndianValue) {
+TEST(BufferReaderTest, ReadsSignedBigEndianValue) {
     const std::array bytes{std::byte{0xFF}, std::byte{0xFE}};
-    AsterixStreamReader reader{bytes};
+    BufferReader reader{bytes};
 
     EXPECT_EQ(reader.readSignedBE(2), -2);
 }
 
-TEST(AsterixStreamReaderTest, ReadsSignedFourByteValue) {
+TEST(BufferReaderTest, ReadsSignedFourByteValue) {
     const std::array bytes{std::byte{0xFF}, std::byte{0xFF}, std::byte{0xFF}, std::byte{0xFE}};
-    AsterixStreamReader reader{bytes};
+    BufferReader reader{bytes};
 
     EXPECT_EQ(reader.readSignedBE(4), -2);
 }
 
-TEST(AsterixStreamReaderTest, RejectsUnsupportedByteCounts) {
+TEST(BufferReaderTest, RejectsUnsupportedByteCounts) {
     const std::array bytes{std::byte{0x12}};
-    AsterixStreamReader reader{bytes};
+    BufferReader reader{bytes};
 
     EXPECT_THROW((void)reader.readUnsignedBE(0), std::invalid_argument);
     EXPECT_THROW((void)reader.readSignedBE(5), std::invalid_argument);
 }
 
-TEST(AsterixStreamReaderTest, RejectsReadsPastEndWithoutAdvancing) {
+TEST(BufferReaderTest, RejectsReadsPastEndWithoutAdvancing) {
     const std::array bytes{std::byte{0x12}};
-    AsterixStreamReader reader{bytes};
+    BufferReader reader{bytes};
 
     EXPECT_THROW((void)reader.readUnsignedBE(2), std::out_of_range);
     EXPECT_THROW((void)reader.readBytes(2), std::out_of_range);

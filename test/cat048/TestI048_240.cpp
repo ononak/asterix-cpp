@@ -2,7 +2,7 @@
 
 #include "cat048/Cat048Record.h"
 #include "cat048/Types.h"
-#include "core/AsterixStreamReader.h"
+#include "core/BufferReader.h"
 
 #include <gtest/gtest.h>
 
@@ -22,7 +22,7 @@ TEST(I048240Test, EncodesAndRoundTripsKnownIdentification) {
     encodeI048_240(original, output);
     EXPECT_EQ(output, expected);
 
-    core::AsterixStreamReader reader{expected};
+    core::BufferReader reader{expected};
     cat048::Cat048Record record;
     ASSERT_TRUE(decodeI048_240(reader, record));
     ASSERT_TRUE(record.aircraft_identification);
@@ -39,14 +39,14 @@ TEST(I048240Test, ReturnsFalseForTruncatedOrUnsupportedInput) {
                            std::byte{0xC3}, std::byte{0x2C}, std::byte{0xE0}};
     for (std::size_t length = 0; length < bytes.size(); ++length) {
         SCOPED_TRACE(length);
-        core::AsterixStreamReader reader{std::span{bytes}.first(length)};
+        core::BufferReader reader{std::span{bytes}.first(length)};
         cat048::Cat048Record record;
         EXPECT_FALSE(decodeI048_240(reader, record));
     }
 
     const std::array unsupported{std::byte{0x00}, std::byte{0x00}, std::byte{0x00},
                                  std::byte{0x00}, std::byte{0x00}, std::byte{0x00}};
-    core::AsterixStreamReader reader{unsupported};
+    core::BufferReader reader{unsupported};
     cat048::Cat048Record record;
     EXPECT_FALSE(decodeI048_240(reader, record));
 }

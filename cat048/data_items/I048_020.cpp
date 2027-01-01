@@ -3,7 +3,7 @@
 #include "cat048/Cat048Record.h"
 #include "cat048/Types.h"
 #include "core/AsterixProtocol.h"
-#include "core/AsterixStreamReader.h"
+#include "core/BufferReader.h"
 #include "core/Utils.h"
 
 #include <array>
@@ -319,7 +319,7 @@ constexpr core::DataItemGetter<cat048::TargetReportDescriptorExtension5, std::ui
                            return encodeOptionalBool(value.irm_active_for_current_plot);
                        }}};
 
-cat048::TargetReportDescriptor decodeTargetReportDescriptor(core::AsterixStreamReader &reader) {
+cat048::TargetReportDescriptor decodeTargetReportDescriptor(core::BufferReader &reader) {
     using TargetReportDescriptorSetter =
         core::DataItemSetter<cat048::TargetReportDescriptor, std::uint8_t>;
     constexpr std::array<std::span<const TargetReportDescriptorSetter>, 6> fields = {
@@ -367,7 +367,7 @@ cat048::TargetReportDescriptor decodeTargetReportDescriptor(core::AsterixStreamR
 
 } // namespace
 
-bool decodeI048_020(core::AsterixStreamReader &reader, cat048::Cat048Record &record) {
+bool decodeI048_020(core::BufferReader &reader, cat048::Cat048Record &record) {
     try {
         const auto decoded_data = decodeTargetReportDescriptor(reader);
         record.target_report_descriptor = decoded_data;

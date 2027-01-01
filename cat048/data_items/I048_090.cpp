@@ -2,7 +2,7 @@
 
 #include "cat048/Cat048Record.h"
 #include "cat048/Types.h"
-#include "core/AsterixStreamReader.h"
+#include "core/BufferReader.h"
 #include "core/Utils.h"
 
 #include <algorithm>
@@ -52,7 +52,7 @@ constexpr core::DataItemGetter<cat048::FlightLevel, std::uint16_t> kFlightLevelG
 
 } // namespace
 
-bool decodeI048_090(core::AsterixStreamReader &reader, cat048::Cat048Record &record) {
+bool decodeI048_090(core::BufferReader &reader, cat048::Cat048Record &record) {
     try {
         const auto raw = static_cast<std::uint16_t>(reader.readUnsignedBE(kDataSize));
         cat048::FlightLevel flight_level;

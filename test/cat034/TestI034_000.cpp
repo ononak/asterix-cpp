@@ -2,7 +2,7 @@
 
 #include "cat034/Cat034Record.h"
 #include "cat034/Types.h"
-#include "core/AsterixStreamReader.h"
+#include "core/BufferReader.h"
 
 #include <gtest/gtest.h>
 
@@ -35,7 +35,7 @@ TEST(I034000Test, EncodesAndRoundTripsMessageTypes) {
         ASSERT_EQ(output, expected);
 
         const std::array bytes{test_case.byte};
-        core::AsterixStreamReader reader{bytes};
+        core::BufferReader reader{bytes};
         cat034::Cat034Record record;
         ASSERT_TRUE(decodeI034_000(reader, record));
         EXPECT_EQ(record.message_type, test_case.type);
@@ -49,7 +49,7 @@ TEST(I034000Test, EncodesAndRoundTripsMessageTypes) {
 
 TEST(I034000Test, ReturnsFalseForTruncatedInput) {
     const std::array<std::byte, 0> bytes{};
-    core::AsterixStreamReader reader{bytes};
+    core::BufferReader reader{bytes};
     cat034::Cat034Record record;
     record.message_type = cat034::MessageType::SectorCrossing;
 

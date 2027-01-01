@@ -2,7 +2,7 @@
 
 #include "cat034/Cat034Record.h"
 #include "cat034/Types.h"
-#include "core/AsterixStreamReader.h"
+#include "core/BufferReader.h"
 
 #include <gtest/gtest.h>
 
@@ -28,7 +28,7 @@ TEST(I034070Test, EncodesAndRoundTripsMessageCountValues) {
     };
     EXPECT_EQ(output, expected);
 
-    core::AsterixStreamReader reader{output};
+    core::BufferReader reader{output};
     cat034::Cat034Record record;
     ASSERT_TRUE(decodeI034_070(reader, record));
     ASSERT_TRUE(record.message_count_values);
@@ -46,13 +46,13 @@ TEST(I034070Test, RejectsUnsupportedAndTruncatedInput) {
         std::byte{0xA8},
         std::byte{0x00},
     };
-    core::AsterixStreamReader unsupported_reader{unsupported};
+    core::BufferReader unsupported_reader{unsupported};
     cat034::Cat034Record unsupported_record;
     EXPECT_FALSE(decodeI034_070(unsupported_reader, unsupported_record));
     EXPECT_FALSE(unsupported_record.message_count_values);
 
     for (std::size_t length = 0; length < 3; ++length) {
-        core::AsterixStreamReader reader{std::span{unsupported}.first(length)};
+        core::BufferReader reader{std::span{unsupported}.first(length)};
         cat034::Cat034Record record;
         EXPECT_FALSE(decodeI034_070(reader, record));
         EXPECT_FALSE(record.message_count_values);

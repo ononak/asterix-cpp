@@ -2,7 +2,7 @@
 
 #include "cat034/Cat034Record.h"
 #include "cat034/Types.h"
-#include "core/AsterixStreamReader.h"
+#include "core/BufferReader.h"
 #include "core/Utils.h"
 
 #include <algorithm>
@@ -21,7 +21,7 @@ constexpr double kAntennaRotationScalePerBit = 1.0 / 128.0;
 
 } // namespace
 
-bool decodeI034_041(core::AsterixStreamReader &reader, cat034::Cat034Record &record) {
+bool decodeI034_041(core::BufferReader &reader, cat034::Cat034Record &record) {
     try {
         const auto raw_period = reader.readUnsignedBE(kAntennaRotationPeriodDataSize);
         const auto period = static_cast<double>(raw_period) * kAntennaRotationScalePerBit;

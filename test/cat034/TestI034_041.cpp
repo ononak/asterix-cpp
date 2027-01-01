@@ -2,7 +2,7 @@
 
 #include "cat034/Cat034Record.h"
 #include "cat034/Types.h"
-#include "core/AsterixStreamReader.h"
+#include "core/BufferReader.h"
 
 #include <gtest/gtest.h>
 
@@ -32,7 +32,7 @@ TEST(I034041Test, EncodesAndRoundTripsAntennaRotationPeriods) {
         const std::vector expected{std::byte{0xAA}, test_case.bytes[0], test_case.bytes[1]};
         ASSERT_EQ(output, expected);
 
-        core::AsterixStreamReader reader{std::span{output}.subspan(1)};
+        core::BufferReader reader{std::span{output}.subspan(1)};
         cat034::Cat034Record record;
         ASSERT_TRUE(decodeI034_041(reader, record));
         ASSERT_TRUE(record.antenna_rotation_period);
@@ -45,7 +45,7 @@ TEST(I034041Test, ReturnsFalseAndPreservesRecordForTruncatedInput) {
     const std::array bytes{std::byte{0x12}};
     for (std::size_t length = 0; length <= bytes.size(); ++length) {
         SCOPED_TRACE(length);
-        core::AsterixStreamReader reader{std::span{bytes}.first(length)};
+        core::BufferReader reader{std::span{bytes}.first(length)};
         cat034::Cat034Record record;
         record.antenna_rotation_period = 4.0;
 

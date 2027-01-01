@@ -2,7 +2,7 @@
 
 #include "cat034/Cat034Record.h"
 #include "cat_common/Types.h"
-#include "core/AsterixStreamReader.h"
+#include "core/BufferReader.h"
 
 #include <gtest/gtest.h>
 
@@ -32,7 +32,7 @@ TEST(I034030Test, EncodesAndRoundTripsTimeOfDay) {
                                    test_case.bytes[2]};
         ASSERT_EQ(output, expected);
 
-        core::AsterixStreamReader reader{std::span{output}.subspan(1)};
+        core::BufferReader reader{std::span{output}.subspan(1)};
         cat034::Cat034Record record;
         ASSERT_TRUE(decodeI034_030(reader, record));
         ASSERT_TRUE(record.time_of_day);
@@ -46,7 +46,7 @@ TEST(I034030Test, ReturnsFalseAndPreservesRecordForTruncatedInput) {
     const std::array bytes{std::byte{0x01}, std::byte{0x02}};
     for (std::size_t length = 0; length <= bytes.size(); ++length) {
         SCOPED_TRACE(length);
-        core::AsterixStreamReader reader{std::span{bytes}.first(length)};
+        core::BufferReader reader{std::span{bytes}.first(length)};
         cat034::Cat034Record record;
         record.time_of_day = cat_common::TimeOfDay{42.0};
 

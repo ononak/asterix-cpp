@@ -2,7 +2,7 @@
 
 #include "cat034/Cat034Record.h"
 #include "cat034/Types.h"
-#include "core/AsterixStreamReader.h"
+#include "core/BufferReader.h"
 #include "core/Units.h"
 
 #include <cstddef>
@@ -18,7 +18,7 @@ constexpr std::size_t kSectorNumberSize = 1;
 constexpr double kAzimuthDegreesScale = core::kDegreesPerFullTurn / 256.0;
 } // unnamed namespace
 
-bool decodeI034_020(core::AsterixStreamReader &reader, cat034::Cat034Record &record) {
+bool decodeI034_020(core::BufferReader &reader, cat034::Cat034Record &record) {
     try {
         auto azimuth_degrees =
             static_cast<double>(reader.readUnsignedBE(kSectorNumberSize)) * kAzimuthDegreesScale;

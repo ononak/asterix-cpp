@@ -1,7 +1,7 @@
 #include "cat_common/data_items/TimeOfDay.h"
 
 #include "core/AsterixProtocol.h"
-#include "core/AsterixStreamReader.h"
+#include "core/BufferReader.h"
 
 #include <cstddef>
 #include <vector>
@@ -13,7 +13,7 @@ constexpr std::size_t kTimeOfDaySize = 3;
 constexpr double kSecondScaleFactor = 128;
 } // namespace
 
-TimeOfDay decodeTimeOfDay(core::AsterixStreamReader &reader) {
+TimeOfDay decodeTimeOfDay(core::BufferReader &reader) {
     const auto bytes = static_cast<double>(reader.readUnsignedBE(kTimeOfDaySize));
     return {.seconds_since_midnight = bytes / kSecondScaleFactor};
 }

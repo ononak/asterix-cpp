@@ -2,7 +2,7 @@
 
 #include "cat034/Cat034Record.h"
 #include "cat034/Types.h"
-#include "core/AsterixStreamReader.h"
+#include "core/BufferReader.h"
 #include "core/Utils.h"
 
 #include <cstddef>
@@ -123,7 +123,7 @@ constexpr core::DataItemGetter<cat034::ModeSSystemProcessingMode, std::uint8_t>
 
 } // namespace
 
-bool decodeI034_060(core::AsterixStreamReader &reader, cat034::Cat034Record &record) {
+bool decodeI034_060(core::BufferReader &reader, cat034::Cat034Record &record) {
     try {
         record.system_processing_mode.emplace();
         const auto raw_primary_subfield = reader.readUnsignedBE(kPrimaryFieldSize);

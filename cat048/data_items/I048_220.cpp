@@ -3,7 +3,7 @@
 #include "cat048/Cat048Record.h"
 #include "cat048/Types.h"
 #include "core/AsterixProtocol.h"
-#include "core/AsterixStreamReader.h"
+#include "core/BufferReader.h"
 
 #include <cstddef>
 #include <iostream>
@@ -16,7 +16,7 @@ namespace {
 constexpr std::size_t kFieldSize = 3;
 } // namespace
 
-bool decodeI048_220(core::AsterixStreamReader &reader, cat048::Cat048Record &record) {
+bool decodeI048_220(core::BufferReader &reader, cat048::Cat048Record &record) {
     try {
         auto address = reader.readUnsignedBE(kFieldSize);
         record.aircraft_address = address;

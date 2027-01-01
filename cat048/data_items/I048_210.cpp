@@ -2,7 +2,7 @@
 
 #include "cat048/Cat048Record.h"
 #include "cat048/Types.h"
-#include "core/AsterixStreamReader.h"
+#include "core/BufferReader.h"
 #include "core/Units.h"
 
 #include <cstddef>
@@ -19,7 +19,7 @@ constexpr double kMetersPerSecondPerSpeedLsb = core::kMetersPerNauticalMile / (1
 constexpr double kDegreesPerHeadingLsb = core::kDegreesPerFullTurn / (1U << 12);
 } // namespace
 
-bool decodeI048_210(core::AsterixStreamReader &reader, cat048::Cat048Record &record) {
+bool decodeI048_210(core::BufferReader &reader, cat048::Cat048Record &record) {
     try {
         auto x_raw = reader.readUnsignedBE(kFieldSize);
         auto y_raw = reader.readUnsignedBE(kFieldSize);

@@ -1,4 +1,4 @@
-#include "core/AsterixStreamReader.h"
+#include "core/BufferReader.h"
 
 #include <bit>
 #include <climits>
@@ -23,14 +23,13 @@ void validateByteCount(std::size_t byte_count) {
 
 } // namespace
 
-AsterixStreamReader::AsterixStreamReader(std::span<const std::byte> bytes) noexcept
-    : bytes_(bytes) {}
+BufferReader::BufferReader(std::span<const std::byte> bytes) noexcept : bytes_(bytes) {}
 
-std::size_t AsterixStreamReader::offset() const noexcept { return offset_; }
+std::size_t BufferReader::offset() const noexcept { return offset_; }
 
-std::size_t AsterixStreamReader::remaining() const noexcept { return bytes_.size() - offset_; }
+std::size_t BufferReader::remaining() const noexcept { return bytes_.size() - offset_; }
 
-std::span<const std::byte> AsterixStreamReader::readBytes(std::size_t count) {
+std::span<const std::byte> BufferReader::readBytes(std::size_t count) {
     if (remaining() < count) {
         throw std::out_of_range("Attempt to read beyond the end of the stream");
     }
@@ -40,7 +39,7 @@ std::span<const std::byte> AsterixStreamReader::readBytes(std::size_t count) {
     return result;
 }
 
-std::uint32_t AsterixStreamReader::readUnsignedBE(std::size_t byte_count) {
+std::uint32_t BufferReader::readUnsignedBE(std::size_t byte_count) {
     validateByteCount(byte_count);
     if (remaining() < byte_count) {
         throw std::out_of_range("Attempt to read beyond the end of the stream");
@@ -54,7 +53,7 @@ std::uint32_t AsterixStreamReader::readUnsignedBE(std::size_t byte_count) {
     return result;
 }
 
-std::int32_t AsterixStreamReader::readSignedBE(std::size_t byte_count) {
+std::int32_t BufferReader::readSignedBE(std::size_t byte_count) {
     auto result = readUnsignedBE(byte_count);
     const auto bit_count = byte_count * CHAR_BIT;
 

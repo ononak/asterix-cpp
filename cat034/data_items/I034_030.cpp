@@ -11,7 +11,7 @@
 
 namespace asterix::decoder {
 
-bool decodeI034_030(core::AsterixStreamReader &reader, cat034::Cat034Record &record) {
+bool decodeI034_030(core::BufferReader &reader, cat034::Cat034Record &record) {
     try {
         record.time_of_day = cat_common::data_items::decodeTimeOfDay(reader);
     } catch (const std::out_of_range &error) {

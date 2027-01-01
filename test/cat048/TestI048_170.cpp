@@ -2,7 +2,7 @@
 
 #include "cat048/Cat048Record.h"
 #include "cat048/Types.h"
-#include "core/AsterixStreamReader.h"
+#include "core/BufferReader.h"
 
 #include <gtest/gtest.h>
 
@@ -27,7 +27,7 @@ TEST(I048170Test, EncodesAndRoundTripsBaseStatus) {
     encodeI048_170(original, output);
     EXPECT_EQ(output, expected);
 
-    core::AsterixStreamReader reader{expected};
+    core::BufferReader reader{expected};
     cat048::Cat048Record record;
     record.track_status.emplace().extension.emplace();
     ASSERT_TRUE(decodeI048_170(reader, record));
@@ -66,7 +66,7 @@ TEST(I048170Test, EncodesAndRoundTripsExtendedStatus) {
     encodeI048_170(original, output);
     EXPECT_EQ(output, expected);
 
-    core::AsterixStreamReader reader{expected};
+    core::BufferReader reader{expected};
     cat048::Cat048Record record;
     ASSERT_TRUE(decodeI048_170(reader, record));
     ASSERT_TRUE(record.track_status);
@@ -89,7 +89,7 @@ TEST(I048170Test, EncodesAndRoundTripsExtendedStatus) {
 
 TEST(I048170Test, RejectsTruncatedExtensionWithoutChangingRecord) {
     const std::array bytes{std::byte{0xDD}};
-    core::AsterixStreamReader reader{bytes};
+    core::BufferReader reader{bytes};
     cat048::Cat048Record record;
     record.track_status.emplace().sensor = cat048::TrackSensor::Psr;
 

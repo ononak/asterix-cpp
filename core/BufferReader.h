@@ -1,5 +1,5 @@
-#ifndef CORE_ASTERIX_STREAM_READER_H
-#define CORE_ASTERIX_STREAM_READER_H
+#ifndef CORE_BUFFER_READER_H
+#define CORE_BUFFER_READER_H
 
 #include <cstddef>
 #include <cstdint>
@@ -7,9 +7,9 @@
 
 namespace asterix::core {
 
-class AsterixStreamReader {
+class BufferReader {
   public:
-    explicit AsterixStreamReader(std::span<const std::byte> bytes) noexcept;
+    explicit BufferReader(std::span<const std::byte> bytes) noexcept;
 
     [[nodiscard]] std::size_t offset() const noexcept;
     [[nodiscard]] std::size_t remaining() const noexcept;
@@ -24,4 +24,4 @@ class AsterixStreamReader {
 
 } // namespace asterix::core
 
-#endif // CORE_ASTERIX_STREAM_READER_H
+#endif // CORE_BUFFER_READER_H

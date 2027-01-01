@@ -1,6 +1,6 @@
 #include "cat_common/data_items/DataSourceIdentifier.h"
 
-#include "core/AsterixStreamReader.h"
+#include "core/BufferReader.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -13,7 +13,7 @@ constexpr std::size_t kDsiComponentByteSize = 1;
 
 } // namespace
 
-Dsi decodeDsi(core::AsterixStreamReader &reader) {
+Dsi decodeDsi(core::BufferReader &reader) {
     const auto sac = reader.readUnsignedBE(kDsiComponentByteSize);
     const auto sic = reader.readUnsignedBE(kDsiComponentByteSize);
     return {static_cast<std::uint8_t>(sac), static_cast<std::uint8_t>(sic)};

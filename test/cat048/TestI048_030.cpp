@@ -2,7 +2,7 @@
 
 #include "cat048/Cat048Record.h"
 #include "cat048/Types.h"
-#include "core/AsterixStreamReader.h"
+#include "core/BufferReader.h"
 
 #include <gtest/gtest.h>
 
@@ -15,7 +15,7 @@ namespace asterix::decoder {
 
 TEST(I048030Test, DecodesKnownBytes) {
     const std::array bytes{std::byte{0x03}, std::byte{0x04}, std::byte{0xAA}};
-    core::AsterixStreamReader reader{bytes};
+    core::BufferReader reader{bytes};
     cat048::Cat048Record record;
 
     ASSERT_TRUE(decodeI048_030(reader, record));
@@ -27,7 +27,7 @@ TEST(I048030Test, DecodesKnownBytes) {
 
 TEST(I048030Test, LeavesRecordUnchangedWhenInputIsTruncated) {
     const std::array bytes{std::byte{0x03}};
-    core::AsterixStreamReader reader{bytes};
+    core::BufferReader reader{bytes};
     cat048::Cat048Record record;
     record.warning_error_conditions = std::vector<std::uint8_t>{2};
 
@@ -54,7 +54,7 @@ TEST(I048030Test, RoundTripsCodes) {
     const std::vector expected{std::byte{0x03}, std::byte{0x05}, std::byte{0x06}};
     EXPECT_EQ(output, expected);
 
-    core::AsterixStreamReader reader{output};
+    core::BufferReader reader{output};
     cat048::Cat048Record decoded;
     ASSERT_TRUE(decodeI048_030(reader, decoded));
     ASSERT_TRUE(decoded.warning_error_conditions);
@@ -72,7 +72,7 @@ TEST(I048030Test, RoundTripsLargestDefinedCode) {
     encodeI048_030(original, output);
 
     ASSERT_EQ(output, std::vector{std::byte{0x4A}});
-    core::AsterixStreamReader reader{output};
+    core::BufferReader reader{output};
     cat048::Cat048Record decoded;
     ASSERT_TRUE(decodeI048_030(reader, decoded));
     ASSERT_TRUE(decoded.warning_error_conditions);

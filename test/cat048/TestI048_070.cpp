@@ -2,7 +2,7 @@
 
 #include "cat048/Cat048Record.h"
 #include "cat048/Types.h"
-#include "core/AsterixStreamReader.h"
+#include "core/BufferReader.h"
 
 #include <gtest/gtest.h>
 
@@ -19,7 +19,7 @@ TEST(I048070Test, RoundTripsMode3ACode) {
     const std::vector expected{std::byte{0xE2}, std::byte{0xAB}};
     EXPECT_EQ(output, expected);
 
-    core::AsterixStreamReader reader{output};
+    core::BufferReader reader{output};
     cat048::Cat048Record decoded;
     ASSERT_TRUE(decodeI048_070(reader, decoded));
     ASSERT_TRUE(decoded.mode_3a_code);

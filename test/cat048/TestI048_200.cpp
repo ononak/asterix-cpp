@@ -2,7 +2,7 @@
 
 #include "cat048/Cat048Record.h"
 #include "cat048/Types.h"
-#include "core/AsterixStreamReader.h"
+#include "core/BufferReader.h"
 
 #include <gtest/gtest.h>
 
@@ -33,7 +33,7 @@ TEST(I048200Test, EncodesAndRoundTripsKnownVelocities) {
         encodeI048_200(test_case.velocity, output);
         EXPECT_EQ(output, test_case.bytes);
 
-        core::AsterixStreamReader reader{test_case.bytes};
+        core::BufferReader reader{test_case.bytes};
         cat048::Cat048Record record;
         ASSERT_TRUE(decodeI048_200(reader, record));
         ASSERT_TRUE(record.calculated_track_velocity_in_polar_coordinates);
@@ -63,7 +63,7 @@ TEST(I048200Test, ReturnsFalseForTruncatedInput) {
 
     for (std::size_t length = 0; length < bytes.size(); ++length) {
         SCOPED_TRACE(length);
-        core::AsterixStreamReader reader{std::span{bytes}.first(length)};
+        core::BufferReader reader{std::span{bytes}.first(length)};
         cat048::Cat048Record record;
         EXPECT_FALSE(decodeI048_200(reader, record));
     }

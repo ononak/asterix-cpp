@@ -2,7 +2,7 @@
 
 #include "cat048/Cat048Record.h"
 #include "cat048/Types.h"
-#include "core/AsterixStreamReader.h"
+#include "core/BufferReader.h"
 
 #include <gtest/gtest.h>
 
@@ -14,7 +14,7 @@ namespace asterix::decoder {
 
 TEST(I048040Test, DecodesKnownBytes) {
     const std::array bytes{std::byte{0x01}, std::byte{0x00}, std::byte{0x40}, std::byte{0x00}};
-    core::AsterixStreamReader reader{bytes};
+    core::BufferReader reader{bytes};
     cat048::Cat048Record record;
 
     ASSERT_TRUE(decodeI048_040(reader, record));
@@ -26,7 +26,7 @@ TEST(I048040Test, DecodesKnownBytes) {
 
 TEST(I048040Test, LeavesRecordUnchangedWhenInputIsTruncated) {
     const std::array bytes{std::byte{0x01}, std::byte{0x00}, std::byte{0x40}};
-    core::AsterixStreamReader reader{bytes};
+    core::BufferReader reader{bytes};
     cat048::Cat048Record record;
     record.measured_position_in_polar_coordinates =
         cat048::MeasuredPositionInPolarCoordinates{.rho_m = 100.0, .theta_degrees = 45.0};
@@ -68,7 +68,7 @@ TEST(I048040Test, RoundTripsPolarPosition) {
 
     encodeI048_040(original, output);
 
-    core::AsterixStreamReader reader{output};
+    core::BufferReader reader{output};
     cat048::Cat048Record decoded;
     ASSERT_TRUE(decodeI048_040(reader, decoded));
     ASSERT_TRUE(decoded.measured_position_in_polar_coordinates);

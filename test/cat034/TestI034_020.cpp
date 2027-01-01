@@ -2,7 +2,7 @@
 
 #include "cat034/Cat034Record.h"
 #include "cat034/Types.h"
-#include "core/AsterixStreamReader.h"
+#include "core/BufferReader.h"
 
 #include <gtest/gtest.h>
 
@@ -31,7 +31,7 @@ TEST(I034020Test, EncodesAndRoundTripsSectorNumbers) {
         encodeI034_020(cat034::SectorNumber{test_case.azimuth_degrees}, output);
         ASSERT_EQ(output, (std::vector{std::byte{0xAA}, test_case.byte}));
 
-        core::AsterixStreamReader reader{std::span{output}.subspan(1)};
+        core::BufferReader reader{std::span{output}.subspan(1)};
         cat034::Cat034Record record;
         ASSERT_TRUE(decodeI034_020(reader, record));
         ASSERT_TRUE(record.sector_number.has_value());
@@ -42,7 +42,7 @@ TEST(I034020Test, EncodesAndRoundTripsSectorNumbers) {
 
 TEST(I034020Test, ReturnsFalseForTruncatedInput) {
     const std::array<std::byte, 0> bytes{};
-    core::AsterixStreamReader reader{bytes};
+    core::BufferReader reader{bytes};
     cat034::Cat034Record record;
     record.sector_number = cat034::SectorNumber{90.0};
 

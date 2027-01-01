@@ -1,7 +1,7 @@
 #include "cat_common/Types.h"
 #include "cat_common/data_items/DataSourceIdentifier.h"
 #include "cat_common/data_items/TimeOfDay.h"
-#include "core/AsterixStreamReader.h"
+#include "core/BufferReader.h"
 
 #include <gtest/gtest.h>
 
@@ -14,7 +14,7 @@ namespace asterix::cat_common::data_items {
 
 TEST(DataSourceIdentifierTest, DecodesDataSourceIdentifier) {
     const std::array bytes{std::byte{0x05}, std::byte{0x0A}};
-    core::AsterixStreamReader reader{bytes};
+    core::BufferReader reader{bytes};
 
     const auto dsi = decodeDsi(reader);
 
@@ -36,7 +36,7 @@ TEST(DataSourceIdentifierTest, RoundTripsDsi) {
     std::vector<std::byte> output;
     encodeDsi(original, output);
 
-    core::AsterixStreamReader reader{output};
+    core::BufferReader reader{output};
     const auto decoded = decodeDsi(reader);
     EXPECT_EQ(decoded.sac, original.sac);
     EXPECT_EQ(decoded.sic, original.sic);
@@ -49,7 +49,7 @@ TEST(DataSourceIdentifierTest, RoundTripsDsi) {
 
 TEST(TimeOfDayTest, DecodesFractionalSeconds) {
     const std::array bytes{std::byte{0x00}, std::byte{0x00}, std::byte{0xC0}};
-    core::AsterixStreamReader reader{bytes};
+    core::BufferReader reader{bytes};
 
     const auto time_of_day = decodeTimeOfDay(reader);
 
@@ -65,7 +65,7 @@ TEST(TimeOfDayTest, EncodesAndRoundTripsTimeOfDay) {
     const std::vector expected{std::byte{0x00}, std::byte{0x00}, std::byte{0xC0}};
     EXPECT_EQ(output, expected);
 
-    core::AsterixStreamReader reader{output};
+    core::BufferReader reader{output};
     const auto decoded = decodeTimeOfDay(reader);
     EXPECT_DOUBLE_EQ(decoded.seconds_since_midnight, original.seconds_since_midnight);
 
@@ -76,7 +76,7 @@ TEST(TimeOfDayTest, EncodesAndRoundTripsTimeOfDay) {
 
 TEST(TimeOfDayTest, PropagatesTruncatedDataError) {
     const std::array truncated{std::byte{0x00}, std::byte{0x00}};
-    core::AsterixStreamReader truncated_reader{truncated};
+    core::BufferReader truncated_reader{truncated};
 
     EXPECT_THROW((void)decodeTimeOfDay(truncated_reader), std::out_of_range);
     EXPECT_EQ(truncated_reader.offset(), 0U);
@@ -84,7 +84,7 @@ TEST(TimeOfDayTest, PropagatesTruncatedDataError) {
 
 TEST(TimeOfDayTest, ConvertsDataWithoutDayRangeValidation) {
     const std::array bytes{std::byte{0xA8}, std::byte{0xC0}, std::byte{0x00}};
-    core::AsterixStreamReader reader{bytes};
+    core::BufferReader reader{bytes};
 
     const auto time_of_day = decodeTimeOfDay(reader);
 

@@ -2,7 +2,7 @@
 
 #include "cat034/Cat034Record.h"
 #include "cat034/Types.h"
-#include "core/AsterixStreamReader.h"
+#include "core/BufferReader.h"
 
 #include <gtest/gtest.h>
 
@@ -17,7 +17,7 @@ namespace asterix::decoder {
 TEST(I034060Test, DecodesAndRoundTripsAllSubfields) {
     const std::array bytes{std::byte{0x9C}, std::byte{0x5C}, std::byte{0xBC}, std::byte{0x40},
                            std::byte{0xF0}};
-    core::AsterixStreamReader reader{bytes};
+    core::BufferReader reader{bytes};
     cat034::Cat034Record record;
 
     ASSERT_TRUE(decodeI034_060(reader, record));
@@ -77,7 +77,7 @@ TEST(I034060Test, EncodesAndDecodesSubfieldPresenceCombinations) {
         }
         ASSERT_EQ(output, expected);
 
-        core::AsterixStreamReader reader{output};
+        core::BufferReader reader{output};
         cat034::Cat034Record record;
         record.system_processing_mode.emplace();
         record.system_processing_mode->com.emplace();
@@ -114,7 +114,7 @@ TEST(I034060Test, EncodesAndDecodesStcMaps) {
         encodeI034_060(mode, output);
         ASSERT_EQ(output, (std::vector{std::byte{0x10}, test_case.byte}));
 
-        core::AsterixStreamReader reader{output};
+        core::BufferReader reader{output};
         cat034::Cat034Record record;
         ASSERT_TRUE(decodeI034_060(reader, record));
         ASSERT_TRUE(record.system_processing_mode);
@@ -128,7 +128,7 @@ TEST(I034060Test, ReturnsFalseForTruncatedInput) {
                            std::byte{0xF0}};
     for (std::size_t length = 0; length < bytes.size(); ++length) {
         SCOPED_TRACE(length);
-        core::AsterixStreamReader reader{std::span{bytes}.first(length)};
+        core::BufferReader reader{std::span{bytes}.first(length)};
         cat034::Cat034Record record;
         EXPECT_FALSE(decodeI034_060(reader, record));
     }

@@ -2,7 +2,7 @@
 
 #include "cat048/Cat048Record.h"
 #include "cat048/Types.h"
-#include "core/AsterixStreamReader.h"
+#include "core/BufferReader.h"
 
 #include <gtest/gtest.h>
 
@@ -24,7 +24,7 @@ TEST(I048090Test, EncodesAndRoundTripsKnownNegativeFlightLevel) {
     const std::vector expected{std::byte{0xFF}, std::byte{0xFB}};
     EXPECT_EQ(output, expected);
 
-    core::AsterixStreamReader reader{output};
+    core::BufferReader reader{output};
     cat048::Cat048Record decoded;
     ASSERT_TRUE(decodeI048_090(reader, decoded));
     ASSERT_TRUE(decoded.flight_level);
@@ -45,7 +45,7 @@ TEST(I048090Test, RoundTripsSignedFlightLevelBounds) {
         std::vector<std::byte> output;
         encodeI048_090({.flight_level_ft = flight_level_ft}, output);
 
-        core::AsterixStreamReader reader{output};
+        core::BufferReader reader{output};
         cat048::Cat048Record decoded;
         ASSERT_TRUE(decodeI048_090(reader, decoded));
         ASSERT_TRUE(decoded.flight_level);
@@ -55,7 +55,7 @@ TEST(I048090Test, RoundTripsSignedFlightLevelBounds) {
 
 TEST(I048090Test, LeavesRecordUnchangedWhenInputIsTruncated) {
     const std::array bytes{std::byte{0xFF}};
-    core::AsterixStreamReader reader{bytes};
+    core::BufferReader reader{bytes};
     cat048::Cat048Record record;
     record.flight_level = cat048::FlightLevel{.flight_level_ft = 100.0, .v = true, .g = false};
 

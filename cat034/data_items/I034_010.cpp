@@ -11,7 +11,7 @@
 
 namespace asterix::decoder {
 
-bool decodeI034_010(core::AsterixStreamReader &reader, cat034::Cat034Record &record) {
+bool decodeI034_010(core::BufferReader &reader, cat034::Cat034Record &record) {
     try {
         record.dsi = cat_common::data_items::decodeDsi(reader);
     } catch (const std::out_of_range &error) {

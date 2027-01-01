@@ -2,7 +2,7 @@
 
 #include "cat048/Cat048Record.h"
 #include "cat048/Types.h"
-#include "core/AsterixStreamReader.h"
+#include "core/BufferReader.h"
 #include "core/Utils.h"
 
 #include <algorithm>
@@ -21,7 +21,7 @@ constexpr std::uint8_t kTrackNumberDataSize = 2;
 
 } // namespace
 
-bool decodeI048_161(core::AsterixStreamReader &reader, cat048::Cat048Record &record) {
+bool decodeI048_161(core::BufferReader &reader, cat048::Cat048Record &record) {
     try {
         auto track_number = reader.readUnsignedBE(kTrackNumberDataSize);
         record.track_number = static_cast<std::uint16_t>(track_number & kTrackNumberMask);

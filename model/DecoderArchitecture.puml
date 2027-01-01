@@ -7,11 +7,11 @@ hide empty members
 
 package "Stream and dispatch" {
     class DecoderFactory
-    class AsterixStreamReader
+    class BufferReader
     interface CategoryDecoder
 
     DecoderFactory ..> CategoryDecoder : creates
-    CategoryDecoder ..> AsterixStreamReader : reads bounded block
+    CategoryDecoder ..> BufferReader : reads bounded block
     CategoryDecoder ..> DecodeI048010 : invokes for I048/010
     CategoryDecoder ..> DecodeI048020 : invokes for I048/020
 }

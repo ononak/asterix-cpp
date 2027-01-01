@@ -7,12 +7,12 @@
 #include <vector>
 
 namespace asterix::core {
-class AsterixStreamReader;
+class BufferReader;
 }
 
 namespace asterix::cat_common::data_items {
 
-[[nodiscard]] TimeOfDay decodeTimeOfDay(core::AsterixStreamReader &reader);
+[[nodiscard]] TimeOfDay decodeTimeOfDay(core::BufferReader &reader);
 
 void encodeTimeOfDay(const TimeOfDay &time_of_day, std::vector<std::byte> &output);
 

@@ -1,7 +1,7 @@
 #include "cat048/Cat048Record.h"
 #include "cat048/Types.h"
 #include "cat048/data_items/Cat048DataItems.h"
-#include "core/AsterixStreamReader.h"
+#include "core/BufferReader.h"
 
 #include <gtest/gtest.h>
 
@@ -17,7 +17,7 @@ namespace asterix::decoder {
 TEST(Cat048DataItemDecodersTest, DecodesI048020AcrossAllExtensions) {
     const std::array bytes{std::byte{0xFF}, std::byte{0xFF}, std::byte{0xB5},
                            std::byte{0x97}, std::byte{0xBD}, std::byte{0xE0}};
-    core::AsterixStreamReader reader{bytes};
+    core::BufferReader reader{bytes};
     cat048::Cat048Record record;
 
     ASSERT_TRUE(decodeI048_020(reader, record));
@@ -68,7 +68,7 @@ TEST(Cat048DataItemDecodersTest, DecodesI048020AcrossAllExtensions) {
 
 TEST(Cat048DataItemDecodersTest, LeavesI048020DescriptorUnchangedWhenInputIsTruncated) {
     const std::array bytes{std::byte{0x01}};
-    core::AsterixStreamReader reader{bytes};
+    core::BufferReader reader{bytes};
     cat048::Cat048Record record;
     auto &descriptor = record.target_report_descriptor;
     descriptor.type = cat048::TargetReportType::SingleSsrDetection;
@@ -130,7 +130,7 @@ TEST(Cat048DataItemDecodersTest, LeavesI048020DescriptorUnchangedWhenInputIsTrun
 
 TEST(Cat048DataItemDecodersTest, PreservesUnknownAcasVersionCode) {
     const std::array bytes{std::byte{0xFF}, std::byte{0xFF}, std::byte{0xB5}, std::byte{0x98}};
-    core::AsterixStreamReader reader{bytes};
+    core::BufferReader reader{bytes};
     cat048::Cat048Record record;
 
     ASSERT_TRUE(decodeI048_020(reader, record));
@@ -160,7 +160,7 @@ TEST(Cat048DataItemEncodersTest, RoundTripsPopulatedDescriptor) {
                                std::byte{0x97}, std::byte{0xBD}, std::byte{0xE0}};
     ASSERT_EQ(output, expected);
 
-    core::AsterixStreamReader reader{std::span{output}.subspan(1)};
+    core::BufferReader reader{std::span{output}.subspan(1)};
     cat048::Cat048Record decoded;
     ASSERT_TRUE(decodeI048_020(reader, decoded));
     const auto &result = decoded.target_report_descriptor;
@@ -241,7 +241,7 @@ TEST(Cat048DataItemEncodersTest, RoundTripsFxForEveryPossibleFinalExtension) {
         expected.back() = std::byte{0x00};
         ASSERT_EQ(output, expected) << "last extension: " << last_extension;
 
-        core::AsterixStreamReader reader{output};
+        core::BufferReader reader{output};
         cat048::Cat048Record decoded;
         ASSERT_TRUE(decodeI048_020(reader, decoded)) << "last extension: " << last_extension;
         const auto &result = decoded.target_report_descriptor;
@@ -290,7 +290,7 @@ TEST(Cat048DataItemEncodersTest, RoundTripsEachField) {
         for (const auto value : field_values[octet]) {
             std::vector<std::byte> encoded(octet + 1, std::byte{0x01});
             encoded.back() = static_cast<std::byte>(value);
-            core::AsterixStreamReader reader{encoded};
+            core::BufferReader reader{encoded};
             cat048::Cat048Record decoded;
             ASSERT_TRUE(decodeI048_020(reader, decoded));
 
@@ -309,7 +309,7 @@ TEST(Cat048DataItemEncodersTest, PreservesUnknownAcasVersionCode) {
     const std::vector expected{std::byte{0x01}, std::byte{0x01}, std::byte{0x01}, std::byte{0xF8}};
     ASSERT_EQ(output, expected);
 
-    core::AsterixStreamReader reader{output};
+    core::BufferReader reader{output};
     cat048::Cat048Record decoded;
     ASSERT_TRUE(decodeI048_020(reader, decoded));
     ASSERT_TRUE(decoded.target_report_descriptor.extension_3);

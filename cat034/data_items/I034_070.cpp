@@ -2,7 +2,7 @@
 
 #include "cat034/Cat034Record.h"
 #include "cat034/Types.h"
-#include "core/AsterixStreamReader.h"
+#include "core/BufferReader.h"
 #include "core/Utils.h"
 
 #include <algorithm>
@@ -24,7 +24,7 @@ constexpr std::uint16_t kTypeMask = 0xF800;
 constexpr std::uint16_t kCounterMask = 0x07FF;
 } // namespace
 
-bool decodeI034_070(core::AsterixStreamReader &reader, cat034::Cat034Record &record) {
+bool decodeI034_070(core::BufferReader &reader, cat034::Cat034Record &record) {
     try {
         const auto rep_count = static_cast<std::uint8_t>(reader.readUnsignedBE(kRepDataSize));
         std::vector<cat034::MessageCountValue> message_count_values;

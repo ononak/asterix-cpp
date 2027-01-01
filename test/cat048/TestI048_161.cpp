@@ -2,7 +2,7 @@
 
 #include "cat048/Cat048Record.h"
 #include "cat048/Types.h"
-#include "core/AsterixStreamReader.h"
+#include "core/BufferReader.h"
 
 #include <gtest/gtest.h>
 
@@ -31,7 +31,7 @@ TEST(I048161Test, EncodesAndRoundTripsTrackNumbers) {
         encodeI048_161(original, output);
         EXPECT_EQ(output, test_case.bytes);
 
-        core::AsterixStreamReader reader{test_case.bytes};
+        core::BufferReader reader{test_case.bytes};
         cat048::Cat048Record record;
         ASSERT_TRUE(decodeI048_161(reader, record));
         ASSERT_TRUE(record.track_number);
@@ -46,7 +46,7 @@ TEST(I048161Test, EncodesAndRoundTripsTrackNumbers) {
 
 TEST(I048161Test, ReturnsFalseAndLeavesRecordUnchangedWhenInputIsTruncated) {
     const std::array bytes{std::byte{0x0A}};
-    core::AsterixStreamReader reader{bytes};
+    core::BufferReader reader{bytes};
     cat048::Cat048Record record;
     record.track_number = cat048::TrackNumber{42};
 

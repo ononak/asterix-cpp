@@ -56,3 +56,7 @@
 - I063/030 — Time of Message, FRN 3, 3 bytes
 - I063/050 — Sensor Identifier (SAC/SIC), FRN 4, 2 bytes
 - I063/060 — Sensor Configuration and Status, FRN 5, variable length
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).

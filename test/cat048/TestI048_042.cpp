@@ -2,7 +2,7 @@
 
 #include "cat048/Cat048Record.h"
 #include "cat048/Types.h"
-#include "core/AsterixStreamReader.h"
+#include "core/BufferReader.h"
 
 #include <gtest/gtest.h>
 
@@ -22,7 +22,7 @@ TEST(I048042Test, EncodesAndRoundTripsSignedCoordinates) {
                                std::byte{0x80}};
     ASSERT_EQ(output, expected);
 
-    core::AsterixStreamReader reader{std::span{output}.subspan(1)};
+    core::BufferReader reader{std::span{output}.subspan(1)};
     cat048::Cat048Record record;
     ASSERT_TRUE(decodeI048_042(reader, record));
     ASSERT_TRUE(record.calculated_position_in_cartesian_coordinates);
