@@ -1,6 +1,6 @@
 #include "cat048/data_items/Cat048DataItems.h"
 
-#include "cat048/Cat048Record.h"
+#include "cat048/Cat048TargetReport.h"
 #include "cat048/Types.h"
 #include "core/BufferReader.h"
 
@@ -32,7 +32,7 @@ TEST(I048161Test, EncodesAndRoundTripsTrackNumbers) {
         EXPECT_EQ(output, test_case.bytes);
 
         core::BufferReader reader{test_case.bytes};
-        cat048::Cat048Record record;
+        cat048::Cat048TargetReport record;
         ASSERT_TRUE(readI048_161(reader, record));
         ASSERT_TRUE(record.track_number);
         EXPECT_EQ(*record.track_number, original);
@@ -47,7 +47,7 @@ TEST(I048161Test, EncodesAndRoundTripsTrackNumbers) {
 TEST(I048161Test, ReturnsFalseAndLeavesRecordUnchangedWhenInputIsTruncated) {
     const std::array bytes{std::byte{0x0A}};
     core::BufferReader reader{bytes};
-    cat048::Cat048Record record;
+    cat048::Cat048TargetReport record;
     record.track_number = cat048::TrackNumber{42};
 
     EXPECT_FALSE(readI048_161(reader, record));

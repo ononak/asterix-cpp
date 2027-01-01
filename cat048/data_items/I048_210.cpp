@@ -1,9 +1,9 @@
 #include "cat048/data_items/Cat048DataItems.h"
 
-#include "cat048/Cat048Record.h"
+#include "cat048/Cat048TargetReport.h"
 #include "cat048/Types.h"
 #include "core/BufferReader.h"
-#include "core/Units.h"
+#include "utils/Units.h"
 
 #include <cstddef>
 #include <iostream>
@@ -14,12 +14,12 @@ namespace asterix::data_items {
 
 namespace {
 constexpr std::size_t kFieldSize = 1;
-constexpr double kMetersPerPositionLsb = core::kMetersPerNauticalMile / 128.0;
-constexpr double kMetersPerSecondPerSpeedLsb = core::kMetersPerNauticalMile / (1U << 14);
-constexpr double kDegreesPerHeadingLsb = core::kDegreesPerFullTurn / (1U << 12);
+constexpr double kMetersPerPositionLsb = utils::kMetersPerNauticalMile / 128.0;
+constexpr double kMetersPerSecondPerSpeedLsb = utils::kMetersPerNauticalMile / (1U << 14);
+constexpr double kDegreesPerHeadingLsb = utils::kDegreesPerFullTurn / (1U << 12);
 } // namespace
 
-bool readI048_210(core::BufferReader &reader, cat048::Cat048Record &record) {
+bool readI048_210(core::BufferReader &reader, cat048::Cat048TargetReport &record) {
     try {
         auto x_raw = reader.readUnsignedBE(kFieldSize);
         auto y_raw = reader.readUnsignedBE(kFieldSize);

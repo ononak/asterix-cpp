@@ -1,6 +1,6 @@
 #include "cat048/data_items/Cat048DataItems.h"
 
-#include "cat048/Cat048Record.h"
+#include "cat048/Cat048TargetReport.h"
 #include "cat048/Types.h"
 #include "core/BufferReader.h"
 
@@ -28,7 +28,7 @@ TEST(I048170Test, EncodesAndRoundTripsBaseStatus) {
     EXPECT_EQ(output, expected);
 
     core::BufferReader reader{expected};
-    cat048::Cat048Record record;
+    cat048::Cat048TargetReport record;
     record.track_status.emplace().extension.emplace();
     ASSERT_TRUE(readI048_170(reader, record));
     ASSERT_TRUE(record.track_status);
@@ -67,7 +67,7 @@ TEST(I048170Test, EncodesAndRoundTripsExtendedStatus) {
     EXPECT_EQ(output, expected);
 
     core::BufferReader reader{expected};
-    cat048::Cat048Record record;
+    cat048::Cat048TargetReport record;
     ASSERT_TRUE(readI048_170(reader, record));
     ASSERT_TRUE(record.track_status);
     EXPECT_TRUE(record.track_status->tentative);
@@ -90,7 +90,7 @@ TEST(I048170Test, EncodesAndRoundTripsExtendedStatus) {
 TEST(I048170Test, RejectsTruncatedExtensionWithoutChangingRecord) {
     const std::array bytes{std::byte{0xDD}};
     core::BufferReader reader{bytes};
-    cat048::Cat048Record record;
+    cat048::Cat048TargetReport record;
     record.track_status.emplace().sensor = cat048::TrackSensor::Psr;
 
     EXPECT_FALSE(readI048_170(reader, record));

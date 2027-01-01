@@ -1,6 +1,6 @@
 #include "cat034/data_items/Cat034DataItems.h"
 
-#include "cat034/Cat034Record.h"
+#include "cat034/Cat034ServiceMessageRecord.h"
 #include "cat_common/Types.h"
 #include "core/BufferReader.h"
 
@@ -33,7 +33,7 @@ TEST(I034030Test, EncodesAndRoundTripsTimeOfDay) {
         ASSERT_EQ(output, expected);
 
         core::BufferReader reader{std::span{output}.subspan(1)};
-        cat034::Cat034Record record;
+        cat034::Cat034ServiceMessageRecord record;
         ASSERT_TRUE(readI034_030(reader, record));
         ASSERT_TRUE(record.time_of_day);
         EXPECT_DOUBLE_EQ(record.time_of_day->seconds_since_midnight,
@@ -47,7 +47,7 @@ TEST(I034030Test, ReturnsFalseAndPreservesRecordForTruncatedInput) {
     for (std::size_t length = 0; length <= bytes.size(); ++length) {
         SCOPED_TRACE(length);
         core::BufferReader reader{std::span{bytes}.first(length)};
-        cat034::Cat034Record record;
+        cat034::Cat034ServiceMessageRecord record;
         record.time_of_day = cat_common::TimeOfDay{42.0};
 
         EXPECT_FALSE(readI034_030(reader, record));

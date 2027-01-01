@@ -1,6 +1,6 @@
 #include "cat034/data_items/Cat034DataItems.h"
 
-#include "cat034/Cat034Record.h"
+#include "cat034/Cat034ServiceMessageRecord.h"
 #include "cat034/Types.h"
 #include "core/BufferReader.h"
 
@@ -18,7 +18,7 @@ TEST(I034050Test, DecodesAndRoundTripsAllSubfields) {
     const std::array bytes{std::byte{0x9C}, std::byte{0xAA}, std::byte{0xD8},
                            std::byte{0x30}, std::byte{0xCD}, std::byte{0x80}};
     core::BufferReader reader{bytes};
-    cat034::Cat034Record record;
+    cat034::Cat034ServiceMessageRecord record;
 
     ASSERT_TRUE(readI034_050(reader, record));
     ASSERT_TRUE(record.system_configuration_and_status);
@@ -103,7 +103,7 @@ TEST(I034050Test, EncodesAndDecodesSubfieldPresenceCombinations) {
         ASSERT_EQ(output, expected);
 
         core::BufferReader reader{output};
-        cat034::Cat034Record record;
+        cat034::Cat034ServiceMessageRecord record;
         record.system_configuration_and_status.emplace();
         record.system_configuration_and_status->com.emplace();
         record.system_configuration_and_status->psr.emplace();
@@ -159,7 +159,7 @@ TEST(I034050Test, EncodesAndDecodesChannelSelections) {
         ASSERT_EQ(output, expected);
 
         core::BufferReader reader{output};
-        cat034::Cat034Record record;
+        cat034::Cat034ServiceMessageRecord record;
         ASSERT_TRUE(readI034_050(reader, record));
         ASSERT_TRUE(record.system_configuration_and_status);
         ASSERT_TRUE(record.system_configuration_and_status->psr);
@@ -177,7 +177,7 @@ TEST(I034050Test, ReturnsFalseForTruncatedInput) {
     for (std::size_t length = 0; length < bytes.size(); ++length) {
         SCOPED_TRACE(length);
         core::BufferReader reader{std::span{bytes}.first(length)};
-        cat034::Cat034Record record;
+        cat034::Cat034ServiceMessageRecord record;
         EXPECT_FALSE(readI034_050(reader, record));
     }
 }

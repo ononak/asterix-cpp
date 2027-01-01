@@ -1,10 +1,10 @@
 #include "cat034/data_items/Cat034DataItems.h"
 
-#include "cat034/Cat034Record.h"
+#include "cat034/Cat034ServiceMessageRecord.h"
 #include "cat034/Types.h"
 #include "core/BufferReader.h"
-#include "core/Units.h"
 #include "core/Utils.h"
+#include "utils/Units.h"
 
 #include <algorithm>
 #include <cmath>
@@ -21,11 +21,11 @@ namespace asterix::data_items {
 namespace {
 constexpr std::uint8_t kHeightDataSize = 2;
 constexpr std::uint8_t kPositionDataSize = 3;
-constexpr double kDegreeScale = core::kDegreesPerFullTurn / (1 << 24);
+constexpr double kDegreeScale = utils::kDegreesPerFullTurn / (1 << 24);
 
 } // namespace
 
-bool readI034_120(core::BufferReader &reader, cat034::Cat034Record &record) {
+bool readI034_120(core::BufferReader &reader, cat034::Cat034ServiceMessageRecord &record) {
 
     try {
         record.data_source_position = cat034::DataSourcePosition{};

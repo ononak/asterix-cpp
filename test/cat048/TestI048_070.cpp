@@ -1,6 +1,6 @@
 #include "cat048/data_items/Cat048DataItems.h"
 
-#include "cat048/Cat048Record.h"
+#include "cat048/Cat048TargetReport.h"
 #include "cat048/Types.h"
 #include "core/BufferReader.h"
 
@@ -20,7 +20,7 @@ TEST(I048070Test, RoundTripsMode3ACode) {
     EXPECT_EQ(output, expected);
 
     core::BufferReader reader{output};
-    cat048::Cat048Record decoded;
+    cat048::Cat048TargetReport decoded;
     ASSERT_TRUE(readI048_070(reader, decoded));
     ASSERT_TRUE(decoded.mode_3a_code);
     EXPECT_EQ(decoded.mode_3a_code->code, original.code);

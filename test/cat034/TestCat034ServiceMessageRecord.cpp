@@ -1,11 +1,11 @@
-#include "cat034/Cat034Record.h"
+#include "cat034/Cat034ServiceMessageRecord.h"
 
 #include <gtest/gtest.h>
 
 namespace asterix::cat034 {
 
-TEST(Cat034RecordTest, InitializesCategoryAndItemDefaults) {
-    const Cat034Record record;
+TEST(Cat034ServiceMessageRecordTest, InitializesCategoryAndItemDefaults) {
+    const Cat034ServiceMessageRecord record;
 
     EXPECT_EQ(record.category, core::AsterixMessageCategory::Cat034);
     EXPECT_EQ(record.message_type, MessageType::NorthMarker);

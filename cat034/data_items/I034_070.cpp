@@ -1,6 +1,6 @@
 #include "cat034/data_items/Cat034DataItems.h"
 
-#include "cat034/Cat034Record.h"
+#include "cat034/Cat034ServiceMessageRecord.h"
 #include "cat034/Types.h"
 #include "core/BufferReader.h"
 #include "core/Utils.h"
@@ -24,7 +24,7 @@ constexpr std::uint16_t kTypeMask = 0xF800;
 constexpr std::uint16_t kCounterMask = 0x07FF;
 } // namespace
 
-bool readI034_070(core::BufferReader &reader, cat034::Cat034Record &record) {
+bool readI034_070(core::BufferReader &reader, cat034::Cat034ServiceMessageRecord &record) {
     try {
         const auto rep_count = static_cast<std::uint8_t>(reader.readUnsignedBE(kRepDataSize));
         std::vector<cat034::MessageCountValue> message_count_values;

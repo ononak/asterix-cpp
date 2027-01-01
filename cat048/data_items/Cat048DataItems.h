@@ -18,7 +18,7 @@ struct TimeOfDay;
 namespace asterix::cat048 {
 struct CalculatedPositionInCartesianCoordinates;
 struct CalculatedTrackVelocityInPolarCoordinates;
-struct Cat048Record;
+struct Cat048TargetReport;
 struct FlightLevel;
 struct MeasuredPositionInPolarCoordinates;
 struct Mode2Code;
@@ -30,21 +30,21 @@ struct TrackStatus;
 
 namespace asterix::data_items {
 
-[[nodiscard]] bool readI048_010(core::BufferReader &reader, cat048::Cat048Record &record);
-[[nodiscard]] bool readI048_020(core::BufferReader &reader, cat048::Cat048Record &record);
-[[nodiscard]] bool readI048_030(core::BufferReader &reader, cat048::Cat048Record &record);
-[[nodiscard]] bool readI048_040(core::BufferReader &reader, cat048::Cat048Record &record);
-[[nodiscard]] bool readI048_042(core::BufferReader &reader, cat048::Cat048Record &record);
-[[nodiscard]] bool readI048_050(core::BufferReader &reader, cat048::Cat048Record &record);
-[[nodiscard]] bool readI048_070(core::BufferReader &reader, cat048::Cat048Record &record);
-[[nodiscard]] bool readI048_090(core::BufferReader &reader, cat048::Cat048Record &record);
-[[nodiscard]] bool readI048_140(core::BufferReader &reader, cat048::Cat048Record &record);
-[[nodiscard]] bool readI048_161(core::BufferReader &reader, cat048::Cat048Record &record);
-[[nodiscard]] bool readI048_170(core::BufferReader &reader, cat048::Cat048Record &record);
-[[nodiscard]] bool readI048_200(core::BufferReader &reader, cat048::Cat048Record &record);
-[[nodiscard]] bool readI048_210(core::BufferReader &reader, cat048::Cat048Record &record);
-[[nodiscard]] bool readI048_220(core::BufferReader &reader, cat048::Cat048Record &record);
-[[nodiscard]] bool readI048_240(core::BufferReader &reader, cat048::Cat048Record &record);
+[[nodiscard]] bool readI048_010(core::BufferReader &reader, cat048::Cat048TargetReport &record);
+[[nodiscard]] bool readI048_020(core::BufferReader &reader, cat048::Cat048TargetReport &record);
+[[nodiscard]] bool readI048_030(core::BufferReader &reader, cat048::Cat048TargetReport &record);
+[[nodiscard]] bool readI048_040(core::BufferReader &reader, cat048::Cat048TargetReport &record);
+[[nodiscard]] bool readI048_042(core::BufferReader &reader, cat048::Cat048TargetReport &record);
+[[nodiscard]] bool readI048_050(core::BufferReader &reader, cat048::Cat048TargetReport &record);
+[[nodiscard]] bool readI048_070(core::BufferReader &reader, cat048::Cat048TargetReport &record);
+[[nodiscard]] bool readI048_090(core::BufferReader &reader, cat048::Cat048TargetReport &record);
+[[nodiscard]] bool readI048_140(core::BufferReader &reader, cat048::Cat048TargetReport &record);
+[[nodiscard]] bool readI048_161(core::BufferReader &reader, cat048::Cat048TargetReport &record);
+[[nodiscard]] bool readI048_170(core::BufferReader &reader, cat048::Cat048TargetReport &record);
+[[nodiscard]] bool readI048_200(core::BufferReader &reader, cat048::Cat048TargetReport &record);
+[[nodiscard]] bool readI048_210(core::BufferReader &reader, cat048::Cat048TargetReport &record);
+[[nodiscard]] bool readI048_220(core::BufferReader &reader, cat048::Cat048TargetReport &record);
+[[nodiscard]] bool readI048_240(core::BufferReader &reader, cat048::Cat048TargetReport &record);
 
 void writeI048_010(const cat_common::Dsi &dsi, std::vector<std::byte> &output);
 void writeI048_020(const cat048::TargetReportDescriptor &trd, std::vector<std::byte> &output);

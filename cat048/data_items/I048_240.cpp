@@ -1,6 +1,6 @@
 #include "cat048/data_items/Cat048DataItems.h"
 
-#include "cat048/Cat048Record.h"
+#include "cat048/Cat048TargetReport.h"
 #include "cat048/Types.h"
 #include "core/BufferReader.h"
 #include "core/WireFormat.h"
@@ -22,7 +22,7 @@ constexpr std::size_t kCharacterBits = 6;
 constexpr std::uint64_t kCharacterMask = 0x3F;
 } // namespace
 
-bool readI048_240(core::BufferReader &reader, cat048::Cat048Record &record) {
+bool readI048_240(core::BufferReader &reader, cat048::Cat048TargetReport &record) {
     try {
         const auto bytes = reader.readBytes(kIdentificationDataSize);
         std::uint64_t packed = 0;

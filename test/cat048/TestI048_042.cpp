@@ -1,6 +1,6 @@
 #include "cat048/data_items/Cat048DataItems.h"
 
-#include "cat048/Cat048Record.h"
+#include "cat048/Cat048TargetReport.h"
 #include "cat048/Types.h"
 #include "core/BufferReader.h"
 
@@ -23,7 +23,7 @@ TEST(I048042Test, EncodesAndRoundTripsSignedCoordinates) {
     ASSERT_EQ(output, expected);
 
     core::BufferReader reader{std::span{output}.subspan(1)};
-    cat048::Cat048Record record;
+    cat048::Cat048TargetReport record;
     ASSERT_TRUE(readI048_042(reader, record));
     ASSERT_TRUE(record.calculated_position_in_cartesian_coordinates);
     EXPECT_DOUBLE_EQ(record.calculated_position_in_cartesian_coordinates->x_m, original.x_m);

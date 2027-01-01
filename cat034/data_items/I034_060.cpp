@@ -1,6 +1,6 @@
 #include "cat034/data_items/Cat034DataItems.h"
 
-#include "cat034/Cat034Record.h"
+#include "cat034/Cat034ServiceMessageRecord.h"
 #include "cat034/Types.h"
 #include "core/BufferReader.h"
 #include "core/Utils.h"
@@ -123,7 +123,7 @@ constexpr core::DataItemGetter<cat034::ModeSSystemProcessingMode, std::uint8_t>
 
 } // namespace
 
-bool readI034_060(core::BufferReader &reader, cat034::Cat034Record &record) {
+bool readI034_060(core::BufferReader &reader, cat034::Cat034ServiceMessageRecord &record) {
     try {
         record.system_processing_mode.emplace();
         const auto raw_primary_subfield = reader.readUnsignedBE(kPrimaryFieldSize);

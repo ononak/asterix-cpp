@@ -1,6 +1,6 @@
 #include "cat034/data_items/Cat034DataItems.h"
 
-#include "cat034/Cat034Record.h"
+#include "cat034/Cat034ServiceMessageRecord.h"
 #include "cat034/Types.h"
 #include "core/BufferReader.h"
 
@@ -32,7 +32,7 @@ TEST(I034020Test, EncodesAndRoundTripsSectorNumbers) {
         ASSERT_EQ(output, (std::vector{std::byte{0xAA}, test_case.byte}));
 
         core::BufferReader reader{std::span{output}.subspan(1)};
-        cat034::Cat034Record record;
+        cat034::Cat034ServiceMessageRecord record;
         ASSERT_TRUE(readI034_020(reader, record));
         ASSERT_TRUE(record.sector_number.has_value());
         EXPECT_DOUBLE_EQ(*record.sector_number, test_case.azimuth_degrees);
@@ -43,7 +43,7 @@ TEST(I034020Test, EncodesAndRoundTripsSectorNumbers) {
 TEST(I034020Test, ReturnsFalseForTruncatedInput) {
     const std::array<std::byte, 0> bytes{};
     core::BufferReader reader{bytes};
-    cat034::Cat034Record record;
+    cat034::Cat034ServiceMessageRecord record;
     record.sector_number = cat034::SectorNumber{90.0};
 
     EXPECT_FALSE(readI034_020(reader, record));

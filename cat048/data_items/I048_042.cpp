@@ -1,10 +1,10 @@
 #include "cat048/data_items/Cat048DataItems.h"
 
-#include "cat048/Cat048Record.h"
+#include "cat048/Cat048TargetReport.h"
 #include "cat048/Types.h"
 #include "core/BufferReader.h"
-#include "core/Units.h"
 #include "core/Utils.h"
+#include "utils/Units.h"
 
 #include <algorithm>
 #include <cmath>
@@ -18,11 +18,11 @@
 namespace asterix::data_items {
 
 namespace {
-constexpr double kI048042MeterPerLsb = core::kMetersPerNauticalMile / 128;
+constexpr double kI048042MeterPerLsb = utils::kMetersPerNauticalMile / 128;
 constexpr std::uint8_t kOctetsPerDataItem = 2;
 } // namespace
 
-bool readI048_042(core::BufferReader &reader, cat048::Cat048Record &record) {
+bool readI048_042(core::BufferReader &reader, cat048::Cat048TargetReport &record) {
     try {
         auto x_raw = reader.readSignedBE(kOctetsPerDataItem);
         auto y_raw = reader.readSignedBE(kOctetsPerDataItem);

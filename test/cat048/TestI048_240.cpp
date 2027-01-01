@@ -1,6 +1,6 @@
 #include "cat048/data_items/Cat048DataItems.h"
 
-#include "cat048/Cat048Record.h"
+#include "cat048/Cat048TargetReport.h"
 #include "cat048/Types.h"
 #include "core/BufferReader.h"
 
@@ -23,7 +23,7 @@ TEST(I048240Test, EncodesAndRoundTripsKnownIdentification) {
     EXPECT_EQ(output, expected);
 
     core::BufferReader reader{expected};
-    cat048::Cat048Record record;
+    cat048::Cat048TargetReport record;
     ASSERT_TRUE(readI048_240(reader, record));
     ASSERT_TRUE(record.aircraft_identification);
     EXPECT_EQ(*record.aircraft_identification, original);
@@ -40,14 +40,14 @@ TEST(I048240Test, ReturnsFalseForTruncatedOrUnsupportedInput) {
     for (std::size_t length = 0; length < bytes.size(); ++length) {
         SCOPED_TRACE(length);
         core::BufferReader reader{std::span{bytes}.first(length)};
-        cat048::Cat048Record record;
+        cat048::Cat048TargetReport record;
         EXPECT_FALSE(readI048_240(reader, record));
     }
 
     const std::array unsupported{std::byte{0x00}, std::byte{0x00}, std::byte{0x00},
                                  std::byte{0x00}, std::byte{0x00}, std::byte{0x00}};
     core::BufferReader reader{unsupported};
-    cat048::Cat048Record record;
+    cat048::Cat048TargetReport record;
     EXPECT_FALSE(readI048_240(reader, record));
 }
 

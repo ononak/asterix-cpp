@@ -1,6 +1,6 @@
 #include "cat034/data_items/Cat034DataItems.h"
 
-#include "cat034/Cat034Record.h"
+#include "cat034/Cat034ServiceMessageRecord.h"
 #include "core/BufferReader.h"
 
 #include <cstddef>
@@ -14,7 +14,8 @@ namespace {
 constexpr std::size_t kMessageTypeSize = 1;
 } // unnamed namespace
 
-[[nodiscard]] bool readI034_000(core::BufferReader &reader, cat034::Cat034Record &record) {
+[[nodiscard]] bool readI034_000(core::BufferReader &reader,
+                                cat034::Cat034ServiceMessageRecord &record) {
     try {
         record.message_type =
             static_cast<cat034::MessageType>(reader.readUnsignedBE(kMessageTypeSize));

@@ -1,6 +1,6 @@
 #include "cat034/data_items/Cat034DataItems.h"
 
-#include "cat034/Cat034Record.h"
+#include "cat034/Cat034ServiceMessageRecord.h"
 #include "cat034/Types.h"
 #include "core/BufferReader.h"
 
@@ -18,7 +18,7 @@ TEST(I034060Test, DecodesAndRoundTripsAllSubfields) {
     const std::array bytes{std::byte{0x9C}, std::byte{0x5C}, std::byte{0xBC}, std::byte{0x40},
                            std::byte{0xF0}};
     core::BufferReader reader{bytes};
-    cat034::Cat034Record record;
+    cat034::Cat034ServiceMessageRecord record;
 
     ASSERT_TRUE(readI034_060(reader, record));
     ASSERT_TRUE(record.system_processing_mode);
@@ -78,7 +78,7 @@ TEST(I034060Test, EncodesAndDecodesSubfieldPresenceCombinations) {
         ASSERT_EQ(output, expected);
 
         core::BufferReader reader{output};
-        cat034::Cat034Record record;
+        cat034::Cat034ServiceMessageRecord record;
         record.system_processing_mode.emplace();
         record.system_processing_mode->com.emplace();
         record.system_processing_mode->psr.emplace();
@@ -115,7 +115,7 @@ TEST(I034060Test, EncodesAndDecodesStcMaps) {
         ASSERT_EQ(output, (std::vector{std::byte{0x10}, test_case.byte}));
 
         core::BufferReader reader{output};
-        cat034::Cat034Record record;
+        cat034::Cat034ServiceMessageRecord record;
         ASSERT_TRUE(readI034_060(reader, record));
         ASSERT_TRUE(record.system_processing_mode);
         ASSERT_TRUE(record.system_processing_mode->psr);
@@ -129,7 +129,7 @@ TEST(I034060Test, ReturnsFalseForTruncatedInput) {
     for (std::size_t length = 0; length < bytes.size(); ++length) {
         SCOPED_TRACE(length);
         core::BufferReader reader{std::span{bytes}.first(length)};
-        cat034::Cat034Record record;
+        cat034::Cat034ServiceMessageRecord record;
         EXPECT_FALSE(readI034_060(reader, record));
     }
 }

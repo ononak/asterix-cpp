@@ -1,6 +1,6 @@
 #include "cat034/data_items/Cat034DataItems.h"
 
-#include "cat034/Cat034Record.h"
+#include "cat034/Cat034ServiceMessageRecord.h"
 #include "cat034/Types.h"
 #include "core/BufferReader.h"
 
@@ -29,7 +29,7 @@ TEST(I034070Test, EncodesAndRoundTripsMessageCountValues) {
     EXPECT_EQ(output, expected);
 
     core::BufferReader reader{output};
-    cat034::Cat034Record record;
+    cat034::Cat034ServiceMessageRecord record;
     ASSERT_TRUE(readI034_070(reader, record));
     ASSERT_TRUE(record.message_count_values);
     ASSERT_EQ(record.message_count_values->size(), values.size());
@@ -47,13 +47,13 @@ TEST(I034070Test, RejectsUnsupportedAndTruncatedInput) {
         std::byte{0x00},
     };
     core::BufferReader unsupported_reader{unsupported};
-    cat034::Cat034Record unsupported_record;
+    cat034::Cat034ServiceMessageRecord unsupported_record;
     EXPECT_FALSE(readI034_070(unsupported_reader, unsupported_record));
     EXPECT_FALSE(unsupported_record.message_count_values);
 
     for (std::size_t length = 0; length < 3; ++length) {
         core::BufferReader reader{std::span{unsupported}.first(length)};
-        cat034::Cat034Record record;
+        cat034::Cat034ServiceMessageRecord record;
         EXPECT_FALSE(readI034_070(reader, record));
         EXPECT_FALSE(record.message_count_values);
     }

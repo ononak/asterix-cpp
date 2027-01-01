@@ -1,6 +1,6 @@
 #include "cat034/data_items/Cat034DataItems.h"
 
-#include "cat034/Cat034Record.h"
+#include "cat034/Cat034ServiceMessageRecord.h"
 #include "cat_common/Types.h"
 #include "core/BufferReader.h"
 
@@ -16,7 +16,7 @@ namespace asterix::data_items {
 TEST(I034010Test, DecodesDataSourceIdentifier) {
     const std::array bytes{std::byte{0x01}, std::byte{0x02}};
     core::BufferReader reader{bytes};
-    cat034::Cat034Record record;
+    cat034::Cat034ServiceMessageRecord record;
 
     ASSERT_TRUE(readI034_010(reader, record));
     EXPECT_EQ(record.dsi.sac, 1);
@@ -27,7 +27,7 @@ TEST(I034010Test, DecodesDataSourceIdentifier) {
 TEST(I034010Test, ReturnsFalseForTruncatedInput) {
     const std::array bytes{std::byte{0x01}};
     core::BufferReader reader{bytes};
-    cat034::Cat034Record record;
+    cat034::Cat034ServiceMessageRecord record;
 
     EXPECT_FALSE(readI034_010(reader, record));
 }
@@ -39,7 +39,7 @@ TEST(I034010Test, EncodesAndRoundTripsDataSourceIdentifier) {
     ASSERT_EQ(output, (std::vector{std::byte{0xAA}, std::byte{0x12}, std::byte{0xE4}}));
 
     core::BufferReader reader{std::span{output}.subspan(1)};
-    cat034::Cat034Record record;
+    cat034::Cat034ServiceMessageRecord record;
     ASSERT_TRUE(readI034_010(reader, record));
     EXPECT_EQ(record.dsi.sac, dsi.sac);
     EXPECT_EQ(record.dsi.sic, dsi.sic);

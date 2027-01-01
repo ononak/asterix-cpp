@@ -1,6 +1,6 @@
 #include "cat048/data_items/Cat048DataItems.h"
 
-#include "cat048/Cat048Record.h"
+#include "cat048/Cat048TargetReport.h"
 #include "cat_common/data_items/TimeOfDay.h"
 #include "core/BufferReader.h"
 
@@ -11,7 +11,7 @@
 
 namespace asterix::data_items {
 
-bool readI048_140(core::BufferReader &reader, cat048::Cat048Record &record) {
+bool readI048_140(core::BufferReader &reader, cat048::Cat048TargetReport &record) {
     try {
         record.time_of_day = cat_common::data_items::readTimeOfDay(reader);
     } catch (const std::out_of_range &error) {

@@ -1,5 +1,5 @@
-#ifndef CAT034_CAT034RECORD_H
-#define CAT034_CAT034RECORD_H
+#ifndef CAT034_CAT034_SERVICE_MESSAGE_RECORD_H
+#define CAT034_CAT034_SERVICE_MESSAGE_RECORD_H
 
 #include "cat034/Types.h"
 #include "cat_common/Types.h"
@@ -11,8 +11,8 @@
 
 namespace asterix::cat034 {
 
-struct Cat034Record : public core::CategoryRecord {
-    Cat034Record() { category = core::AsterixMessageCategory::Cat034; }
+struct Cat034ServiceMessageRecord : public core::CategoryRecord {
+    Cat034ServiceMessageRecord() { category = core::AsterixMessageCategory::Cat034; }
 
     Dsi dsi;
     MessageType message_type = MessageType::NorthMarker;
@@ -28,4 +28,4 @@ struct Cat034Record : public core::CategoryRecord {
 
 } // namespace asterix::cat034
 
-#endif // CAT034_CAT034RECORD_H
+#endif // CAT034_CAT034_SERVICE_MESSAGE_RECORD_H

@@ -1,6 +1,6 @@
 #include "cat048/data_items/Cat048DataItems.h"
 
-#include "cat048/Cat048Record.h"
+#include "cat048/Cat048TargetReport.h"
 #include "cat048/Types.h"
 #include "core/BufferReader.h"
 
@@ -15,7 +15,7 @@ namespace asterix::data_items {
 TEST(I048040Test, DecodesKnownBytes) {
     const std::array bytes{std::byte{0x01}, std::byte{0x00}, std::byte{0x40}, std::byte{0x00}};
     core::BufferReader reader{bytes};
-    cat048::Cat048Record record;
+    cat048::Cat048TargetReport record;
 
     ASSERT_TRUE(readI048_040(reader, record));
     ASSERT_TRUE(record.measured_position_in_polar_coordinates);
@@ -27,7 +27,7 @@ TEST(I048040Test, DecodesKnownBytes) {
 TEST(I048040Test, LeavesRecordUnchangedWhenInputIsTruncated) {
     const std::array bytes{std::byte{0x01}, std::byte{0x00}, std::byte{0x40}};
     core::BufferReader reader{bytes};
-    cat048::Cat048Record record;
+    cat048::Cat048TargetReport record;
     record.measured_position_in_polar_coordinates =
         cat048::MeasuredPositionInPolarCoordinates{.rho_m = 100.0, .theta_degrees = 45.0};
 
@@ -69,7 +69,7 @@ TEST(I048040Test, RoundTripsPolarPosition) {
     writeI048_040(original, output);
 
     core::BufferReader reader{output};
-    cat048::Cat048Record decoded;
+    cat048::Cat048TargetReport decoded;
     ASSERT_TRUE(readI048_040(reader, decoded));
     ASSERT_TRUE(decoded.measured_position_in_polar_coordinates);
     EXPECT_DOUBLE_EQ(decoded.measured_position_in_polar_coordinates->rho_m, original.rho_m);

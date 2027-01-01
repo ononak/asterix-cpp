@@ -1,6 +1,6 @@
 #include "cat048/data_items/Cat048DataItems.h"
 
-#include "cat048/Cat048Record.h"
+#include "cat048/Cat048TargetReport.h"
 #include "cat048/Types.h"
 #include "core/BufferReader.h"
 #include "core/Utils.h"
@@ -367,7 +367,7 @@ cat048::TargetReportDescriptor decodeTargetReportDescriptor(core::BufferReader &
 
 } // namespace
 
-bool readI048_020(core::BufferReader &reader, cat048::Cat048Record &record) {
+bool readI048_020(core::BufferReader &reader, cat048::Cat048TargetReport &record) {
     try {
         const auto decoded_data = decodeTargetReportDescriptor(reader);
         record.target_report_descriptor = decoded_data;

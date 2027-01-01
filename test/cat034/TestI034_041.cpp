@@ -1,6 +1,6 @@
 #include "cat034/data_items/Cat034DataItems.h"
 
-#include "cat034/Cat034Record.h"
+#include "cat034/Cat034ServiceMessageRecord.h"
 #include "cat034/Types.h"
 #include "core/BufferReader.h"
 
@@ -33,7 +33,7 @@ TEST(I034041Test, EncodesAndRoundTripsAntennaRotationPeriods) {
         ASSERT_EQ(output, expected);
 
         core::BufferReader reader{std::span{output}.subspan(1)};
-        cat034::Cat034Record record;
+        cat034::Cat034ServiceMessageRecord record;
         ASSERT_TRUE(readI034_041(reader, record));
         ASSERT_TRUE(record.antenna_rotation_period);
         EXPECT_DOUBLE_EQ(*record.antenna_rotation_period, test_case.period_seconds);
@@ -46,7 +46,7 @@ TEST(I034041Test, ReturnsFalseAndPreservesRecordForTruncatedInput) {
     for (std::size_t length = 0; length <= bytes.size(); ++length) {
         SCOPED_TRACE(length);
         core::BufferReader reader{std::span{bytes}.first(length)};
-        cat034::Cat034Record record;
+        cat034::Cat034ServiceMessageRecord record;
         record.antenna_rotation_period = 4.0;
 
         EXPECT_FALSE(readI034_041(reader, record));

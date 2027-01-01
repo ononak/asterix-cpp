@@ -1,6 +1,6 @@
 #include "cat048/data_items/Cat048DataItems.h"
 
-#include "cat048/Cat048Record.h"
+#include "cat048/Cat048TargetReport.h"
 #include "cat048/Types.h"
 #include "core/BufferReader.h"
 
@@ -34,7 +34,7 @@ TEST(I048200Test, EncodesAndRoundTripsKnownVelocities) {
         EXPECT_EQ(output, test_case.bytes);
 
         core::BufferReader reader{test_case.bytes};
-        cat048::Cat048Record record;
+        cat048::Cat048TargetReport record;
         ASSERT_TRUE(readI048_200(reader, record));
         ASSERT_TRUE(record.calculated_track_velocity_in_polar_coordinates);
         const auto &decoded = *record.calculated_track_velocity_in_polar_coordinates;
@@ -64,7 +64,7 @@ TEST(I048200Test, ReturnsFalseForTruncatedInput) {
     for (std::size_t length = 0; length < bytes.size(); ++length) {
         SCOPED_TRACE(length);
         core::BufferReader reader{std::span{bytes}.first(length)};
-        cat048::Cat048Record record;
+        cat048::Cat048TargetReport record;
         EXPECT_FALSE(readI048_200(reader, record));
     }
 }

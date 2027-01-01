@@ -1,6 +1,6 @@
 #include "cat048/data_items/Cat048DataItems.h"
 
-#include "cat048/Cat048Record.h"
+#include "cat048/Cat048TargetReport.h"
 #include "cat048/Types.h"
 #include "core/BufferReader.h"
 #include "core/WireFormat.h"
@@ -16,7 +16,7 @@ namespace {
 constexpr std::size_t kFieldSize = 3;
 } // namespace
 
-bool readI048_220(core::BufferReader &reader, cat048::Cat048Record &record) {
+bool readI048_220(core::BufferReader &reader, cat048::Cat048TargetReport &record) {
     try {
         auto address = reader.readUnsignedBE(kFieldSize);
         record.aircraft_address = address;

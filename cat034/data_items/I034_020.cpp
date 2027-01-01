@@ -1,9 +1,9 @@
 #include "cat034/data_items/Cat034DataItems.h"
 
-#include "cat034/Cat034Record.h"
+#include "cat034/Cat034ServiceMessageRecord.h"
 #include "cat034/Types.h"
 #include "core/BufferReader.h"
-#include "core/Units.h"
+#include "utils/Units.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -15,10 +15,10 @@ namespace asterix::data_items {
 
 namespace {
 constexpr std::size_t kSectorNumberSize = 1;
-constexpr double kAzimuthDegreesScale = core::kDegreesPerFullTurn / 256.0;
+constexpr double kAzimuthDegreesScale = utils::kDegreesPerFullTurn / 256.0;
 } // unnamed namespace
 
-bool readI034_020(core::BufferReader &reader, cat034::Cat034Record &record) {
+bool readI034_020(core::BufferReader &reader, cat034::Cat034ServiceMessageRecord &record) {
     try {
         auto azimuth_degrees =
             static_cast<double>(reader.readUnsignedBE(kSectorNumberSize)) * kAzimuthDegreesScale;

@@ -1,10 +1,10 @@
 #include "cat034/data_items/Cat034DataItems.h"
 
-#include "cat034/Cat034Record.h"
+#include "cat034/Cat034ServiceMessageRecord.h"
 #include "cat034/Types.h"
 #include "core/BufferReader.h"
-#include "core/Units.h"
 #include "core/WireFormat.h"
+#include "utils/Units.h"
 
 #include <cmath>
 #include <cstddef>
@@ -17,8 +17,8 @@ namespace asterix::data_items {
 
 namespace {
 constexpr std::size_t kErrorDataSize = 2;
-constexpr double kRangeMeterPerLsb = core::kMetersPerNauticalMile / 128.0;
-constexpr double kAzimuthDegreesPerLsb = core::kDegreesPerFullTurn / 16384.0;
+constexpr double kRangeMeterPerLsb = utils::kMetersPerNauticalMile / 128.0;
+constexpr double kAzimuthDegreesPerLsb = utils::kDegreesPerFullTurn / 16384.0;
 
 std::int16_t decodeSignedOctet(std::uint16_t raw_value) {
     const auto value = static_cast<std::uint16_t>(raw_value & 0xFF);
@@ -27,7 +27,7 @@ std::int16_t decodeSignedOctet(std::uint16_t raw_value) {
 }
 } // namespace
 
-bool readI034_090(core::BufferReader &reader, cat034::Cat034Record &record) {
+bool readI034_090(core::BufferReader &reader, cat034::Cat034ServiceMessageRecord &record) {
     try {
         const auto raw_error = static_cast<std::uint16_t>(reader.readUnsignedBE(kErrorDataSize));
         const auto range_raw = decodeSignedOctet(raw_error >> core::kOctetBits);

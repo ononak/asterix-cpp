@@ -1,10 +1,10 @@
 #include "cat048/data_items/Cat048DataItems.h"
 
-#include "cat048/Cat048Record.h"
+#include "cat048/Cat048TargetReport.h"
 #include "cat048/Types.h"
 #include "core/BufferReader.h"
-#include "core/Units.h"
 #include "core/Utils.h"
+#include "utils/Units.h"
 
 #include <algorithm>
 #include <cmath>
@@ -18,12 +18,12 @@
 namespace asterix::data_items {
 
 namespace {
-constexpr double kI048040RhoMetersPerLsb = core::kMetersPerNauticalMile / 256.0;
-constexpr double kI048040ThetaDegreesPerLsb = core::kDegreesPerFullTurn / 65536.0;
+constexpr double kI048040RhoMetersPerLsb = utils::kMetersPerNauticalMile / 256.0;
+constexpr double kI048040ThetaDegreesPerLsb = utils::kDegreesPerFullTurn / 65536.0;
 constexpr std::uint8_t kOctetsPerDataItem = 2;
 } // namespace
 
-bool readI048_040(core::BufferReader &reader, cat048::Cat048Record &record) {
+bool readI048_040(core::BufferReader &reader, cat048::Cat048TargetReport &record) {
     try {
         const auto rho_raw = reader.readUnsignedBE(kOctetsPerDataItem);
         const auto theta_raw = reader.readUnsignedBE(kOctetsPerDataItem);

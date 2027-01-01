@@ -1,6 +1,6 @@
 #include "cat048/data_items/Cat048DataItems.h"
 
-#include "cat048/Cat048Record.h"
+#include "cat048/Cat048TargetReport.h"
 #include "cat048/Types.h"
 #include "core/BufferReader.h"
 #include "core/Utils.h"
@@ -111,7 +111,7 @@ constexpr core::DataItemGetter<cat048::TrackStatus, uint8_t> kI048170GetterExten
 
 } // namespace
 
-bool readI048_170(core::BufferReader &reader, cat048::Cat048Record &record) {
+bool readI048_170(core::BufferReader &reader, cat048::Cat048TargetReport &record) {
 
     try {
         auto raw = static_cast<uint8_t>(reader.readUnsignedBE(kTrackStatusDataSize));

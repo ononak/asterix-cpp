@@ -1,6 +1,6 @@
 #include "cat034/data_items/Cat034DataItems.h"
 
-#include "cat034/Cat034Record.h"
+#include "cat034/Cat034ServiceMessageRecord.h"
 #include "cat034/Types.h"
 #include "core/BufferReader.h"
 
@@ -36,7 +36,7 @@ TEST(I034000Test, EncodesAndRoundTripsMessageTypes) {
 
         const std::array bytes{test_case.byte};
         core::BufferReader reader{bytes};
-        cat034::Cat034Record record;
+        cat034::Cat034ServiceMessageRecord record;
         ASSERT_TRUE(readI034_000(reader, record));
         EXPECT_EQ(record.message_type, test_case.type);
         EXPECT_EQ(reader.remaining(), 0U);
@@ -50,7 +50,7 @@ TEST(I034000Test, EncodesAndRoundTripsMessageTypes) {
 TEST(I034000Test, ReturnsFalseForTruncatedInput) {
     const std::array<std::byte, 0> bytes{};
     core::BufferReader reader{bytes};
-    cat034::Cat034Record record;
+    cat034::Cat034ServiceMessageRecord record;
     record.message_type = cat034::MessageType::SectorCrossing;
 
     EXPECT_FALSE(readI034_000(reader, record));

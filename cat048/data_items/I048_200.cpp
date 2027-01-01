@@ -1,10 +1,10 @@
 #include "cat048/data_items/Cat048DataItems.h"
 
-#include "cat048/Cat048Record.h"
+#include "cat048/Cat048TargetReport.h"
 #include "cat048/Types.h"
 #include "core/BufferReader.h"
-#include "core/Units.h"
 #include "core/Utils.h"
+#include "utils/Units.h"
 
 #include <algorithm>
 #include <cstddef>
@@ -18,11 +18,11 @@ namespace asterix::data_items {
 
 namespace {
 constexpr std::size_t kFieldSize = 2;
-constexpr double kMetersPerSecondPerSpeedLsb = core::kMetersPerNauticalMile / (1U << 14);
-constexpr double kDegreesPerHeadingLsb = core::kDegreesPerFullTurn / (1U << 16);
+constexpr double kMetersPerSecondPerSpeedLsb = utils::kMetersPerNauticalMile / (1U << 14);
+constexpr double kDegreesPerHeadingLsb = utils::kDegreesPerFullTurn / (1U << 16);
 } // namespace
 
-bool readI048_200(core::BufferReader &reader, cat048::Cat048Record &record) {
+bool readI048_200(core::BufferReader &reader, cat048::Cat048TargetReport &record) {
 
     try {
         record.calculated_track_velocity_in_polar_coordinates.emplace();

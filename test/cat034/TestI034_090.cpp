@@ -1,6 +1,6 @@
 #include "cat034/data_items/Cat034DataItems.h"
 
-#include "cat034/Cat034Record.h"
+#include "cat034/Cat034ServiceMessageRecord.h"
 #include "cat034/Types.h"
 #include "core/BufferReader.h"
 
@@ -16,7 +16,7 @@ namespace asterix::data_items {
 TEST(I034090Test, DecodesKnownBytes) {
     const std::array bytes{std::byte{0x80}, std::byte{0x7F}};
     core::BufferReader reader{bytes};
-    cat034::Cat034Record record;
+    cat034::Cat034ServiceMessageRecord record;
 
     ASSERT_TRUE(readI034_090(reader, record));
     ASSERT_TRUE(record.collimation_error);
@@ -44,7 +44,7 @@ TEST(I034090Test, EncodesAndRoundTripsCollimationError) {
         EXPECT_EQ(output, expected);
 
         core::BufferReader reader{std::span{output}.subspan(1)};
-        cat034::Cat034Record record;
+        cat034::Cat034ServiceMessageRecord record;
         ASSERT_TRUE(readI034_090(reader, record));
         ASSERT_TRUE(record.collimation_error);
         EXPECT_NEAR(record.collimation_error->range_error_m, test_case.error.range_error_m,
@@ -59,7 +59,7 @@ TEST(I034090Test, RejectsTruncatedInputWithoutChangingRecord) {
     const std::array bytes{std::byte{0x12}, std::byte{0x34}};
     for (std::size_t length = 0; length < bytes.size(); ++length) {
         core::BufferReader reader{std::span{bytes}.first(length)};
-        cat034::Cat034Record record;
+        cat034::Cat034ServiceMessageRecord record;
         record.collimation_error =
             cat034::CollimationError{.range_error_m = 100.0, .azimuth_error_degrees = 1.0};
 

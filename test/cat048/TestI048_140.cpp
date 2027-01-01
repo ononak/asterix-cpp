@@ -1,6 +1,6 @@
 #include "cat048/data_items/Cat048DataItems.h"
 
-#include "cat048/Cat048Record.h"
+#include "cat048/Cat048TargetReport.h"
 #include "cat_common/Types.h"
 #include "core/BufferReader.h"
 
@@ -21,7 +21,7 @@ TEST(I048140Test, EncodesAndRoundTripsTimeOfDay) {
     EXPECT_EQ(output, expected);
 
     core::BufferReader reader{output};
-    cat048::Cat048Record decoded;
+    cat048::Cat048TargetReport decoded;
     ASSERT_TRUE(readI048_140(reader, decoded));
     ASSERT_TRUE(decoded.time_of_day);
     EXPECT_DOUBLE_EQ(decoded.time_of_day->seconds_since_midnight, original.seconds_since_midnight);
@@ -35,7 +35,7 @@ TEST(I048140Test, EncodesAndRoundTripsTimeOfDay) {
 TEST(I048140Test, ReturnsFalseAndLeavesRecordUnchangedWhenInputIsTruncated) {
     const std::array bytes{std::byte{0x00}, std::byte{0x00}};
     core::BufferReader reader{bytes};
-    cat048::Cat048Record record;
+    cat048::Cat048TargetReport record;
     record.time_of_day = cat_common::TimeOfDay{.seconds_since_midnight = 42.0};
 
     EXPECT_FALSE(readI048_140(reader, record));

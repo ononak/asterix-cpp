@@ -1,6 +1,6 @@
 #include "cat034/data_items/Cat034DataItems.h"
 
-#include "cat034/Cat034Record.h"
+#include "cat034/Cat034ServiceMessageRecord.h"
 #include "cat034/Types.h"
 #include "core/BufferReader.h"
 
@@ -43,7 +43,7 @@ TEST(I034120Test, EncodesAndRoundTripsKnownPositions) {
         ASSERT_EQ(output, expected);
 
         core::BufferReader reader{test_case.bytes};
-        cat034::Cat034Record record;
+        cat034::Cat034ServiceMessageRecord record;
         ASSERT_TRUE(readI034_120(reader, record));
         ASSERT_TRUE(record.data_source_position);
         EXPECT_DOUBLE_EQ(record.data_source_position->height_m, test_case.position.height_m);
@@ -69,7 +69,7 @@ TEST(I034120Test, ReturnsFalseForTruncatedInput) {
     for (std::size_t length = 0; length < bytes.size(); ++length) {
         SCOPED_TRACE(length);
         core::BufferReader reader{std::span{bytes}.first(length)};
-        cat034::Cat034Record record;
+        cat034::Cat034ServiceMessageRecord record;
         EXPECT_FALSE(readI034_120(reader, record));
     }
 }

@@ -1,6 +1,6 @@
 #include "cat048/data_items/Cat048DataItems.h"
 
-#include "cat048/Cat048Record.h"
+#include "cat048/Cat048TargetReport.h"
 #include "cat048/Types.h"
 #include "core/BufferReader.h"
 
@@ -25,7 +25,7 @@ TEST(I048090Test, EncodesAndRoundTripsKnownNegativeFlightLevel) {
     EXPECT_EQ(output, expected);
 
     core::BufferReader reader{output};
-    cat048::Cat048Record decoded;
+    cat048::Cat048TargetReport decoded;
     ASSERT_TRUE(readI048_090(reader, decoded));
     ASSERT_TRUE(decoded.flight_level);
     EXPECT_DOUBLE_EQ(decoded.flight_level->flight_level_ft, original.flight_level_ft);
@@ -46,7 +46,7 @@ TEST(I048090Test, RoundTripsSignedFlightLevelBounds) {
         writeI048_090({.flight_level_ft = flight_level_ft}, output);
 
         core::BufferReader reader{output};
-        cat048::Cat048Record decoded;
+        cat048::Cat048TargetReport decoded;
         ASSERT_TRUE(readI048_090(reader, decoded));
         ASSERT_TRUE(decoded.flight_level);
         EXPECT_DOUBLE_EQ(decoded.flight_level->flight_level_ft, flight_level_ft);
@@ -56,7 +56,7 @@ TEST(I048090Test, RoundTripsSignedFlightLevelBounds) {
 TEST(I048090Test, LeavesRecordUnchangedWhenInputIsTruncated) {
     const std::array bytes{std::byte{0xFF}};
     core::BufferReader reader{bytes};
-    cat048::Cat048Record record;
+    cat048::Cat048TargetReport record;
     record.flight_level = cat048::FlightLevel{.flight_level_ft = 100.0, .v = true, .g = false};
 
     EXPECT_FALSE(readI048_090(reader, record));

@@ -1,6 +1,6 @@
 #include "cat048/data_items/Cat048DataItems.h"
 
-#include "cat048/Cat048Record.h"
+#include "cat048/Cat048TargetReport.h"
 #include "cat048/Types.h"
 #include "core/BufferReader.h"
 #include "core/WireFormat.h"
@@ -54,7 +54,7 @@ void encodeWarningErrorConditions(const cat048::WarningErrorConditions &wec,
     }
 }
 
-bool readI048_030(core::BufferReader &reader, cat048::Cat048Record &record) {
+bool readI048_030(core::BufferReader &reader, cat048::Cat048TargetReport &record) {
     try {
         const auto decoded_data = decodeWarningErrorConditions(reader);
         record.warning_error_conditions = decoded_data;
